@@ -1,0 +1,20 @@
+.page-shell {
+  max-width: 42rem;
+  margin: 3rem auto;
+  font-family: system-ui, sans-serif;
+}
+.notice-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.card {
+  box-sizing: border-box;
+  width: 14rem;
+  max-width: 100%;
+  max-height: 7rem;
+  /* TODO: Step 1: Set .card to overflow: auto;. */
+  padding: 1rem;
+  background: #ecfdf5;
+}

@@ -1,35 +1,38 @@
 ---
-title: "Safe And Scoped Queries"
+title: "Search inside one element"
 slug: safe-and-scoped-queries
 order: 5
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Update one recipe card and safely skip a missing badge.
-seo_title: Check for missing elements and search within a card | Beginner JavaScript
-  DOM
-seo_description: Update one recipe card and safely skip a missing badge.
+summary: "Scope querySelector to one card instead of searching the whole document."
+seo_title: "Scope querySelector to an element | JavaScript DOM"
+seo_description: "Find a status inside a supplied card, keeping matching elements in neighboring cards out of the search."
 seo_keywords:
-- JavaScript DOM
-- null guard
-- scoped querySelector
-- optional DOM element
+  - scoped querySelector
+  - Element.querySelector
+  - DOM search
+hints:
+  - "Return `card.querySelector(\".status\")` from `findStatus(card)`, not a query on `document`."
 ---
 
-Two kitchen cards use the same `.status` class. A document-wide query would find the first status, whether or not it belongs to the recipe you meant to update. First find the soup card, then search inside it.
+A document-wide query returns the first match anywhere in the page. That can be the wrong element when several cards reuse the same class.
+
+You can call `querySelector()` on an element instead of `document`. The search then returns a matching descendant inside that element:
 
 ```javascript
-const card = document.querySelector("#soup-card");
-const badge = card.querySelector(".optional-badge");
-if (badge) {
-  badge.textContent = "Seasonal";
-}
-const status = card.querySelector(".status");
-status.textContent = "Ready to serve";
+const panel = document.querySelector("#help-panel");
+const heading = panel.querySelector("h2");
 ```
 
-`card.querySelector(...)` searches descendants of that card. The optional badge is missing, so its query returns `null`. `if (badge)` skips the update in that case; trying `null.textContent` would throw and stop the script.
+Here `panel` is the container, not the requested heading. The second query looks inside it and cannot return a heading from a neighboring panel. It still returns `null` if there is no matching descendant.
 
-Run: soup says Ready to serve, while salad stays In planning. Add `<span class="optional-badge"></span>` inside the soup card and Run again. It now says Seasonal. Remove it and rerun to check the absent case.
+## Find a card's status
 
-This example guarantees that the card and status exist. If the container can also be absent, guard it before calling its `querySelector`; then guard the returned status before changing its text. The next exercise puts these checks inside a function so you can safely repeat the update.
+Both kitchen cards contain `.status`. Complete `findStatus(card)` so it finds the status inside whichever card it receives. The supplied call passes the soup card and then updates the result's `textContent`. Run should show **Ready to serve** for soup while salad remains **In planning**.
+
+The supplied `if (status !== null)` skips the update when the function returns no element. It keeps the starter runnable. The next lesson asks you to write guards yourself, including a guard for a missing container.
+
+## Your task
+
+1. In `findStatus(card)`, return the first `.status` descendant of the supplied `card` by calling that element's `querySelector()`. Do not search the whole document or hardcode the soup card.

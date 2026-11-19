@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "Mina is a Producer from Seoul."
+      "expected_output": "Field guide 120 true\nundefined"
     }
   ]
 }

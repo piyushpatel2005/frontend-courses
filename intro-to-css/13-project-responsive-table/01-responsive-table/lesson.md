@@ -1,17 +1,19 @@
 ---
-title: "Responsive Table"
+title: Scroll a table within its wrapper
 slug: responsive-table
 order: 1
 language: css
-summary: "Inspect a horizontally scrollable data table on a narrow screen."
-seo_title: "Seed inventory table | Intro to CSS"
-seo_description: "See a seed inventory keep its columns legible using overflow-x and min-width."
-seo_keywords:
-  - CSS
-  - responsive overflow and table styling
-  - HTML
-  - beginner CSS
+runtime: srcdoc
 lesson_type: coding
+summary: Keep a wide data table reachable without making the whole page scroll sideways.
+seo_title: Scroll a table within its wrapper | Introduction to CSS
+seo_description: Keep a wide data table reachable without making the whole page scroll
+  sideways.
+seo_keywords:
+- CSS
+- scroll a table within its wrapper
+hints:
+- Edit the numbered `TODO` in `style.css`; keep the supplied setup.
 ---
 
 A seed-library inventory has several columns. On a narrow phone, shrinking every column until its text is unreadable is less useful than letting the table scroll inside its own wrapper.
@@ -20,8 +22,8 @@ The HTML places `<table>` inside `.table-wrap`. In `style.css`, `table` fills it
 
 The supplied wrapper also has `tabindex="0"`, which makes it reachable with Tab, and a region name describing the table. Its focus outline shows keyboard users which area will scroll. These HTML attributes are setup, not CSS tasks.
 
-## Try the demo
+## Your Tasks
 
-Narrow the preview below the table's minimum width, then scroll the table sideways to the last column. Widen it and the scroll is no longer necessary. Temporarily remove `overflow-x: auto` to see why the wrapper matters, then restore it.
+1. Set `.table-wrap` to `overflow-x: auto;`.
 
-**Checkpoint:** All three columns remain legible at a narrow width. Next, apply the same pair of decisions to a tool checkout table.
+Use **Run** to inspect your change, then **Submit** to check it.

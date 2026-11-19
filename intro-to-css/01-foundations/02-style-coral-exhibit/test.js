@@ -34,6 +34,7 @@ function expectDeclared(selector, property, value, source = 'external') {
   assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use ' + value + ' for ' + selector + ' ' + property + '.');
 }
 
+
 test("Body rule paints the pale background", () => {
   expectDeclared('body', 'background-color', '#f6f8fb'); expectStyle('body', 'background-color', '#f6f8fb');
 });

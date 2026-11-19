@@ -1,19 +1,22 @@
 ---
-title: "Span the Opening Talk Across the Grid"
+title: Span the Opening Talk Across the Grid
 slug: span-opening-talk
 order: 6
 language: css
-summary: "`grid-column` lets an item occupy selected grid tracks."
-seo_title: "Grid Placement | Introduction to CSS"
-seo_description: "The Featured workshop demo placed one card across both columns. Here the Opening talk should take the full width, with Crafts and Games side by side below it."
-seo_keywords: [CSS, exercise-grid-placement, layout, CSS exercise]
+summary: '`grid-column` lets an item occupy selected grid tracks.'
+seo_title: Span the Opening Talk Across the Grid | Introduction to CSS
+seo_description: '`grid-column` lets an item occupy selected grid tracks.'
+seo_keywords:
+- CSS
+- span the opening talk across the grid
 lesson_type: coding
 hints:
-  - "Use the demo as a reference, but write the rules yourself."
-  - "Run Preview before Submit to inspect the visible result."
+- '`1 / -1` names the first and last explicit column lines.'
+- Run Preview before Submit to inspect the visible result.
+runtime: srcdoc
 ---
 
-The Featured workshop demo placed one card across both columns. Here the Opening talk should take the full width, with Crafts and Games side by side below it.
+The preceding lesson placed one card across both columns. Here the Opening talk should take the full width, with Crafts and Games side by side below it.
 
 The two-column grid, gaps, and orange highlight are supplied. Edit the existing `.card:first-child` rule in `style.css`; `:first-child` picks the first card among its siblings.
 

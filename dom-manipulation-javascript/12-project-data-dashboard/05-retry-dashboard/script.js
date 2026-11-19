@@ -86,7 +86,7 @@ async function loadEntries() {
     const response = await dashboardFetch(requestURL(), { signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (request !== latestRequest) return; // An older response cannot replace a newer one.
+    // TODO 1: Return before rendering when request is no longer latestRequest.
     render(data.items);
   } catch (error) {
     if (request !== latestRequest || error.name === "AbortError") return;

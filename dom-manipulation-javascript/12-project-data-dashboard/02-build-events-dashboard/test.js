@@ -1,7 +1,12 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  await window.initialDashboardLoad;
+  const list = document.querySelector("#entries"), nodes = [...list.childNodes];
+  const status = document.querySelector("#status"), message = status.textContent;
+  const retry = document.querySelector("#retry"), hidden = retry.hidden;
+  try { return await check(); }
+  finally { list.replaceChildren(...nodes); status.textContent = message; retry.hidden = hidden; }
 }
 const $ = selector => document.querySelector(selector);
 const response = data => new Response(JSON.stringify(data), {status: 200});
@@ -9,6 +14,7 @@ const gate = () => { let resolve, reject; const promise = new Promise((yes, no) 
 test("build a detached safe event row", () => withPreviewLayout(async () => {
   await window.initialDashboardLoad;
   const row=window.makeEventRow({title:"<img src=x>",venue:"<b>Hall</b>"});
+  assert.exists(row, "Return a detached event row");
   assert.equal(row.tagName,"LI"); assert.equal(row.parentNode,null);
   assert.text(row.querySelector("strong"),"<img src=x>");
   assert.text(row.querySelector("span"),"— <b>Hall</b>");
@@ -46,6 +52,10 @@ test("failure offers a working Retry without stale rows", () => withPreviewLayou
   window.dashboardFetch=async()=>{calls++; if(calls===1) throw new TypeError("Offline"); return response({items:[]});};
   try {
     $("#entries").innerHTML="<li>Old</li>";
+    window.showDashboardFailure();
+    assert.equal($("#entries").children.length,0, "Failure helper clears rows itself");
+    assert.text($("#status"),"Could not load entries. Try again.");
+    assert.equal($("#retry").hidden,false);
     await window.loadEntries(); assert.equal($("#entries").children.length,0);
     assert.text($("#status"),"Could not load entries. Try again."); assert.equal($("#retry").hidden,false);
     $("#retry").click(); await window.lastLoad;

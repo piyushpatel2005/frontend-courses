@@ -19,8 +19,8 @@
 
 /* Write the new declarations at the marked sites below. */
 .briefing-row {
-  /* TODO: Step 1: Set display here. */
+  display: flex;
 }
 .briefing-row {
-  /* TODO: Step 2: Set align-items here. */
+  /* TODO: Step 1: Set align-items here. */
 }

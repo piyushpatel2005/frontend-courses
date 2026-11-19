@@ -1,19 +1,19 @@
 class LibraryItem {
   #checkedOut = false;
-  // TODO: Step 1: Store title in the LibraryItem constructor.
-constructor(title) {  }
-  // TODO: Step 2: Return the opposite of private #checkedOut from the available getter.
-get available() {  }
-  // TODO: Step 4: Complete task 4 for checkout().
-checkout() {  }
-  // TODO: Step 5: Complete task 5 for returnItem().
-returnItem() {  }
+  // TODO 1: Store title.
+  constructor(title) {}
+  // TODO 2: Read availability from private state.
+  get available() {}
+  // TODO 4: Check out an available item; reject a repeat checkout.
+  checkout() {}
+  // TODO 5: Return a loaned item; reject a repeat return.
+  returnItem() {}
 }
 class Book extends LibraryItem {
-  // TODO: Step 3: Store author in Book after the supplied super(title) call.
-constructor(title,author) { super(title);  }
-  // TODO: Step 6: Complete task 6 for Book.describe().
-describe() {  }
+  // TODO 3: Store author after the supplied parent call.
+  constructor(title,author) { super(title); }
+  // TODO 6: Describe this book and its current availability.
+  describe() {}
 }
 
 // Supplied checkpoints. Do not replace them with fixed answers.
@@ -28,3 +28,4 @@ console.log(`CHECK loan description: ${book.describe()}`);
 const returned = book.returnItem(); const afterReturn = book.available;
 console.log(`CHECK return: ${returned},${afterReturn} | repeat: ${book.returnItem()},${book.available}`);
 console.log(`CHECK description: ${book.describe()}`);
+console.log(`CHECK other: ${new Book("Coast Guide","J. Reed").describe()}`);

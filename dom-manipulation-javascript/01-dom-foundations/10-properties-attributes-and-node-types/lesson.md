@@ -1,56 +1,47 @@
 ---
-title: "Properties Attributes And Node Types"
+title: "Current input value and HTML default"
 slug: properties-attributes-and-node-types
 order: 10
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: See how a live input property differs from its original HTML attribute and identify element and text nodes.
-seo_title: DOM properties, HTML attributes, and node types | Beginner JavaScript DOM
-seo_description: Compare a live input value with its HTML attribute and inspect element and text node types in a browser preview.
+summary: "Distinguish a text input's current value property from its value attribute."
+seo_title: "Input value property versus HTML attribute | JavaScript DOM"
+seo_description: "Read a text input's live value and its markup default separately, then compare the results after the current value changes."
 seo_keywords:
-- JavaScript DOM
-- DOM properties
-- HTML attributes
-- nodeType
+  - input value
+  - getAttribute
+  - DOM properties and attributes
+hints:
+  - "Return `input.value` from `readCurrent(input)`."
+  - "Return `input.getAttribute(\"value\")` from `readDefault(input)`."
 ---
 
-The seed-desk input starts with `value="Tomato"` in its HTML. This example changes what is currently in that input without changing the default written in the markup.
+Text in a paragraph lives in `textContent`. A text input uses a different property: `value`, which holds its current contents as a string.
 
-## Current value and HTML default
+The supplied input starts with `value="Tomato"` in HTML. The supplied script assigns `seed.value = "Basil"`, so the input now displays **Basil**. This does not change its HTML `value` attribute.
 
-```javascript
-const seed = document.getElementById("seed-name");
-seed.value = "Basil";
-```
+## Read the two values
 
-The `value` property now holds `"Basil"`, which you see inside the input. `seed.getAttribute("value")` still reads `"Tomato"`. `getAttribute()` reads the named HTML attribute; pass its name as a string.
+The method `getAttribute(name)` reads a named HTML attribute. Pass its name as a string. It returns that attribute's string value, or `null` if the attribute is absent.
 
-For this input, the property is the current value and the attribute supplies the default. Do not generalize that split to every property and attribute: many reflect each other.
-
-## An element can contain a text node
-
-Look at this exact markup in `index.html`:
-
-```html
-<span id="seed-label">Packet</span>
-```
-
-The span is an element node. The word `Packet` is inside a text node, its first child. `nodeType` identifies the kind of node: `1` for an element and `3` for text.
+For an input that started with `value="Blue"`, this sequence illustrates the distinction:
 
 ```javascript
-const label = document.getElementById("seed-label");
-const text = label.firstChild;
+input.value = "Green";
+console.log(input.value);
+console.log(input.getAttribute("value"));
 ```
 
-Here `label.nodeType` is `1`, and `text.nodeType` is `3`. `firstChild` means the first node, not necessarily the first element. Whitespace can be a text node too. Later lessons compare child nodes with element-only children.
+The current value is now `"Green"`; the attribute still supplies the default `"Blue"`. This example assumes `input` already refers to that text input. Many other DOM properties reflect their attributes directly, so do not treat this input behavior as a rule for every property.
 
-![The input current value is Basil while its value attribute stays Tomato; the span element contains a Packet text node](properties-and-nodes.svg)
+## Report what the input holds
 
-## Run and compare
+In `script.js`, selection and the initial change to **Basil** are supplied. Two functions receive an input element and return a value. The supplied reporting lines use the `textContent` assignment you practiced to display each result.
 
-Run the supplied script. It copies the current property, the attribute, and the node types into separate lines. Expect **Basil**, **Tomato**, and **1 / 3**.
+Complete either function independently. Run shows the current and default values in separate report lines. If you type into the input afterward, its current value changes, but the report does not refresh: this script ran once. Events that respond to later typing come later.
 
-Change `seed.value` to `"Mint"` in `script.js` and Run. Only the current value should change. Restore `"Basil"` afterward.
+## Your tasks
 
-You can also type in the input. Its current value changes, but the separate report does not refresh: this script reads the values once, when the page runs. Responding to later typing needs an event listener, which comes later in the course.
+1. In `readCurrent(input)`, return the input's current `value` property.
+2. In `readDefault(input)`, return the input's HTML `value` attribute using `getAttribute()`.

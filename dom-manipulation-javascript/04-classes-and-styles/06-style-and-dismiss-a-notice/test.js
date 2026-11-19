@@ -1,7 +1,13 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const notice = document.querySelector("#community-notice");
+  const before = [notice.getAttribute("style"), notice.className, notice.hidden];
+  try { return await check(); }
+  finally {
+    if (before[0] === null) notice.removeAttribute("style"); else notice.setAttribute("style", before[0]);
+    notice.className = before[1]; notice.hidden = before[2];
+  }
 }
 test("Sets a one-off inline border color", () => withPreviewLayout(() => {
   const notice = document.querySelector("#community-notice");

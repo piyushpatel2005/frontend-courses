@@ -1,20 +1,22 @@
 ---
-title: "Make the Tool Checkout Table Scroll"
+title: Make the Tool Checkout Table Scroll
 slug: make-tool-checkout-table-scroll
 order: 2
 language: css
-summary: "Keep checkout columns readable with a minimum table width and scrolling wrapper."
-seo_title: "Tool checkout table | Intro to CSS"
-seo_description: "Practice responsive table overflow and a 32rem table minimum width."
+summary: Keep checkout columns readable with a minimum table width and scrolling wrapper.
+seo_title: Make the Tool Checkout Table Scroll | Introduction to CSS
+seo_description: Keep checkout columns readable with a minimum table width and scrolling
+  wrapper.
 seo_keywords:
-  - CSS
-  - responsive overflow and table styling
-  - HTML
-  - beginner CSS
+- CSS
+- make the tool checkout table scroll
 lesson_type: coding
+runtime: srcdoc
+hints:
+- Put `overflow-x` on `.table-wrap` and `min-width` on `table`, not the other way around.
 ---
 
-The supplied checkout table already has headings, data, and cell styles. Like the seed inventory demo, it needs a minimum width for readable columns and a wrapper that handles the extra width on a phone. Edit only `style.css`.
+The supplied checkout table already has headings, data, and cell styles. Like the preceding inventory, it needs a minimum width for readable columns and a wrapper that handles the extra width on a phone. Edit only `style.css`.
 
 ## Your Tasks
 

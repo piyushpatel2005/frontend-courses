@@ -12,7 +12,7 @@ toolForm.addEventListener("submit", (event) => {
   }
   const item = document.createElement("li");
   const label = document.createElement("span");
-  label.textContent = name;
+  // TODO 1: Give the new label the literal tool name.
   const remove = document.createElement("button");
   remove.type = "button";
   remove.textContent = "Remove";

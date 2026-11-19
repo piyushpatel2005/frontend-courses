@@ -12,6 +12,8 @@ seo_keywords:
 - JavaScript form submit
 - preventDefault form
 - accessible form validation
+hints:
+- 'Inside `markInvalid()`, set `aria-invalid` to `"true"` on `attendee`, then call `attendee.focus()`.'
 ---
 
 The workshop RSVP should confirm locally or explain a blank name. This is a preview only: no seat is reserved and no personal information is sent. Use a made-up name.
@@ -22,6 +24,10 @@ The handler reads `.value.trim()`. For a blank value, it marks the field with `a
 
 `novalidate` on the form disables built-in constraint validation so this teaching example can show its own feedback. Client-side checks alone would not secure a real service.
 
-## Try the preview
+The supplied submit listener already cancels navigation, chooses the blank or valid branch, and writes the messages. In the blank branch it calls `markInvalid()`, whose body you will complete. The valid branch already removes stale invalid state. Keep those pieces so you can concentrate on directing someone to the field that needs correction.
 
-Run, submit spaces, and check the message and focused field. Correct the name and press Enter; the error should change to a confirmation without navigation. Leave `preventDefault()` in place throughout the exercise.
+## Your Tasks
+
+1. Complete `markInvalid()` in `script.js` to mark `attendee` with `aria-invalid="true"` and focus that field.
+
+Run, submit spaces, and check the message and focused field. Correct the name and press Enter; the error should change to a confirmation without navigation. Submit checks that the blank-field response both exposes the error and focuses the same field, including after a correction. Leave `preventDefault()` in place throughout the exercise.

@@ -1,7 +1,14 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const elements = ["#route-name", "#route-status"].map(selector => document.querySelector(selector));
+  const saved = elements.map(el => el.textContent);
+  try { return await check(); }
+  finally {
+    routeController?.abort();
+    routeController = undefined;
+    elements.forEach((el, i) => { el.textContent = saved[i]; });
+  }
 }
 const $ = selector => document.querySelector(selector);
 const response = data => new Response(JSON.stringify(data), {status: 200});

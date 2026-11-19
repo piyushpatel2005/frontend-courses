@@ -1,33 +1,8 @@
-// Step 1
-
-// TODO: Step 1: Set the outer siteName to "Frontend Lab".
+// TODO 1: Set the shared site name.
 const siteName = "";
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Site: ${siteName}`);
-} catch (error) {
-  console.log("Step 1 pending");
-}
-
-// Step 2
-
-// TODO: Step 2: Complete task 2 for buildLabel().
+console.log(`Site: ${siteName}`);
 function buildLabel() {
-  // Build the label here.
+  // TODO 2: Declare the local section name and return the label.
 }
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Label: ${buildLabel()}`);
-} catch (error) {
-  console.log("Step 2 pending");
-}
-
-// Step 3
-
-// Complete this step here.
-
-// TODO: Step 3: Log the returned value of buildLabel() on its own line.
+console.log(`Label: ${buildLabel()}`);
+// TODO 3: Log the returned label.

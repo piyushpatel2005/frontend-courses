@@ -1,37 +1,32 @@
 ---
-title: "Fluid Sizing"
+title: Fluid width with min
 slug: fluid-sizing
 order: 3
 language: css
-lesson_type: coding
 runtime: srcdoc
-summary: "Explore min(), minmax(), and clamp() in a fluid forecast layout."
-seo_title: "Fluid sizing | Intro to CSS"
-seo_description: "Inspect a fluid-width page, an auto-fit grid, and bounded padding."
+lesson_type: coding
+summary: Choose a percentage width that stops growing at a rem cap.
+seo_title: Fluid width with min | Introduction to CSS
+seo_description: Choose a percentage width that stops growing at a rem cap.
 seo_keywords:
-  - CSS
-  - fluid sizing demo
-  - CSS demo
+- CSS
+- fluid width with min
+hints:
+- Use `width` inside `.page-shell`; end the declaration with `;`.
 ---
 
-A breakpoint can flip a grid at a chosen width. This park forecast instead lets available space determine the layout between sizes.
+A breakpoint changes rules at a threshold. `min()` instead chooses the smaller of two values continuously.
 
-In `style.css`, `.page-shell` uses `width: min(90%, 46rem)`. `min()` chooses the smaller value, so the page takes 90% of its container until it reaches the 46rem cap.
+```css
+.panel { width: min(90%, 40rem); }
+```
 
-`.bulletin` uses `repeat(auto-fit, minmax(12rem, 1fr))` for its columns. A column needs at least 12rem. When two columns and their gap fit, the cards share a row instead of stacking.
+The percentage follows the containing block. The `rem` value follows the document root's font size. On a small container, `90%` is smaller; on a large one, the `40rem` cap wins. The supplied horizontal auto margins share the remaining space to center the panel.
 
-The third decision belongs to `.card`: `padding: clamp(.75rem, 2vw, 1.5rem)` makes the inside spacing grow with the viewport, within limits. These rules control page width, column width, and padding separately. None needs a media query.
+Resize the preview after your change. The panel should grow with its container until it reaches the cap. This function changes one dimension; it does not create grid columns or a breakpoint.
 
-## Read the units and limits
+## Your Tasks
 
-`rem` follows the root font size: with a 16px root, `12rem` is 192px. A percentage width such as `90%` follows the containing block. `vw` instead follows the preview viewport: `1vw` is one hundredth of its width. Those are different reference sizes. max(1rem, 2vw) chooses the larger value, useful for enforcing a lower bound. calc(100% - 2rem) combines compatible lengths; keep spaces around + and -. For this example, min() already expresses the width cap without another calculation.
+1. In `style.css`, set `width: min(90%, 46rem);` in the `.page-shell` rule.
 
-Read `clamp(minimum, preferred, maximum)` from left to right. Here padding follows `2vw` only while that value sits between `.75rem` and `1.5rem`; outside the range it stays at the nearest bound.
-
-In `repeat(auto-fit, minmax(12rem, 1fr))`, `auto-fit` fits as many tracks as the container can hold and collapses unused ones. `minmax()` gives each track its lower and upper limits; `1fr` shares the remaining space. If the container becomes narrower than even one 12rem track, that minimum can still cause overflow. Fluid sizing is not a promise that any content fits any width.
-
-## Try the demo
-
-Resize the preview from narrow to wide and watch the cards move from a stack to a row. Change `12rem` to `16rem` briefly; the cards need more room before sharing a row. Restore the original value afterward.
-
-**Checkpoint:** You can point to the width cap, the column minimum, and the padding bounds in the stylesheet. Next you will make similar choices for a different forecast.
+Use **Run** to inspect your change, then **Submit** to check it.

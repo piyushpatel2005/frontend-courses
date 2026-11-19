@@ -14,23 +14,23 @@ seo_title: "Format a board heading | Introduction to JavaScript"
 seo_description: "Use a default function export alongside a named value."
 seo_keywords: [javascript default exports, named imports, module functions]
 hints:
-  - "Check the relative path from the importing file, including its .js extension."
+  - "Use a template literal in the returned string."
+  - "The default import is `formatHeading` without braces."
 ---
 
-The board has a label; now it needs a consistent heading. This lesson starts from the finished two-file board. Add a formatter in the label module and use it without changing the named `eventLabel` import.
+The named label export now works. A module can also have one default export. Named imports keep braces and match export names; a default import has no braces and may use a local name of your choice.
 
-A file can have many named exports but one default export. Their import shapes differ:
+Define a default function with `export default function formatHeading(label) { ... }`. Import it alongside the existing named label:
 
 ```javascript
 import formatHeading, { eventLabel } from "./labels.js";
 ```
 
-`formatHeading` has **no braces** because it is the default export. The named value keeps its braces. In `src/labels.js`, make the default function accept a label and return `Upcoming: ${label}`. Then use it in `src/main.js`.
+The function receives a label and returns text, just like the functions you already know. Its location in a separate file does not change how parameters or return values work. In another module, a default function might return `Notice: ${label}`; this exercise uses `Upcoming: ${label}`.
 
-Run the page: it should change from **Next: Garden meetup** to **Upcoming: Garden meetup**. The wording now lives in the reusable file. If the page goes blank, check that `default` appears on the function export and the import has no braces around the function name.
+The starter preserves the named export and the previous visible `Next: Garden meetup` result. Its default function currently returns the input unchanged. Replace that body, then use the function in the entry file. The supplied `display()` function is unchanged preview wiring, not a new DOM requirement. Task 2 depends on the formatter from task 1.
 
 ## Your Tasks
 
-1. Add a default-exported `formatHeading(label)` function in `src/labels.js` that returns `Upcoming: ${label}`.
-2. Import that default function in `src/main.js` and use it to set the `#result` text.
-
+1. Complete the default-exported `formatHeading(label)` in `src/labels.js` to return `Upcoming: ${label}`.
+2. Import the default formatter in `src/main.js` alongside `eventLabel`, then pass `formatHeading(eventLabel)` to `display()`. This depends on task 1.

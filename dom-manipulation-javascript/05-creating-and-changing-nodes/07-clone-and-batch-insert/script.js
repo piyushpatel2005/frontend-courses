@@ -1,9 +1,14 @@
 const list = document.querySelector("#plants");
 const example = list.querySelector(".plant-card");
-const batch = document.createDocumentFragment();
-for (const name of ["Basil", "Mint"]) {
-  const copy = example.cloneNode(true);
-  copy.querySelector(".plant-name").textContent = name;
-  batch.append(copy);
+function copyCard(source) {
+  // TODO 1: Return a detached deep clone of source.
+  return null;
 }
-list.append(batch);
+for (const name of ["Basil", "Mint"]) {
+  const copy = copyCard(example);
+  if (copy !== null) {
+    copy.querySelector(".plant-name").textContent = name;
+    list.append(copy);
+  }
+}
+

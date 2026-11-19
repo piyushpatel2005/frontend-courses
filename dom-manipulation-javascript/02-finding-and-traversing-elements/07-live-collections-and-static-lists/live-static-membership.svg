@@ -1,44 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 692 442" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">One append, two collection snapshots</title>
-<desc id="figure-desc">Both collections initially match Frog and Dragonfly; after Heron is appended, the live HTMLCollection includes it while the earlier static NodeList does not.</desc>
-<defs><marker id="arrow-tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b" /></marker></defs>
-<rect x="-16" y="-16" width="692" height="442" fill="#ffffff" />
-<rect x="25" y="83" width="285" height="222" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
-<rect x="350" y="83" width="285" height="222" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
-<text x="25" y="37.14" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="25">After appending &lt;li class="sighting"&gt;Heron&lt;/li&gt;</tspan>
-</text>
-<text x="42" y="114.66" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="42">LIVE HTMLCollection</tspan>
-</text>
-<text x="42" y="152.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="42">Frog</tspan>
-</text>
-<text x="42" y="190.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="42">Dragonfly</tspan>
-</text>
-<text x="42" y="228.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="42">Heron  ← newly included</tspan>
-</text>
-<text x="42" y="280.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="42">length = 3</tspan>
-</text>
-<text x="367" y="114.66" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="367">STATIC NodeList</tspan>
-</text>
-<text x="367" y="152.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="367">Frog</tspan>
-</text>
-<text x="367" y="190.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="367">Dragonfly</tspan>
-</text>
-<text x="367" y="227.92" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">
-<tspan x="367">(Heron not in snapshot)</tspan>
-</text>
-<text x="367" y="280.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="367">length = 2</tspan>
-</text>
-<text x="27" y="355.92" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">
-<tspan x="27">Both still refer to real DOM nodes; only membership changes.</tspan>
-</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="430" viewBox="0 0 467 430" role="img" aria-labelledby="title desc">
+<title id="title">After Adding Heron</title><desc id="desc">After Adding Heron in the lesson example.</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>
+<rect width="467" height="430" fill="white"/>
+<text x="233.5" y="37" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" fill="#172033" xml:space="preserve">After Adding Heron</text>
+<text x="233.5" y="78" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Same nodes; different membership</text>
+<rect x="24" y="108" width="194" height="270" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<rect x="44" y="263" width="154" height="36" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="121" y="147" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Live Collection</text>
+<text x="121" y="196" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Frog</text>
+<text x="121" y="242" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Dragonfly</text>
+<text x="121" y="288" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Heron</text>
+<text x="121" y="334" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">length: 3</text>
+<rect x="249" y="108" width="194" height="270" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="346" y="147" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Static NodeList</text>
+<text x="346" y="196" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Frog</text>
+<text x="346" y="242" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">Dragonfly</text>
+<text x="346" y="288" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">No Heron</text>
+<text x="346" y="334" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#172033" xml:space="preserve">length: 2</text>
 </svg>

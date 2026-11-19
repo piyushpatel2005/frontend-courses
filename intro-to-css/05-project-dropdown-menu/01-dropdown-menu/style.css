@@ -14,6 +14,6 @@ body { margin: 0; font-family: system-ui, sans-serif; }
   display: none;
 }
 .submenu a { display: block; padding: .35rem; color: #17324d; }
-.menu-item[open] .submenu { display: block; }
+.menu-item[open] .submenu { /* TODO: Step 1: Reveal the open submenu. */ }
 
 .menu-trigger:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }

@@ -1,23 +1,21 @@
 ---
-title: HTML Entities
-slug: html-entities
+title: "HTML Entities"
+slug: "html-entities"
 order: 3
-language: html
-summary: Learn how HTML entities display reserved characters, symbols, and non-breaking spaces as text.
-seo_title: "HTML Entities: Reserved Characters and Symbols"
-seo_description: Learn to use HTML entities for reserved characters, symbols, numeric codes, and non-breaking spaces in web pages.
-seo_keywords: [HTML entities, HTML special characters, ampersand entity, non-breaking space, numeric entities]
+language: "html"
+summary: "Learn how HTML entities display reserved characters, symbols, and non-breaking spaces as text."
+seo_title: "HTML Entities | Introduction to HTML"
+seo_description: "Learn to use HTML entities for reserved characters, symbols, numeric codes, and non-breaking spaces in web pages."
+seo_keywords: ["HTML entities", "HTML special characters", "ampersand entity", "non-breaking space", "numeric entities"]
 validationRules: []
-hints:
-  - "Use &lt; for < and &gt; for > when you want to display them as text (not as tags)."
-  - "&amp; is the entity for the & character itself."
-  - "&nbsp; is a non-breaking space — useful to prevent text from wrapping at a specific point."
-  - "Write named entities with the terminating semicolon, such as &copy; or &amp;."
+hints: ["Use `&lt;`, `&gt;`, and `&amp;` to display reserved characters.", "Use `&nbsp;` for a non-breaking space, not for page layout."]
+lesson_type: "coding"
+runtime: "srcdoc"
 ---
 
-The walking-club route notes need to show a trail rule, a copyright line, and “Maps & Snacks” exactly as written. Some of those characters mean something special to HTML, so use entities to make the browser display the intended text. Your preview should show the symbols, not broken markup.
+A page may need comparison signs, a copyright line, or an ampersand in its text. Some of those characters mean something special to HTML, so use entities to make the browser display the intended text. Your preview should show the symbols, not broken markup.
 
-The starter supplies the document and heading; add four short route notes below it, each in its own `<p>`. The tests check these paragraphs, not the heading or page scripts.
+The starter supplies the document and heading; add four short notes below it, each in its own `<p>`. The tests check these paragraphs, not the heading or page scripts.
 
 ## Escape characters that HTML reads as markup
 
@@ -58,7 +56,7 @@ You can also use numeric forms such as `&#60;` or `&#x3C;` for `<`, but named en
 
 Run the page. You should see the comparison signs, copyright symbol, and ampersand as ordinary text. If a line disappears or becomes a tag, inspect each entity for its opening `&` and closing `;`.
 
-## Your Tasks
+## Exercise
 
 1. Display the text: `5 < 10 and 10 > 5` using entities.
 2. Show a copyright line using `&copy;`, including the words `All rights reserved`.

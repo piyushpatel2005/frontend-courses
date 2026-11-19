@@ -1,25 +1,27 @@
 ---
-title: "Arrange the Volunteer Shifts"
+title: Arrange the Volunteer Shifts
 slug: arrange-volunteer-shifts
 order: 2
 language: css
-summary: "Grid creates explicit rows and columns, called tracks."
-seo_title: "Grid Tracks | Introduction to CSS"
-seo_description: "Registration, Set-up, and Clean-up need equal space on the shift board. The workshop demo showed how a container defines tracks for its children; use the same technique with these new cards."
-seo_keywords: [CSS, exercise-grid-tracks, layout, CSS exercise]
+summary: Grid creates explicit rows and columns, called tracks.
+seo_title: Arrange the Volunteer Shifts | Introduction to CSS
+seo_description: Grid creates explicit rows and columns, called tracks.
+seo_keywords:
+- CSS
+- arrange the volunteer shifts
 lesson_type: coding
 hints:
-  - "Use the demo as a reference, but write the rules yourself."
-  - "Run Preview before Submit to inspect the visible result."
+- 'The supplied `display: grid` enables tracks; put `grid-template-columns` on `.workshop-grid`.'
+- Run Preview before Submit to inspect the visible result.
+runtime: srcdoc
 ---
 
-Registration, Set-up, and Clean-up need equal space on the shift board. The workshop demo showed how a container defines tracks for its children; use the same technique with these new cards.
+Registration, Set-up, and Clean-up need equal space on the shift board. The preceding lesson showed how a container defines tracks for its children; use the same technique with these new cards.
 
-Edit `.workshop-grid` in `style.css`. Card styling and the gap are supplied, but the starter has no grid layout. The supplied `overflow-wrap: anywhere` lets Registration break onto another line when a column is narrow.
+Edit `.workshop-grid` in `style.css`. Card styling, the gap, and `display: grid` are supplied, as in the preceding lesson. The supplied `overflow-wrap: anywhere` lets Registration break onto another line when a column is narrow.
 
 ## Your Tasks
 
-1. Set `.workshop-grid` to `display: grid`.
-2. Give `.workshop-grid` three equal columns using `grid-template-columns: repeat(3, 1fr)`.
+1. Give `.workshop-grid` three equal columns using `grid-template-columns: repeat(3, 1fr)`.
 
-Run Preview after step 1. Grid is active, but without a column definition the cards still use a single column. After step 2, all three cards should share one row. Submit after each step to check it independently.
+Run the starter. Grid is active, but without a column definition the cards still use a single column. After your change, all three cards should share one row. Submit to check their equal widths at two available sizes.

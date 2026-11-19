@@ -1,7 +1,12 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const list = document.querySelector("#recipe-list");
+  const nodes = [...list.childNodes];
+  const status = document.querySelector("#recipe-status");
+  const message = status.textContent;
+  try { return await check(); }
+  finally { list.replaceChildren(...nodes); status.textContent = message; }
 }
 const $ = selector => document.querySelector(selector);
 const response = data => new Response(JSON.stringify(data), {status: 200});
@@ -9,6 +14,7 @@ const gate = () => { let resolve, reject; const promise = new Promise((yes, no) 
 test("prepare one detached recipe item with literal text", () => withPreviewLayout(() => {
   for (const title of ["<img src=x onerror=alert(1)>", "Fresh noodles"]) {
     const item = window.makeRecipeItem({title});
+    assert.exists(item, "Return a detached recipe item");
     assert.equal(item.tagName, "LI"); assert.equal(item.parentNode, null);
     assert.equal(item.textContent, title); assert.equal(item.children.length, 0);
   }

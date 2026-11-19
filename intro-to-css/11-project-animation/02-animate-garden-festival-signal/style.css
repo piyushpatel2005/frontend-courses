@@ -35,6 +35,14 @@ button:focus-visible {
   }
 }
 
+/* Write the new declarations at the marked sites below. */
+.kite {
+  /* TODO: Step 1: Set animation-name here. */
+}
+button {
+  /* TODO: Step 2: Set transition here. */
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kite { animation: none; }
   button { transition: none; }
@@ -46,10 +54,3 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* Write the new declarations at the marked sites below. */
-.kite {
-  /* TODO: Step 1: Set animation-name here. */
-}
-button {
-  /* TODO: Step 2: Set transition here. */
-}

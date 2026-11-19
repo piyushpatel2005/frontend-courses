@@ -1,20 +1,25 @@
-// Native focus/layout checks need a rendered document, not only parsed markup.
-async function withPreviewLayout(check) {
-  await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
-}
-test("The walk status is confirmed", () => withPreviewLayout(() => {
-  const status = document.getElementById("walk-status");
-  assert.exists(status, "Keep the walk-status element");
-  assert.equal(status.textContent.trim(), "Walk confirmed",
-    "Set the walk status text to Walk confirmed");
-}));
+test("Update the status text", () => {
+  const el = document.querySelector("#walk-status");
+  const original = el.textContent;
+  try {
+    assert.equal(original, "Walk confirmed");
+    for (const message of ["Delayed", "<strong>Ready</strong>", "Walk confirmed"]) {
+      updateStatus(message);
+      assert.equal(el.textContent, message);
+      assert.equal(el.children.length, 0);
+    }
+  } finally { el.textContent = original; }
+});
 
-test("Only the first detail shows the meeting place", () => withPreviewLayout(() => {
+test("Update only the first detail", () => {
   const details = document.querySelectorAll(".detail");
-  assert.equal(details.length, 2, "Keep both detail paragraphs");
-  assert.equal(details[0].textContent.trim(), "Meet at the bridge",
-    "Use querySelector to change the first detail");
-  assert.equal(details[1].textContent.trim(), "Bring a small lantern.",
-    "Leave the second detail unchanged");
-}));
+  const original = details[0].textContent;
+  try {
+    assert.equal(original, "Meet at the bridge");
+    for (const message of ["Meet at the gate", "", "Meet at the bridge"]) {
+      updateMeeting(message);
+      assert.equal(details[0].textContent, message);
+      assert.equal(details[1].textContent, "Bring a small lantern.");
+    }
+  } finally { details[0].textContent = original; }
+});

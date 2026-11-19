@@ -1,1 +1,2 @@
 title: Asynchronous JavaScript Quiz
+instructions: "Choose one answer for each question. Trace each complete snippet before predicting output. Distinguish an operation that is still pending from one that has fulfilled or rejected, then review the explanation."

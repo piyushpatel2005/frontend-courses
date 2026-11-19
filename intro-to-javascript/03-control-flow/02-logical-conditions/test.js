@@ -7,6 +7,6 @@ test("Truthiness and combined conditions: 2", () => {
 });
 
 test("Truthiness and combined conditions: 3", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("Step 3: Wait"), true, "Check the supplied Step 3 line.");
+  assert.equal(OUTPUT.split(/\r?\n/).includes("Step 3: true"), true, "Check the supplied Step 3 line.");
 });
 

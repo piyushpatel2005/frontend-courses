@@ -73,7 +73,8 @@ sessionList.addEventListener("click", (event) => {
   const item = button.closest("li");
   const index = Array.from(sessionList.children).indexOf(item);
   if (index < 0) return;
-  const removed = sessions.splice(index, 1)[0];
+  const removed = sessions[index]; // Supplied title snapshot for feedback.
+  sessions.splice(index, 1);
   renderSessions();
   status.textContent = `Removed ${removed.title}.`;
   query.focus();

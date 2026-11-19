@@ -24,11 +24,22 @@ function expectProperty(selector, property, value) {
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
-test('Make the kit row a flex container.', () => {
+async function waitForLayout() {
+  const deadline = performance.now() + 1500;
+  // Wait for native preview layout, never for the learner's answer.
+  while (!(innerWidth > 0 && document.body.getBoundingClientRect().height > 0)) {
+    assert.equal(performance.now() < deadline, true, 'The preview must finish layout before checking the column.');
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+}
+test('Lay out the kit cards in an active flex column.', async () => {
+  await waitForLayout();
   expectProperty('.kit-row', 'display', 'flex');
-});
-test('Lay out the kit cards in a column.', () => {
   expectProperty('.kit-row', 'flex-direction', 'column');
+  const row = document.querySelector('.kit-row');
   const cards = rects('.kit-row');
-  assert.equal(cards.every((r, i) => i === 0 || (r.top >= cards[i - 1].bottom && near(r.left, cards[0].left))), true, 'Stack the cards from top to bottom.');
+  assert.equal(cards.length, 3, 'Keep all three supplied kit cards.');
+  assert.equal(row.getBoundingClientRect().height > 0 && cards.every(r => r.width > 0 && r.height > 0), true, 'The kit cards must have visible layout boxes.');
+  assert.equal(Array.from(row.children).every(card => !['absolute', 'fixed'].includes(getComputedStyle(card).position)), true, 'Keep the cards in the flex layout.');
+  assert.equal(cards.every((r, i) => i === 0 || (r.top >= cards[i - 1].bottom && r.top > cards[i - 1].top && near(r.left, cards[0].left))), true, 'Stack the cards from top to bottom.');
 });

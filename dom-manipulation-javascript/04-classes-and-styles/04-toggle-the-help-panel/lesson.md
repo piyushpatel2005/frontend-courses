@@ -12,14 +12,17 @@ seo_keywords:
 - JavaScript DOM
 - classList.toggle and aria-expanded
 - browser preview
-- JavaScript DOM
+- panel state synchronization
+hints:
+- 'Replace `const isOpen = false` with a call to `helpPanel.classList.toggle("is-open")`.'
+- 'Use `!isOpen` for `hidden` and `String(isOpen)` for `aria-expanded`.'
 ---
 
 Make the help button open and close its panel. The markup already starts closed: the panel has `hidden`, lacks `is-open`, and the button has `aria-expanded="false"`.
 
 Edit only the body of the supplied click callback in `script.js`. First toggle the class and save the returned boolean in a variable such as `isOpen`. Then use that same boolean to set the panel's `hidden` property and the button's `aria-expanded` attribute. `!isOpen` reverses the boolean; `String(isOpen)` converts it to attribute text.
 
-After the class-only task, the panel is still hidden. That is expected: a class change alone does not remove `hidden`. Submit can check that first change independently. After the visibility task, Run and click twice to see the panel open and close. Finish the accessible state before treating the control as complete.
+After the class-only task, the panel is still hidden. A class change alone does not remove `hidden`. Submit can check that first change independently. Tasks 2 and 3 use the boolean from task 1, so both depend on the toggle working; neither depends on the other. After the visibility task, Run and click four times to see the panel repeatedly open and close. Finish the accessible state before treating the control as complete.
 
 ## Your Tasks
 

@@ -1,8 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "28"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "Remaining: 24\nPer box: 6"

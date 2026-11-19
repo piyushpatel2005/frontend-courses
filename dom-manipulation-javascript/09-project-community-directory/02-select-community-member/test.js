@@ -1,7 +1,8 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const cards=[...document.querySelectorAll("#members li")], classes=cards.map(c=>c.className), fields=[document.querySelector("#detail-name"),document.querySelector("#detail-skill")], texts=fields.map(f=>f.textContent);
+  try { return await check(); } finally {cards.forEach((c,i)=>c.className=classes[i]);fields.forEach((f,i)=>f.textContent=texts[i]);}
 }
 test("static member cards and labelled detail panel are present", () => withPreviewLayout(() => {
   const cards = document.querySelectorAll("#members li");
@@ -16,6 +17,7 @@ test("static member cards and labelled detail panel are present", () => withPrev
     assert.exists(card.querySelector("button.select"), "Give every card a View button");
   });
   assert.equal(leah.querySelector("button.select").type, "button", "Use a native non-submit View button");
+  assert.equal((leah.querySelector("button.select").getAttribute("aria-label") || leah.querySelector("button.select").textContent).trim().length > 0, true, "Give the button an accessible name");
 }));
 test("View button copies its own card data as literal text", () => withPreviewLayout(() => {
   const card = document.querySelectorAll("#members li")[1];

@@ -14,6 +14,8 @@ seo_keywords:
 - element.style, CSS classes, and hidden
 - browser preview
 - DOM visibility
+hints:
+- 'Assign `"teal"` to `weatherNotice.style.borderColor` inside the supplied callback.'
 ---
 
 A garden-walk notice can gain a border, receive a reusable highlight, or disappear from the page. These are different kinds of change.
@@ -26,4 +28,10 @@ The remaining callbacks set `weatherNotice.hidden` to `true` or `false`. In this
 
 Run and try Feature notice, Accent border, Hide notice, then Show notice. The notice keeps its styles while hidden. Compare the class and inline border values: a normal inline declaration takes priority over a normal stylesheet declaration of the same property.
 
-The click connections are supplied examples of the callback pattern introduced earlier. The next exercise supplies them too; your changes belong inside the bodies.
+The click connections, solid border style, class change, and visibility callbacks are supplied. Your new operation is one inline style assignment; the other buttons let you compare it with the class and hidden-state operations you have already seen.
+
+## Your Tasks
+
+1. In the Accent border callback in `script.js`, set the notice's inline `borderColor` to `"teal"`.
+
+Run after your edit. Try the buttons in the order above, then press Accent border again. The same element should keep its content and its class while the border changes.

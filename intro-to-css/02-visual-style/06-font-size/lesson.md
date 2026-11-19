@@ -1,0 +1,32 @@
+---
+title: Font size and CSS units
+slug: font-size
+order: 6
+language: css
+runtime: srcdoc
+lesson_type: coding
+summary: Set text size in rem units relative to the document root.
+seo_title: Font size and CSS units | Introduction to CSS
+seo_description: Set text size in rem units relative to the document root.
+seo_keywords:
+- CSS
+- font size and css units
+hints:
+- Use `font-size` inside `p`; end the declaration with `;`.
+---
+
+A font family chooses letter shapes; `font-size` chooses their size. A CSS pixel, written `px`, is a reference unit, not necessarily one physical screen pixel. Relative units let text respond to its surroundings.
+
+`1rem` is the root element's font size. With the supplied `html { font-size: 16px; }`, `1.5rem` is `24px`. For `font-size`, `em` is relative to the parent's font size instead. Use `rem` here to keep the calculation tied to the root rather than nested parents.
+
+```css
+.caption { font-size: 0.875rem; }
+```
+
+The fixed root size is supplied for this comparison, not a requirement for every site. In ordinary pages, respecting the browser's default text size helps visitors who use larger fonts.
+
+## Your Tasks
+
+1. In `style.css`, set `font-size: 1.25rem;` in the `p` rule.
+
+Use **Run** to inspect your change, then **Submit** to check it.

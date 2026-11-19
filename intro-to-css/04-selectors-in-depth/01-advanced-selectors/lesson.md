@@ -1,24 +1,21 @@
 ---
-title: "Advanced Selectors"
+title: Descendant selectors
 slug: advanced-selectors
 order: 1
 language: css
-lesson_type: coding
 runtime: srcdoc
-summary: Inspect descendant, child, and attribute selectors while styling a moonlit book cart sign.
-seo_title: Advanced CSS Selectors | Book Cart Sign
-seo_description: See descendant, child, and attribute CSS selectors target parts of a Moonlit Book Cart sign.
+lesson_type: coding
+summary: Select matching elements anywhere inside an ancestor.
+seo_title: Descendant selectors | Introduction to CSS
+seo_description: Select matching elements anywhere inside an ancestor.
 seo_keywords:
-  - advanced CSS selectors
-  - descendant selector
-  - child selector
-  - attribute selector
-  - CSS demo
+- CSS
+- descendant selectors
 hints:
-  - A space selects descendants; `>` selects only direct children.
+- The space in `.book-card p` reaches paragraphs nested inside the card.
 ---
 
-The Moonlit Book Cart sign has a heading, a summary tucked inside a wrapper, and a sample link. You can target each part without giving every element a new class.
+The supplied book card has a heading, a summary tucked inside a wrapper, and a sample link. You can target each part without giving every element a new class.
 
 ## Follow the HTML relationships
 
@@ -26,10 +23,10 @@ A **child** sits one level inside its parent. A **descendant** can be several le
 
 ![The card directly contains a heading and summary wrapper; the paragraph is inside the wrapper.](selector-relationships.svg)
 
-In `style.css`, `.book-card p` uses a space to reach paragraphs anywhere inside the card. `.book-card > h2` uses `>` to reach only direct child headings. The element on the right is the one being styled.
+The selector `.book-card p` uses a space to reach paragraphs anywhere inside the card. `.book-card > h2` uses `>` to reach only direct child headings. The element on the right is the one being styled.
 
-`a[target="_blank"]` uses square brackets to match an attribute value. It selects links whose `target` is `_blank`, not every link. The underline is a visual style; the HTML attribute controls where the link opens.
+## Your Tasks
 
-## Compare two selectors
+1. In `.book-card p`, set `color: #bfd0e5;`.
 
-Run the preview. The nested summary is pale blue, the title is larger, and the sample link is gold and underlined. In `style.css`, change `.book-card p` to `.book-card > p` and run again. The paragraph loses its pale blue because its immediate parent is `.summary`. Restore the space before the next exercise.
+Use **Run** to inspect your change, then **Submit** to check it.

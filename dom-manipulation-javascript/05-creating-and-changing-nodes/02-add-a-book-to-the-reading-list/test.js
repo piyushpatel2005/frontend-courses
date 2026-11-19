@@ -7,12 +7,15 @@ test("The helper prepares a detached, text-only book", () => withPreviewLayout((
   const list = document.querySelector("#books");
   const saved = [...list.childNodes];
   try {
-    for (const title of ["The Hobbit", "<em>River & Reed</em>"]) {
+    let previous = null;
+    for (const title of ["The Hobbit", "<em>River & Reed</em>", "", "  Notes  "]) {
       const book = window.makeBook(title);
       assert.equal(book?.tagName, "LI", "Return an li from makeBook");
       assert.equal(book.parentNode, null, "Return the book before inserting it");
       assert.equal(book.textContent, title, "Use the supplied title as literal text");
       assert.equal(book.children.length, 0, "Do not parse titles as HTML");
+      assert.notEqual(book, previous, "Create a fresh book each time");
+      previous = book;
     }
   } finally { list.replaceChildren(...saved); }
 }));

@@ -1,32 +1,40 @@
 ---
-title: "Add Backup Makerspace Stations"
+title: "Take an array snapshot of a collection"
 slug: add-backup-makerspace-stations
 order: 8
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Use a snapshot to add backup stations and compare live and static counts.
-seo_title: "Add Backup Makerspace Stations | JavaScript DOM"
-seo_description: Use a snapshot to add backup stations and compare live and static
-  counts.
+summary: "Copy a collection's current element references into an array before adding more matches."
+seo_title: "Array.from for DOM collection snapshots | JavaScript DOM"
+seo_description: "Create a fixed array snapshot of an HTMLCollection so adding matching nodes does not extend the set being processed."
 seo_keywords:
-- HTMLCollection iteration
-- static NodeList
-- Array.from HTMLCollection
-- DOM list mutation
+  - Array.from HTMLCollection
+  - DOM snapshot
+  - live collection iteration
+hints:
+  - "Return `Array.from(collection)` from `snapshot(collection)`."
 ---
 
-The makerspace starts with Printing and Sewing stations. Label those originals, then add a backup for each. Backups must not become another round of originals.
+A live collection changes as the page changes. If you iterate it while adding matching elements, you can keep extending the work. Take a fixed snapshot first when you mean to process only the original elements.
 
-The starter supplies `liveStations`, `initialStations`, and `originalStations`. The last is an array snapshot made before any new rows are added. Use it for both loops; iterating a live collection while adding matching nodes can keep extending the work.
+`Array.from(collection)` creates an Array containing the current entries:
 
-Edit `script.js`. To build a backup, use the node-creation calls from the pond demo: create an `li`, assign `className = "station"`, set its text, then append it to `#stations`. Keep the original name without the staffed suffix. You can save names before editing or use `.replace(" — staffed", "")` to remove that suffix from the string. `replace` returns a new string; it does not change the original element.
+```javascript
+const liveCards = document.getElementsByClassName("card");
+const originalCards = Array.from(liveCards);
+```
 
-Run after each task. First the two originals say staffed. Next there are four rows, with two unstaffed backups. Finally the counters show live membership and the earlier snapshot separately. Submit to check your progress.
+The array has methods such as `forEach`, `map`, and `filter`. Its membership no longer follows the live collection. Its entries still refer to the same elements: changing an element through the array changes the page. This is not a deep copy of the DOM.
 
-## Your Tasks
+## Keep backups out of the original set
 
-1. Use `originalStations` to append ` — staffed` to each original station's text.
-2. Use `originalStations` to add exactly one `li.station` backup for each, named with the original station text plus ` — backup` and no staffed suffix.
-3. Display `liveStations.length` in `#live-count` after your list updates.
-4. Display `initialStations.length` in `#static-count`.
+The supplied makerspace script asks `snapshot()` for the two original stations. It labels those originals and adds one backup for each. The backups must not become more originals.
+
+Only the return statement in `snapshot(collection)` is unfinished. All loops, text updates, and node creation are supplied setup. As in the previous lesson, `createElement` makes a detached list item, `className` assigns its class, and `appendChild` inserts it. A string `replace()` removes the staffed suffix from each backup name; it does not change the original station.
+
+With the completed snapshot, Run shows two staffed originals and two backups. The live count is four; the earlier static NodeList count remains two. Your function must also work with other collections and empty collections.
+
+## Your task
+
+1. Return a new array containing the supplied `collection`'s current entries using `Array.from(collection)`.

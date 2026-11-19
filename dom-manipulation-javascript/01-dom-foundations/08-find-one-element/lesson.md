@@ -1,48 +1,41 @@
 ---
-title: "Find One Element"
+title: "Find one element with querySelector"
 slug: find-one-element
 order: 8
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Select a unique element with getElementById and the first CSS match with
-  querySelector.
-seo_title: Find one element by id or CSS selector | Beginner JavaScript DOM
-seo_description: Select a unique element with getElementById and the first CSS match
-  with querySelector. Practice in a live JavaScript DOM preview.
+summary: "Use a CSS selector string to find the first matching element, or receive null."
+seo_title: "Find one element with querySelector | JavaScript DOM"
+seo_description: "Select an element by id, class, or tag with document.querySelector and recognize null when no element matches."
 seo_keywords:
-- JavaScript DOM
-- getElementById
-- querySelector
-- CSS selector
+  - document.querySelector
+  - CSS selector string
+  - DOM null
+hints:
+  - "Return `document.querySelector(selector)` from `findElement(selector)`."
 ---
 
-Changing the entire body was safe on a blank tab. On this garden board, we want to update just a status and one note. First, JavaScript needs references to those elements.
+`document.body` reaches a whole page region. To work with a particular paragraph, JavaScript needs a more specific reference. `document.querySelector()` finds the first element matching a CSS selector.
 
-## Select by id
+## Pass a selector string
 
-In `index.html`, find the paragraph with `id="garden-status"`. An id should identify one element in a page. Pass its name to `getElementById`, without a `#`:
-
-```javascript
-const status = document.getElementById("garden-status");
-status.textContent = "Garden beds open";
-```
-
-`getElementById()` is a method: a function called through `document`. The string in parentheses tells it which id to find. The returned element is stored in `status`, so the next line changes that element's text.
-
-## Select the first CSS match
-
-`querySelector()` accepts a CSS selector. A dot means a class, `#` means an id, and a bare tag name such as `p` means that element type.
+You already use selectors in CSS. Pass the same kind of selector as a JavaScript string:
 
 ```javascript
-const firstTip = document.querySelector(".tip");
-firstTip.textContent = "Bring a watering can.";
+const heading = document.querySelector("h1");
 ```
 
-This page has two paragraphs with class `tip`. `querySelector(".tip")` returns only the first one in document order. It does not return all matching elements.
+`querySelector` is a method on `document`. Its argument says what to find; its return value is the matching element. The variable holds that live element, not its text.
 
-## Observe a match and a miss
+Use `"#garden-status"` for an id, `".tip"` for a class, or `"p"` for a tag. Keep the quotes: the selector is a string. This page has two `.tip` paragraphs. A query for `".tip"` returns only the first in document order.
 
-Run the supplied code. The status becomes **Garden beds open**, the first tip changes, and the second tip keeps its original text.
+If the selector is valid but no element matches, the result is `null`. Reading a property of `null` would cause a TypeError, so a later lesson will guard optional elements. An invalid selector, such as an unmatched `[`, throws an error instead; use valid CSS selectors here.
 
-In `script.js`, temporarily replace the string `".tip"` with `".missing"`. Run again and read the error in the course Console. Both selection methods return `null` when no element matches; writing `textContent` on `null` causes a TypeError. Restore `".tip"` and Run again to fix it. We will add checks for missing elements in the next module.
+## Try the supplied calls
+
+The function `findElement(selector)` receives a selector string. Implement its return statement, then Run. The supplied calls print whether the status was found and whether a missing selector returned `null`. They do not change page content. Tests also check the first of several matching elements.
+
+## Your task
+
+1. In `findElement(selector)`, return the result of calling `document.querySelector()` with the supplied `selector`. Do not hardcode one element or selector.

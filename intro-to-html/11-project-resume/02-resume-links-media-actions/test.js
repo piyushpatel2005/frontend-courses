@@ -4,12 +4,12 @@ function keepResume() {
   const main = document.querySelector("body > main");
   const sections = [...(main?.querySelectorAll(":scope > section") || [])];
   assert.equal(document.querySelectorAll("main").length, 1, "Keep the resume's one main region");
-  assert.equal(text(document.querySelector("body > header h1")), "Sam Rivera", "Keep Sam's header");
-  assert.equal(text(document.querySelector("body > header p")), "Volunteer Coordinator", "Keep Sam's role");
+  assert.equal(text(document.querySelector("body > header h1")), "Sample Applicant", "Keep the sample header");
+  assert.equal(text(document.querySelector("body > header p")), "Volunteer Coordinator", "Keep the sample role");
   assert.equal(sections.slice(0,3).map(s => text(s.querySelector("h2")).toLowerCase()).join("|"), "professional summary|skills|work experience", "Keep the existing three sections in order");
   assert.equal(Boolean(text(sections[0]?.querySelector("p")) && text(sections[2]?.querySelector("p"))), true, "Keep the summary and experience descriptions");
   assert.equal(new Set([...(sections[1]?.querySelectorAll("ul > li") || [])].map(el => text(el).toLowerCase()).filter(Boolean)).size >= 3, true, "Keep at least three different skills");
-  assert.equal(text(document.querySelector("body > footer")).includes("sam.rivera@example.com"), true, "Keep Sam's contact footer");
+  assert.equal(text(document.querySelector("body > footer")).includes("sample@example.com"), true, "Keep the sample contact footer");
 }
 function workLink(path) {
   return [...document.querySelectorAll("main a")].some(a => a.getAttribute("href") === "https://example.com/" + path && a.getAttribute("target") === "_blank" && (a.getAttribute("rel") || "").split(/\s+/).includes("noopener") && /new tab/i.test(text(a)) && text(a).toLowerCase().includes(path === "portfolio" ? "portfolio" : "project"));
@@ -32,13 +32,13 @@ test("project link explains and safely opens its destination", () => {
   keepResume();
   assert.equal(workLink("projects"), true, "Add the separate project link in main with a new-tab notice, target and noopener");
 });
-test("contact action addresses Sam", () => {
+test("contact action uses the sample address", () => {
   keepResume();
-  const link = document.querySelector('main a[href="mailto:sam.rivera@example.com"], footer a[href="mailto:sam.rivera@example.com"]');
+  const link = document.querySelector('main a[href="mailto:sample@example.com"], footer a[href="mailto:sample@example.com"]');
   assert.equal(Boolean(text(link)), true, "Add a labeled mailto link in main or footer");
 });
 test("resume download names the PDF", () => {
   keepResume();
-  const link = document.querySelector('main a[href="sam-rivera-resume.pdf"][download], footer a[href="sam-rivera-resume.pdf"][download]');
+  const link = document.querySelector('main a[href="sample-resume.pdf"][download], footer a[href="sample-resume.pdf"][download]');
   assert.equal(Boolean(text(link)), true, "Add a labeled PDF download link in main or footer");
 });

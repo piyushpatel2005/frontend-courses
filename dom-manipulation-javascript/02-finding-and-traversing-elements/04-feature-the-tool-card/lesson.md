@@ -1,21 +1,30 @@
 ---
-title: "Feature the Tool Card"
+title: "Find the nearest matching ancestor"
 slug: feature-the-tool-card
 order: 4
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Navigate from a nested tool label to its row and enclosing card.
-seo_title: "Feature the Tool Card | JavaScript DOM"
-seo_description: Navigate from a nested tool label to its row and enclosing card.
+summary: "Use closest to find an enclosing article through any intermediate wrappers."
+seo_title: "Find an ancestor with closest | JavaScript DOM"
+seo_description: "Search an element and its ancestors with closest, handling nested wrappers, self-matches, and a missing ancestor."
 seo_keywords:
-- JavaScript DOM
-- parentElement
-- children index
-- closest ancestor
+  - Element.closest
+  - DOM ancestor
+  - closest selector
+hints:
+  - "Return `element.closest(\"article\")` from `findCard(element)`."
 ---
 
-The repair-café page has a label inside a row inside a card:
+`parentElement` moves up exactly one level. On this page, the tool label's parent is a row inside an article. To find the article without counting wrappers, use `closest()`.
+
+`element.closest(selector)` checks the starting element itself, then its parent, then the next ancestor, until it finds a match for the CSS selector string. It returns that element, or `null` if none matches.
+
+For example, `note.closest("section")` returns the nearest enclosing section, even if the note sits inside several wrappers. If `note` is itself a section, it returns `note`. It does not search children or siblings.
+
+## Find the tool's article
+
+The supplied markup has this nesting:
 
 ```html
 <article class="card">
@@ -26,11 +35,10 @@ The repair-café page has a label inside a row inside a card:
 </article>
 ```
 
-From `.featured-tool`, `parentElement` reaches the row. The row's `children[0]` is the tool name. `closest("article")` travels farther up to the card. Use those different routes rather than assuming the immediate parent is the article.
+The earlier parent/children update is completed setup. Your `findCard(element)` function should return the nearest article for any supplied element. The supplied code checks for `null` before setting the article's `data-featured` attribute, so the unfinished starter runs without a missing-element error. The next lesson explores those guards.
 
-Edit `script.js`. As in the demo, `card.dataset.featured = "yes"` sets a data attribute that the supplied CSS uses for a green border. Run after each change: first look for the available label, then the border. Glue brush should stay unchanged. Submit to check the two outcomes.
+Run should add a green border to the Needle kit article, not the inner row or the Glue brush article.
 
-## Your Tasks
+## Your task
 
-1. Starting from `.featured-tool`, use `parentElement` and its `children[0]` to append ` (available)` to the tool name in the same row.
-2. Starting from `.featured-tool`, use `closest("article")` to set `data-featured="yes"` on its enclosing repair card, not on the inner row.
+1. In `findCard(element)`, return the result of calling `closest("article")` on `element`. Do not always return the page's first article.

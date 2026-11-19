@@ -1,46 +1,38 @@
 ---
-title: "Prepare a Delivery Summary"
-slug: prepare-delivery-summary
+title: "Prepare a delivery summary"
+slug: "prepare-delivery-summary"
 order: 12
-language: javascript
-lesson_type: coding
-summary: "The ride demo produced one total. The parcel desk needs a count and a weight total, so you will build the summary in small steps before formatting it."
-seo_title: "Delivery Summary Map Filter Reduce Exercise | Introduction to JavaScript"
-seo_description: "The ride demo produced one total. The parcel desk needs a count and a weight total, so you will build the summary in small steps before formatting it."
-seo_keywords: [javascript array pipeline exercise, filter map reduce, delivery report]
-hints:
-  - "Filter for delivered records; map each weightGrams to kilograms by dividing by 1000."
-  - "Reduce from 0 so there is a numeric total even when nothing was delivered."
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Compose supplied transformations into a reusable parcel count and weight summary."
+seo_title: "Prepare a delivery summary | Introduction to JavaScript"
+seo_description: "Compose supplied transformations into a reusable parcel count and weight summary."
+seo_keywords: "javascript, prepare a delivery summary, coding practice"
+hints: ["Pass function values such as `deliveredOnly`, not calls such as `deliveredOnly()`.", "The steps must accept records, then records, then an array of kilogram numbers."]
 ---
 
+Use the previous lesson's `pipeSteps` to assemble a delivery report. The helper is supplied, along with three transformations, so you can concentrate on their order rather than rewriting familiar array methods.
 
-The ride demo produced one total. The parcel desk needs a count and a weight total, so you will build the summary in small steps before formatting it.
+Each input record has a `status` string and a nonnegative numeric `weightGrams`. `deliveredOnly` keeps exactly `"delivered"` records. `weightsInKg` turns records into numbers by dividing grams by 1000. `summarizeWeights` turns those numbers into `{ count, totalKg }`. Its count is the number of parcels, not their combined weight.
 
-Filter for `status === "delivered"`, then map `weightGrams` to kilograms by dividing by 1000. Reduce those kilograms from 0. Keep the input records unchanged. After those helpers work, connect them in `summaryFor` and return `{ count, totalKg }`; the braces create an object with two named results.
+Follow the types: records → delivered records → kilogram values → summary object. If you summarize too early, a later array transformation cannot use that object. The example below has a different chain, a trimmed string followed by its length, but uses the same function-composition helper.
 
-## Worked example
-
-This unrelated activity report composes the same filter → map → reduce pattern:
+An empty delivery list, or one with no delivered records, must produce zero count and zero weight. The supplied helpers preserve the input. Return the summary object so another caller can format it; the probes handle display here. After this exercise, take the module quiz before moving to object methods and classes.
 
 ```javascript run
-const readings = [{ active: true, minutes: 20 }, { active: false, minutes: 40 }];
-const minutes = readings.filter(item => item.active)
-  .map(item => item.minutes)
-  .reduce((total, value) => total + value, 0);
-console.log(minutes);
+function pipeSteps(value, steps) {
+  return steps.reduce((current, step) => step(current), value);
+}
+const result = pipeSteps(" parcel ", [
+  text => text.trim(),
+  text => text.length
+]);
+console.log(result);
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
 ## Your Tasks
 
-1. Use `filter` in `deliveredOnly(deliveries)` to return only delivered records without changing the input.
-2. Use `map` in `weightsInKg(deliveries)` to return their weights in kilograms.
-3. Use `reduce` in `sumWeights(weights)` to total the numbers, starting from 0.
-4. Compose the three helpers in `summaryFor(deliveries)` to return `{ count, totalKg }`, with zeros for empty input.
-5. Return `Delivered COUNT parcels weighing WEIGHT kg` from `formatSummary(summary)`, inserting its `count` and `totalKg`.
-6. Log `formatSummary(summaryFor(deliveries))` on its own line.
-
-## Functional programming complete
-
-You can now compose callbacks and array transformations into reports. Take the section quiz to review the patterns.
+1. Complete `summaryFor(deliveries)` by calling `pipeSteps` with the supplied `deliveredOnly`, `weightsInKg`, and `summarizeWeights` functions in the correct order. Return the resulting `{ count, totalKg }` object.

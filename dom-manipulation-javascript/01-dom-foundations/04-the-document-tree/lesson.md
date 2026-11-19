@@ -1,47 +1,49 @@
 ---
-title: "The Document Tree"
+title: "The document tree"
 slug: the-document-tree
 order: 4
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Read the document, html, and body relationships and use the document reference
-  to label the page.
-seo_title: The page is a tree | Beginner JavaScript DOM
-seo_description: Read the document, html, and body relationships and use the document
-  reference to label the page. Practice in a live JavaScript DOM preview.
+summary: "Reach the body element through the browser's document object."
+seo_title: "The document tree and document.body | JavaScript DOM"
+seo_description: "Connect HTML nesting to the live DOM tree and return the page's body element in a JavaScript editor exercise."
 seo_keywords:
-- JavaScript DOM
-- DOM tree
-- document.body
-- document.title
+  - JavaScript DOM tree
+  - document.body
+  - document.documentElement
+hints:
+  - "Return `document.body`, without quotation marks, from `getPageBody()`."
 ---
 
-You changed a blank page through `document.body`. A page with more HTML uses the same entry point. The browser turns that HTML into the **Document Object Model (DOM)**, a tree of nodes that JavaScript can read and change.
-
-The DOM is the browser's current tree, not a photograph of the original source. Parsing can repair malformed nesting, and JavaScript can add or remove nodes later. Element nodes represent tags; text and comments are nodes too. `window` provides the page's browser environment, while `window.document` is the document you are changing.
+The last lesson changed a string property of `document`. The same object also gives you references to parts of the page. The browser turns HTML into the **Document Object Model (DOM)**: a tree of nodes that JavaScript can read and change.
 
 ## Follow the nesting
 
-Open `index.html` in the course editor. In this noticeboard, `<html>` contains `<head>` and `<body>`. The title is inside the head; `<main>` is inside the body. An element containing another node is its parent, and the contained node is its child.
+Open `index.html`. The `<html>` element contains `<head>` and `<body>`. The title is inside the head; `<main>` is inside the body. A node containing another node is its parent, and the contained node is its child. Elements, text, and comments are different kinds of node.
 
-![Document leads to html, which branches to head and body; title is inside head and main is inside body](dom-tree.svg)
+![A partial document tree](dom-tree.svg)
 
-`document.documentElement` refers to `<html>`. `document.body` refers to `<body>`. `document.title` reads the title text, rather than returning the `<title>` element itself.
+This is a selected part of the supplied page, including the title's text node. Other elements, comments, and whitespace nodes are omitted.
 
-## Read the supplied script
+`document.documentElement` gives you the root `<html>` element. `document.body` gives you `<body>`. These are references to live elements, not strings containing their markup. In contrast, the familiar `document.title` gives you title text.
+
+For example, a function can return the root element:
 
 ```javascript
-const pageTitle = document.title;
-document.body.dataset.pageTitle = pageTitle;
+function getPageRoot() {
+  return document.documentElement;
+}
 ```
 
-The first line stores the title in a variable. The second writes it onto the body. `dataset` gives JavaScript access to an element's custom `data-*` attributes: `dataset.pageTitle` corresponds to `data-page-title` in HTML. You will use data attributes more fully later; here we use one to make the document connection visible.
+Calling `getPageRoot()` returns that same element. You can store it in a variable or compare its identity with `===`, just as you can with an ordinary JavaScript object.
 
-The supplied CSS watches for that attribute and displays a ready badge. You do not need to write that CSS.
+## Use the editor
 
-## Run and make a small change
+This lesson's HTML and CSS are supplied. Edit only `script.js`. Run creates a fresh preview document and executes your script after its HTML is available. The supplied `console.log()` checks whether your function returns the body and prints a boolean in the course Console. It does not change the page's text.
 
-Press **Run**. The preview badge should read **Page connected**. Change only the `<title>` text from **Harbor notices** to **Harbor updates**, then Run again. The badge still appears. The script now stores the new title in the body's attribute, while the tree's shape stays the same. Restore the original title before moving on.
+The DOM is the browser's current tree, not an unchanged copy of the source file. Later scripts can change it; a new Run rebuilds this preview from the editor files.
 
-This is a worked example, not a graded exercise. The next lesson gives you a short script to write. The preview is its own document: its title does not rename the outer course tab.
+## Your task
+
+1. In `getPageBody()`, replace `return null` with a return of the current document's body element. Run to inspect the identity check, then Submit.

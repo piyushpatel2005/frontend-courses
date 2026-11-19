@@ -14,9 +14,23 @@ seo_keywords:
 - null-safe selection
 - scoped DOM query
 - querySelector guard
+hints:
+  - "Use `if (bike)` before `bike.querySelector()`, then `if (status)` before assigning `status.textContent`."
+  - "Query `.optional-alert` inside `updateOptionalAlert()` and assign its `textContent` only when the result is not `null`."
 ---
 
 Update the bike clinic without changing the book exchange. Both cards contain `.status`, so start with `#bike-clinic` and search within that card.
+
+A missing match returns `null`. Since `null` is falsy and an element reference is truthy, an `if` can guard the property access:
+
+```javascript
+const note = document.querySelector(".optional-note");
+if (note) {
+  note.textContent = "Please read";
+}
+```
+
+Without the guard, a missing note would cause a TypeError and stop that function call. The guard skips only this optional update. Query inside the function so a later call sees elements added or removed since the previous call.
 
 The starter supplies two functions and calls them on load. Fill in their bodies in `script.js`. In `updateBikeStatus()`, check the card before searching inside it, then check its status before writing to it. This two-level guard keeps the function safe when either element is missing.
 

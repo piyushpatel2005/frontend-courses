@@ -1,25 +1,24 @@
 ---
-title: "Style the Directory Disclosure"
+title: Style the Directory Disclosure
 slug: style-directory-disclosure
 order: 2
 language: css
-summary: Build a compact navigation sign for the Lantern Market directory.
-seo_title: Lantern Market navigation | Intro to CSS
-seo_description: Learn native disclosure states by building a small, visible CSS interface.
+summary: Review closed, open, and keyboard-focus styles on a native disclosure.
+seo_title: Style the Directory Disclosure | Introduction to CSS
+seo_description: Review closed, open, and keyboard-focus styles on a native disclosure.
 seo_keywords:
-  - CSS
-  - native disclosure states
-  - HTML
-  - beginner CSS
+- CSS
+- style the directory disclosure
 lesson_type: coding
 hints:
-  - Keep the stylesheet linked from the document head.
-  - Change one declaration at a time, then use Run Preview to inspect the result.
+- Keep the stylesheet linked from the document head.
+- Change one declaration at a time, then use Run Preview to inspect the result.
+runtime: srcdoc
 ---
 
-The supplied details and summary already toggle the directory. The links, positioning, and link-focus outlines are setup. Finish its closed/open presentation and the summary’s keyboard focus ring in style.css. Leave the HTML unchanged.
+The supplied `details` and `summary` already toggle the directory. The links, positioning, and link-focus outlines are setup. Finish its closed/open presentation and the summary’s keyboard focus ring in `style.css`. Leave the HTML unchanged.
 
-Use the open attribute rather than a hover-only rule: the same native toggle then works with a pointer, touch, Enter, and Space. Put your base hiding rule before the open-state rule.
+Use the `open` attribute rather than a hover-only rule: the same native toggle then works with a pointer, touch, Enter, and Space. Put your base hiding rule before the open-state rule.
 
 ## Your Tasks
 

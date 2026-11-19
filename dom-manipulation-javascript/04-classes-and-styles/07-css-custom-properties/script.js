@@ -1,7 +1,7 @@
 const card = document.querySelector("#stall-card");
 const status = document.querySelector("#accent-status");
 document.querySelector("#warm-accent").addEventListener("click", () => {
-  card.style.setProperty("--accent", "#b54435");
+  // TODO 1: Set --accent on the card to #b54435.
   status.textContent = "Warm accent selected.";
 });
 document.querySelector("#default-accent").addEventListener("click", () => {

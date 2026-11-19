@@ -1,6 +1,6 @@
 const weatherNotice = document.querySelector("#weather-notice");
 document.querySelector("#accent-notice").addEventListener("click", () => {
-  weatherNotice.style.borderColor = "teal";
+  // TODO 1: Set the inline borderColor to teal.
   weatherNotice.style.borderStyle = "solid";
 });
 document.querySelector("#feature-notice").addEventListener("click", () => {

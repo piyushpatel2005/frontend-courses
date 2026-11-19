@@ -1,4 +1,13 @@
-const status = document.getElementById("walk-status");
+const status = document.querySelector("#walk-status");
 const firstDetail = document.querySelector(".detail");
-status.textContent = "Walk confirmed";
-firstDetail.textContent = "Meet at the bridge";
+
+function updateStatus(message) {
+  status.textContent = message;
+}
+
+function updateMeeting(message) {
+  firstDetail.textContent = message;
+}
+
+updateStatus("Walk confirmed");
+updateMeeting("Meet at the bridge");

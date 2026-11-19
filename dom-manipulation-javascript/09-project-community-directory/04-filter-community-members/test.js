@@ -1,7 +1,9 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const list=document.querySelector("#members"),nodes=[...list.childNodes],cards=[...list.children],states=cards.map(c=>({hidden:c.hidden,classes:c.className})),search=document.querySelector("#member-search"),empty=document.querySelector("#empty-state");
+  const fields=["#result-count","#detail-name","#detail-skill"].map(s=>document.querySelector(s)),texts=fields.map(f=>f.textContent),value=search.value,hidden=empty.hidden;
+  try { return await check(); } finally {list.replaceChildren(...nodes);cards.forEach((c,i)=>{c.hidden=states[i].hidden;c.className=states[i].classes;});fields.forEach((f,i)=>f.textContent=texts[i]);search.value=value;empty.hidden=hidden;}
 }
 test("count is a polite live status", () => withPreviewLayout(() => {
   const count = document.querySelector("#result-count");

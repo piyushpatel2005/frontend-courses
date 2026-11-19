@@ -1,19 +1,31 @@
 ---
-title: Read Terms and Descriptions
-slug: description-lists
+title: "Description lists"
+slug: "description-lists"
 order: 5
-language: html
-lesson_type: coding
-summary: Pair terms with explanations using a description list.
-seo_title: Read Terms and Descriptions | Introduction to HTML
-seo_description: Pair terms with explanations using a description list.
-seo_keywords: [HTML description list, dl element, dt element, dd element]
+language: "html"
+lesson_type: "coding"
+summary: "Complete a term-description pair in a glossary."
+seo_title: "Description lists | Introduction to HTML"
+seo_description: "Complete a term-description pair in a glossary."
+seo_keywords: ["HTML", "description lists", "HTML practice"]
+runtime: "srcdoc"
 ---
 
-A garden volunteer needs explanations, not steps or supplies. Run the glossary to see each term followed by its meaning.
+A glossary pairs terms with meanings rather than numbering steps. Use `<dl>` around the group, `<dt>` for each term, and `<dd>` for its description.
 
-A `<dl>` groups descriptions. A `<dt>` names a term, and its following `<dd>` gives its description. Unlike `<ul>` and `<ol>`, a description list does not use `<li>`. Keep each explanation directly after the term it describes.
+```html
+<dl>
+  <dt>Paperback</dt>
+  <dd>A book with a flexible cover.</dd>
+</dl>
+```
 
-## Check the preview
+A description list uses `dt` and `dd`, not `li`. In this simple one-description-per-term pattern, put the explanation directly after its term.
 
-Find the two `dt`/`dd` pairs in the source. Temporarily remove a description and Run: the missing definition leaves the next term unexplained. Restore it before creating your own glossary.
+## Exercise
+
+Edit `index.html`.
+
+1. After the supplied `<dt>Compost</dt>`, add a `<dd>` containing `Decomposed material that enriches soil.` inside the existing list.
+
+Run to inspect the pair, then Submit.

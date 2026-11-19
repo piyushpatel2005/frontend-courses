@@ -1,13 +1,25 @@
-// TODO: Step 1: Complete task 1 for students.
-const students = [];
-// TODO: Step 2: Complete task 2 for "Name: Course".
+// TODO 1: Complete activeRegister(records) using filter followed by map. Return active students as "Name: Course" strings in input order, without modifying any records.
 function activeRegister(records) {
   return [];
 }
-// Log the register here.
 
-// Supplied checkpoints. Do not replace them with fixed answers.
-// TODO: Step 3: Log the joined register as the standalone line Ari: JavaScript | Chen: JavaScript.
-console.log(`CHECK students: ${students.map(s => `${s.name},${s.course},${s.active}`).join(" | ")}`);
-console.log(`CHECK register: ${activeRegister(students).join(" | ")}`);
-console.log(`CHECK other register: ${activeRegister([{name:"Jo",course:"Art",active:true},{name:"Kai",course:"Music",active:false}]).join(" | ")}`);
+// Supplied probe; leave this in place.
+try {
+  console.log("CHECK 1: " + ((() => {
+    const records = [
+      { name: "Ari", course: "JavaScript", active: true },
+      { name: "Bea", course: "CSS", active: false },
+      { name: "Chen", course: "JavaScript", active: true }
+    ];
+    const before = JSON.stringify(records);
+    const result = activeRegister(records);
+    const unchanged = JSON.stringify(records) === before;
+    return unchanged && Array.isArray(result)
+      && result.join(" | ") === "Ari: JavaScript | Chen: JavaScript"
+      && activeRegister([{ name: "Jo", course: "Art", active: true }]).join() === "Jo: Art"
+      && activeRegister([{ name: "Kai", course: "Music", active: false }]).length === 0
+      && activeRegister([]).length === 0;
+  })()));
+} catch (error) {
+  console.log("CHECK 1: pending");
+}

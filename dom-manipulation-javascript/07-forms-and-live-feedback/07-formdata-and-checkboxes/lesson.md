@@ -13,6 +13,8 @@ seo_keywords:
   - checkbox getAll
   - safe form output
   - DOM submit event
+hints:
+  - 'Replace the temporary empty array with `data.getAll("interest")` inside the submit callback.'
 ---
 
 The seed-swap preview collects a made-up name and any checked seed interests. A fresh `new FormData(form)` reads the controls at that moment; it does not submit the form or keep updating by itself.
@@ -23,6 +25,10 @@ Its keys come from `name` attributes, not IDs. Only successful controls contribu
 
 The supplied submit listener prevents navigation and reads new FormData each time. Its blank-name branch returns early; otherwise it uses `textContent` to show the name and interests safely. `novalidate` lets the handler display its own error even though the name field is marked `required`.
 
-## Try the preview
+The starter already reads the visitor name and formats the report. Its temporary empty `interests` array ignores the checkboxes. Complete only that value; each submission already creates a fresh `data` snapshot.
 
-Run with a fictional name. Submit with neither interest, each one separately, and both. Disable a checked box in the HTML and rerun: its value should be omitted. Restore the markup, then try `<garden>` as a name; the brackets remain text. Nothing is saved or sent.
+## Your Tasks
+
+1. In `script.js`, replace the temporary empty `interests` array with all values under the `interest` key in the current FormData.
+
+Run with a made-up name. Submit with neither interest, each one separately, and both. Disable a checked box in the HTML and rerun: its value should be omitted. Restore the markup, then try `<garden>` as a name; the brackets remain text. Submit varies the checkbox values to check that you read current controls. Nothing is saved or sent.

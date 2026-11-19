@@ -1,28 +1,40 @@
-// Native focus/layout checks need a rendered document, not only parsed markup.
-async function withPreviewLayout(check) {
-  await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
-}
-test("Shows the full-session message as plain text", () => withPreviewLayout(() => {
-  const message = document.querySelector("#session-message");
-  assert.exists(message, "Keep #session-message");
-  message.textContent = "Checking";
-  updateSessionMessage();
-  assert.equal(message.textContent.trim(), "This session is full.", "Read data-session-state and show the full state");
-  assert.equal(message.children.length, 0, "Write plain text, not HTML elements");
-}));
-test("Chooses the open message when the data attribute changes", () => withPreviewLayout(() => {
+test("Show the full message for every non-open state", () => {
   const card = document.querySelector("#session-card");
   const message = document.querySelector("#session-message");
-  assert.exists(card, "Keep #session-card");
-  assert.exists(message, "Keep #session-message");
-  const initial = card.dataset.sessionState;
+  const state = card.getAttribute("data-session-state");
+  const text = message.textContent;
   try {
-    card.dataset.sessionState = "open";
-    updateSessionMessage();
-    assert.equal(message.textContent.trim(), "Places are available.", "Choose the open branch from dataset.sessionState");
+    for (const value of ["full", "closed", "", null, "full"]) {
+      if (value === null) card.removeAttribute("data-session-state");
+      else card.dataset.sessionState = value;
+      message.textContent = "Checking";
+      updateSessionMessage();
+      assert.equal(message.textContent, "This session is full.");
+      assert.equal(message.children.length, 0);
+    }
   } finally {
-    card.dataset.sessionState = initial;
-    updateSessionMessage();
+    if (state === null) card.removeAttribute("data-session-state");
+    else card.setAttribute("data-session-state", state);
+    message.textContent = text;
   }
-}));
+});
+test("Show the open message after each state change", () => {
+  const card = document.querySelector("#session-card");
+  const message = document.querySelector("#session-message");
+  const state = card.getAttribute("data-session-state");
+  const text = message.textContent;
+  try {
+    for (let repeat = 0; repeat < 3; repeat += 1) {
+      card.dataset.sessionState = "full";
+      message.textContent = "Previous message";
+      card.dataset.sessionState = "open";
+      updateSessionMessage();
+      assert.equal(message.textContent, "Places are available.");
+      assert.equal(message.children.length, 0);
+    }
+  } finally {
+    if (state === null) card.removeAttribute("data-session-state");
+    else card.setAttribute("data-session-state", state);
+    message.textContent = text;
+  }
+});

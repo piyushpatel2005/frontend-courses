@@ -1,37 +1,45 @@
 ---
-title: "CSS Rule"
+title: Your first CSS rule
 slug: css-rule
 order: 1
 language: css
-summary: See a complete CSS rule change the background and heading color of a museum exhibit card.
-seo_title: "CSS Rule Style an Exhibit Card | Introduction to CSS"
-seo_description: See a complete CSS rule change the background and heading color of a museum exhibit card.
-seo_keywords: [CSS demo, CSS preview, css-rule-demo]
+runtime: srcdoc
 lesson_type: coding
+summary: Write a CSS declaration that changes a heading while keeping the HTML structure
+  intact.
+seo_title: Your first CSS rule | Introduction to CSS
+seo_description: Write a CSS declaration that changes a heading while keeping the
+  HTML structure intact.
+seo_keywords:
+- CSS
+- your first css rule
 hints:
-  - "This completed example is for reading and previewing before the exercise."
+- 'Put `color: purple;` between the braces of `h1`.'
 ---
 
-In HTML, you used color, font-size, and background-color to see how styles attach to a page. This museum card gives those rules a closer look. Its heading and paragraph are already supplied. HTML gives the words their structure. CSS (Cascading Style Sheets) controls how they look. Open `style.css` beside `index.html` to see the two files working together.
+Welcome to the world of CSS, where plain HTML becomes a page you can shape.
+You will become a page stylist who can explain each color, space, and layout choice.
 
-## Read one rule
+HTML gives a heading its meaning; CSS (Cascading Style Sheets) controls its appearance. The supplied `index.html` contains a heading and a paragraph. Work in `style.css`, the separate stylesheet already connected to that HTML.
+
+A CSS rule has a selector followed by declarations inside braces:
 
 ```css
-h1 {
-  color: #1b4d8c;
+p {
+  color: navy;
 }
 ```
 
-The **selector**, `h1`, chooses every level-one heading. Inside the braces, the **property**, `color`, names what changes: the text color. The **value**, `#1b4d8c`, chooses a particular blue. A property and value form a declaration. A colon separates them, a semicolon ends the declaration, and braces group declarations for one selector.
+The **selector**, `p`, chooses paragraphs. The **property**, `color`, names what changes: text color. The **value**, `navy`, chooses a color. Together `color: navy;` is a declaration. The colon separates property from value, the semicolon ends the declaration, and braces group declarations for the selector.
 
-![A heading rule separated into selector, property, and value.](css-rule-anatomy.svg)
+![CSS rule anatomy.](css-rule-anatomy.svg)
 
-CSS ignores text between `/*` and `*/`; those comments leave notes for the person editing a stylesheet. They do not change the preview.
+The figure uses a hexadecimal color code beginning with `#`; named colors such as `purple` work too. You will compare color formats later. CSS ignores notes between `/*` and `*/`. The numbered TODO is such a comment, not a declaration.
 
-The `body` rule uses `background-color` to paint behind the page content. Its supplied `font-family: system-ui, sans-serif` chooses the device's interface font, with a generic fallback. This is new typography vocabulary: the browser tries the named families from left to right. A generic fallback names a category rather than a particular installed font. Text inside the body can inherit the font: if it has no family of its own, it uses its parent’s family. Not every property inherits; padding and backgrounds, for example, do not. You will practice that distinction after specificity, then work on fonts in the next module.
+Your starter already has the `h1` selector and braces. Add one declaration inside them. The paragraph should not change.
 
-## Change one thing
+## Your Tasks
 
-Press **Run**. You should see a blue heading on a pale page. Change only the heading's color value to `purple`, then Run again. The paragraph should keep its original color. Restore `#1b4d8c` afterward.
+1. In `style.css`, set the `h1` text to `purple` with `color: purple;`.
 
-This demo has no tasks to submit. Next, write the background and heading rules yourself for another exhibit.
+Use **Run** to inspect your change, then **Submit** to check it.

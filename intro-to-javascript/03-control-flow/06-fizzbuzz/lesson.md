@@ -3,6 +3,7 @@ title: "FizzBuzz"
 slug: fizzbuzz
 order: 6
 language: javascript
+runtime: pyodide
 lesson_type: coding
 summary: "Return the FizzBuzz label for each rule with independent supplied probes."
 seo_title: "Challenge: FizzBuzz Announcer | Introduction to JavaScript"
@@ -31,7 +32,7 @@ The inputs in this exercise are positive whole numbers. `=== 0` checks that the 
 
 The probes are supplied. Add one branch at a time and Run; the first completed line is `Both`, followed by `Threes`, `Fives`, and `Ordinary`. Leave the unfinished fallback as `undefined` until task 4. You do not need an array method or a loop to test these individual calls.
 
-Edit `script.js`, Run to inspect the supplied probes, and Submit to check the tasks.
+Edit `script.js`, Run to inspect the supplied probes, and Submit to check the tasks. Each check covers one rule with two calls. These output checks cannot prove the implementation uses branches.
 
 ## Your Tasks
 

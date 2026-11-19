@@ -13,6 +13,9 @@ seo_keywords:
 - JavaScript number input
 - native form validation
 - blank input NaN
+hints:
+- 'Read `seats.valueAsNumber`; `Number.isInteger(quantity)` rejects `NaN` and fractional answers.'
+- 'In `showQuantity()`, call `readQuantity()` and distinguish `null` from a valid number.'
 ---
 
 The earlier forms read names and checkbox strings. A seat request needs a number instead. Adding a number field does not change the type of its `.value`: that property still returns a string. Two strings added with `+` concatenate, so `"2" + "1"` produces `"21"`, not three seats.
@@ -52,4 +55,4 @@ The supplied input listener calls `showQuantity()` while the value changes, so y
 
 Edit `script.js`; leave the native constraints and supplied listeners in place. After the first task, Submit can inspect the return value without depending on a summary. After the second, Run and type 2, clear the field, enter 13, then correct it to 3. The summary should follow every edit. Try the Request button and Enter: invalid values are blocked by the browser, while a valid value reaches the local handler without navigation.
 
-Keep the field's string and numeric views distinct. Use `.value` for text, and choose an explicit numeric conversion when arithmetic is the goal.
+Task 2 depends on task 1: the display needs the reader's current result. Keep the field's string and numeric views distinct. Use `.value` for text, and choose an explicit numeric conversion when arithmetic is the goal.

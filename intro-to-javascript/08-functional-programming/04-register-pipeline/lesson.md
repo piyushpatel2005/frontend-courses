@@ -1,31 +1,35 @@
 ---
-title: "Register Pipeline"
-slug: register-pipeline
+title: "Transform records without mutation"
+slug: "register-pipeline"
 order: 4
-language: javascript
-lesson_type: interactive
-summary: "A course register should show active students only. The first callback receives a student object and returns its `active` flag. The second receives each retained object and returns a label. `join(\" | \")` combines those labels into one string; it does not decide which students belong in the register."
-seo_title: "Student Register with map | Introduction to JavaScript"
-seo_description: "A course register should show active students only. The first callback receives a student object and returns its `active` flag. The second receives each retained object and returns a label. `join(\" | \")` combines those labels into one string; it does not decide which students belong in the register."
-seo_keywords: javascript, interactive demo, practical programming
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Return updated student records without changing the input array or the objects it contains."
+seo_title: "Transform records without mutation | Introduction to JavaScript"
+seo_description: "Return updated student records without changing the input array or the objects it contains."
+seo_keywords: "javascript, transform records without mutation, coding practice"
+hints: ["Use `map` to create the new array and `{ ...student, active: true }` to create each record.", "Put `active: true` after the spread so the original flag does not overwrite it."]
 ---
 
+A pipeline can return a new array and still change its input objects. `map` creates the array, but it does not copy each record for you. If its callback assigns to `student.active`, the original student changes too.
 
-A course register should show active students only. The first callback receives a student object and returns its `active` flag. The second receives each retained object and returns a label. `join(" | ")` combines those labels into one string; it does not decide which students belong in the register.
+Use the object spread syntax you learned earlier to create a new record, then put the changed property after the spread. In `{ ...student, active: true }`, the later `active` value replaces the copied value. Wrapping that object literal in parentheses lets an arrow callback return it directly.
+
+The example returns new seat records while leaving the original `reserved` flags alone. The result is a shallow copy: nested arrays or objects would still be shared. The student records in this exercise contain only primitive fields.
+
+A function with no changes to outside state and the same result values for the same inputs is called **pure**. Updating a caller's record or logging from inside the transformation would be a side effect. Keep the transformation separate from the supplied console probes.
 
 ```javascript run
-const students = [
-  { name: "Ari", course: "JavaScript", active: true },
-  { name: "Bea", course: "CSS", active: false }
-];
-
-const register = students
-  .filter((student) => student.active)
-  .map((student) => `${student.name}: ${student.course}`);
-
-console.log(register.join(" | "));
+const seats = [{ label: "A1", reserved: false }];
+const reserved = seats.map(seat => ({ ...seat, reserved: true }));
+console.log(seats[0].reserved);
+console.log(reserved[0].reserved);
+console.log(seats[0] === reserved[0]);
 ```
 
-## What to notice
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
-Run the example and check `Ari: JavaScript`. Bea is removed by the filter before the label callback runs. Next, supply a larger register and write a reusable transformation.
+## Your Tasks
+
+1. Complete `activateStudents(students)` to return a new array of new records, preserving every property but setting `active` to `true`. Leave the original array and records unchanged, including when a record is already active.

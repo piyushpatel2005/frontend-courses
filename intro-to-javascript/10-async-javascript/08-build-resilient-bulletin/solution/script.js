@@ -9,12 +9,11 @@ function getFeed(name) {
 globalThis.getFeed = getFeed;
 async function compileFeeds(names) {
   const results = await Promise.allSettled(names.map(name => globalThis.getFeed(name)));
-  const headlines = [];
-  const failed = [];
-  results.forEach((item, index) => {
-    if (item.status === "fulfilled") headlines.push(item.value);
-    else failed.push(names[index]);
-  });
+  const headlines = results
+    .filter(item => item.status === "fulfilled")
+    .map(item => item.value);
+  const failed = results.flatMap((item, index) =>
+    item.status === "rejected" ? [names[index]] : []);
   return { headlines, failed };
 }
 globalThis.compileFeeds = compileFeeds;

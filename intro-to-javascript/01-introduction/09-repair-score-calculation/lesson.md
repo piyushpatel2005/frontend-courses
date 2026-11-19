@@ -4,35 +4,40 @@ slug: repair-score-calculation
 order: 9
 language: javascript
 lesson_type: coding
-summary: "Repair a score subtotal before applying its multiplier."
-seo_title: Repair the Score Calculation | JavaScript Coding Exercise
-seo_description: "Repair a score subtotal before applying its multiplier."
-seo_keywords: javascript score debugging, arithmetic grouping, console output
+runtime: pyodide
+summary: "Trace and repair a subtotal, then use it in a final calculation."
+seo_title: "Debug a JavaScript Score Calculation"
+seo_description: "Use labeled Console output to repair a point subtotal and apply a multiplier to the complete result."
+seo_keywords: javascript, debugging, arithmetic, intermediate values
 hints:
-  - Inspect the intermediate values in the Console before changing the final line.
+  - 'Use `+` to combine `basePoints` and `bonusPoints` in `subtotal`.'
+  - 'Read the repaired `subtotal` when calculating `finalScore`.'
 ---
 
+The last calculation charged a fee once, after multiplication. This score has a different rule: add the bonus to the base points first, then multiply the whole subtotal. The correct grouping depends on the rule you are implementing.
 
-In the preceding trace demo, a fixed fee was accidentally multiplied. Here the opposite happened: the awards scoreboard applies a multiplier to base points but **forgets the bonus**. The base is 12, the bonus is 3, and the multiplier is 2; the corrected score is 30.
-
-For comparison, a separate practice score could be grouped like this:
+You can store an intermediate result under a name instead of writing one long expression:
 
 ```javascript run
-const laps = 4;
+const completedPoints = 4;
 const finishBonus = 2;
-const doubled = (laps + finishBonus) * 2;
-console.log(doubled);
+const subtotal = completedPoints + finishBonus;
+const doubled = subtotal * 2;
+console.log("before doubling:", subtotal);
+console.log("after doubling:", doubled);
 ```
 
-Read the starter's two checkpoint lines before editing. `subtotal` should describe the points before the multiplier; `finalScore` should use that subtotal rather than repeating a different formula. Fix one assignment, Run, and compare its line with the task below. The second line stays wrong until you repair its assignment too.
+The statements run in order, so the last calculation reads the subtotal already computed above it. Printing both results lets you find the first point at which a calculation differs from the intended rule. This is **debugging**: locating and correcting a problem in a program.
 
-Edit `script.js`, Run to inspect each checkpoint, then Submit to check the completed tasks. The supplied probes do not need rewriting.
+## Your tasks
 
-## Your Tasks
+The supplied program runs, but both expressions use the wrong calculation. Keep the inputs and logs. Replace the expression after `=` at each numbered edit site.
 
-1. Correct `subtotal` to add the two point values; the provided probe will log `subtotal: 15`.
-2. Correct `finalScore` to multiply `subtotal` by `multiplier`; the provided probe will log `final: 30`.
+1. Repair `subtotal` by adding `basePoints` and `bonusPoints`; its line should print `subtotal: 15`.
+2. Repair `finalScore` by multiplying the repaired `subtotal` by `multiplier`; its line should print `final: 30`.
+
+Task 2 uses the result of task 1. Complete the subtotal first. After that change, Run should show a correct subtotal while the final score still needs repair. Submit reports the two results separately.
 
 ## Introduction complete
 
-You can inspect types, trace intermediate results, and repair a faulty calculation. Check your understanding in the section quiz.
+You can print and name values, inspect their types, and trace a calculation. The quiz checks those ideas. In the next module, you will learn how values can change while a program runs.

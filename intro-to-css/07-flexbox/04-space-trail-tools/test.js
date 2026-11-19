@@ -38,10 +38,16 @@ function atLayoutWidths(element, check) {
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
-test('Make the tool row a flex container.', () => {
+async function waitForLayout() {
+  const deadline = performance.now() + 1500;
+  while (!(innerWidth > 0 && document.body.getBoundingClientRect().height > 0)) {
+    assert.equal(performance.now() < deadline, true, 'The preview must finish layout before checking spacing.');
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+}
+test('Spread the tools across the main axis.', async () => {
+  await waitForLayout();
   expectProperty('.tool-row', 'display', 'flex');
-});
-test('Spread the tools across the main axis.', () => {
   expectProperty('.tool-row', 'justify-content', 'space-between');
   atLayoutWidths(document.querySelector('.tool-row'), () => {
     const row = document.querySelector('.tool-row');

@@ -20,4 +20,5 @@ mina.useEntry();
 mina.useEntry();
 mina.useEntry();
 console.log("after use:", mina.describe(), "|", teo.describe());
-console.log("shared method:", mina.useEntry === teo.useEntry);
+const sharedMethod = typeof WorkshopPass.prototype.useEntry === "function" && mina.useEntry === WorkshopPass.prototype.useEntry && teo.useEntry === WorkshopPass.prototype.useEntry;
+console.log("shared method:", sharedMethod);

@@ -1,0 +1,8 @@
+{
+  "blocks": [
+    {
+      "index": 0,
+      "expected_output": "string\n{\"dish\":\"Soup\",\"servings\":4}"
+    }
+  ]
+}

@@ -1,42 +1,37 @@
 ---
-title: Declaring Variables
+title: "Reassigning with let"
 slug: declaring-variables
 order: 1
 language: javascript
 lesson_type: coding
-validationRules: []
+runtime: pyodide
+summary: "Declare a changing value with let and trace its value before and after assignment."
+seo_title: "Reassigning with let | Introduction to JavaScript"
+seo_description: "Declare a changing value with let and trace its value before and after assignment."
+seo_keywords: "javascript, reassigning with let, beginner programming"
 hints:
-  - "Use const for the food because it does not change."
-  - "Use let for the number because you need to reassign it."
-summary: "Name a fixed food label and update a favorite number in order."
-seo_title: Declaring Variables | Introduction to JavaScript
-seo_description: "Name a fixed food label and update a favorite number in order."
-seo_keywords: javascript, declaring variables, beginner javascript, programming practice
+  - "An assignment uses `favoriteNumber = 8;`, without `let`."
 ---
 
+The introduction used `const` for values that stayed fixed. Use `let` when the same name needs a new value later in the program.
 
-Start by naming a fixed value and a value you can update. This task uses a food label and a favorite number rather than a scoreboard.
-
-Variables give names to values so you can reuse them. `const` prevents reassignment of a name; `let` permits it. The example's `+= 2` is shorthand for `returnedBooks = returnedBooks + 2`. In your task, start at 5 and then assign 8 rather than adding 8.
-
-A declaration introduces a name once. A later assignment uses that name without repeating `let`: writing `returnedBooks = 9` replaces its current value. By contrast, `returnedBooks += 2` reads the old value, adds 2, then stores the result.
-
-The initial and updated probes sit on opposite sides of your assignment. They record the value at those two moments; changing the number later does not rewrite an earlier Console line.
-
-## Example
+A declaration introduces the name once. An assignment replaces its value without repeating `let`:
 
 ```javascript run
 const sectionLabel = "History";
 let returnedBooks = 4;
-returnedBooks += 2;
-console.log(`${sectionLabel}: ${returnedBooks}`);
+console.log(sectionLabel, returnedBooks);
+returnedBooks = 9;
+console.log(sectionLabel, returnedBooks);
 ```
 
-Edit `script.js`, Run to inspect each checkpoint, then Submit to check the completed tasks. The supplied probes do not need rewriting.
+`returnedBooks = 9` means store 9 under that existing name. It does not add 9. The first log still records the earlier value; later assignments do not rewrite Console history. Each Run starts the program again.
 
-## Your Task
+Your starter supplies a fixed food label. Complete a number declaration and then change that number. Keep the update below the initial checkpoint.
 
-1. Set `favoriteFood` to `"tacos"`; the provided probe will log `food: tacos`.
-2. Set the initial `favoriteNumber` to `5`; the provided probe will log `initial number: 5`.
-3. Update `favoriteNumber` to `8`; the provided probe will log `updated number: 8`.
-4. Log `tacos | 8` on its own line using both variables.
+Edit `script.js`. Keep the supplied checkpoints, use Run to inspect the values, then Submit. The checks compare output; they do not prove which syntax you used.
+
+## Your Tasks
+
+1. Replace the initial `0` in `let favoriteNumber` with `5`.
+2. Assign `8` to `favoriteNumber` below the initial log. Do not declare the name again.

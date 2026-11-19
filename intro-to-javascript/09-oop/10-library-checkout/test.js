@@ -19,6 +19,7 @@ test("Return transition", () => {
 });
 
 test("Description in both states", () => {
+  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK other: Coast Guide by J. Reed — available"), true, "Use the current instance's title and author.");
   assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK loan description: River Atlas by N. Vale \u2014 on loan"), true, "Expected checkpoint: CHECK loan description: River Atlas by N. Vale \u2014 on loan");
   assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK description: River Atlas by N. Vale \u2014 available"), true, "Expected checkpoint: CHECK description: River Atlas by N. Vale \u2014 available");
 });

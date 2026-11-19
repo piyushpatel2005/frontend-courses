@@ -11,6 +11,6 @@ console.log(`Step 1: ${canEnter}`);
 const canAsk = false;
 console.log(`Step 2: ${canAsk}`);
 
-// TODO: Step 3: Set entryLabel with canEnter ? "Enter" : "Wait".
-const entryLabel = "";
-console.log(`Step 3: ${entryLabel}`);
+// TODO 3: Reverse doorOpen with !.
+const doorClosed = false;
+console.log(`Step 3: ${doorClosed}`);

@@ -1,39 +1,39 @@
 ---
-title: "Higher Order Functions"
-slug: higher-order-functions
+title: "Wrap a callback in a new function"
+slug: "higher-order-functions"
 order: 1
-language: javascript
-lesson_type: coding
-validationRules: []
-hints:
-  - "Return an inner function that multiplies its input by multiplier."
-  - "Call the returned function with 7 after creating it with 3."
-summary: "A multiplier has two inputs that arrive at different times: first the factor, then the value to multiply. You will return a function that remembers the factor."
-seo_title: Higher-Order Functions | Introduction to JavaScript
-seo_description: "A multiplier has two inputs that arrive at different times: first the factor, then the value to multiply. You will return a function that remembers the factor."
-seo_keywords: javascript, higher-order functions, beginner javascript, programming practice
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Build a reusable wrapper that applies a supplied transformation twice, keeping each returned function independent."
+seo_title: "Wrap a callback in a new function | Introduction to JavaScript"
+seo_description: "Build a reusable wrapper that applies a supplied transformation twice, keeping each returned function independent."
+seo_keywords: "javascript, wrap a callback in a new function, coding practice"
+hints: ["Return a function with a `value` parameter.", "Use `transform(value)` as the input to the second `transform` call."]
 ---
 
+You have passed callbacks to array methods and returned closures from functions. Now combine those ideas: accept a callback and return a new function that uses it. This lets a caller choose the operation while the wrapper controls how it runs.
 
-A multiplier has two inputs that arrive at different times: first the factor, then the value to multiply. You will return a function that remembers the factor.
+A **higher-order function** accepts a function, returns one, or both. In this example, `withOffset` does both. Calling it stores a callback and an offset in a closure. Calling the returned function first transforms the input, then adds the offset.
 
-A higher-order function accepts a function, returns a function, or does both. In the discount example, `makeDiscount(0.2)` returns the inner function; it does not calculate a price yet. Saving that result as `const discount = makeDiscount(0.2)` and then calling `discount(50)` produces 40. The shorter `makeDiscount(0.2)(50)` makes those same two calls. The inner function still has access to `percent` after the outer call has finished. That retained access is a closure. The supplied `?.(7)` probe calls the returned function only if one exists, so the unfinished starter can run.
+The original callback is not called while the wrapper is being created. Pass `double`, not `double(4)`: the latter would pass a number instead of a callable function. Each call to `withOffset` creates its own closure.
 
-## Example
+For the exercise, make a different wrapper: run the same callback twice in sequence. The second call must receive the first call's result. This is not the same as doubling the result of one call.
 
 ```javascript run
-function makeDiscount(percent) {
-  return function (price) {
-    return price * (1 - percent);
+function withOffset(transform, offset) {
+  return function (value) {
+    return transform(value) + offset;
   };
 }
-
-console.log(makeDiscount(0.2)(50));
+const double = value => value * 2;
+const adjusted = withOffset(double, 3);
+console.log(adjusted(4));
+console.log(adjusted(7));
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
 ## Your Tasks
 
-1. Return a function from `makeMultiplier(multiplier)` that multiplies its argument by the remembered factor.
-2. Log `makeMultiplier(3)(7)` on its own line.
+1. Complete `repeatTransform(transform)` so it returns a function that applies `transform` twice to its input, in order. Do not call `transform` until the returned function is called.

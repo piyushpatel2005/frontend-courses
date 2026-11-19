@@ -8,10 +8,13 @@ function getFeed(name) {
 }
 globalThis.getFeed = getFeed;
 async function compileFeeds(names) {
-  // TODO: Step 1: Complete task 1 for compileFeeds(names).
-  // TODO: Step 2: Return a report with a headlines array containing every fulfilled headline in input order.
-  // TODO: Step 3: Add a failed array to that report containing every rejected provider name in input order.
-  // Start all requested feeds and keep both successes and failures.
+  // TODO: Step 1 - start every feed and await all outcomes in results.
+  const results = [];
+  // TODO: Step 2 - collect fulfilled values in input order.
+  const headlines = undefined;
+  // TODO: Step 3 - collect rejected provider names in input order.
+  const failed = undefined;
+  return { headlines, failed };
 }
 globalThis.compileFeeds = compileFeeds;
 async function reportFeeds() {

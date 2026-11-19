@@ -1,0 +1,37 @@
+:root {
+  --ink: #183153;
+  --accent: #e76f51;
+  --paper: #fff8e7;
+}
+body {
+  margin: 0;
+  padding: 3rem;
+  font-family: system-ui, sans-serif;
+  background: var(--paper);
+}
+.field-note {
+  padding: 2rem;
+  border-left: .5rem solid var(--accent);
+  color: var(--ink);
+  background: white;
+}
+button {
+  padding: .65rem .9rem;
+  border: 0;
+  color: white;
+  background: var(--ink);
+  /* TODO: Step 1: Add the color transition. */
+}
+button:hover,
+button:focus-visible {
+  background: var(--accent);
+}
+
+button:focus-visible {
+  outline: 3px solid #183153;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

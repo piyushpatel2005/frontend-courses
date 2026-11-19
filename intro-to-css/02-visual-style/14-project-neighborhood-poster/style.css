@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  /* TODO: Step 1: choose the page background. */
+}
+.poster {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: #fff;
+}
+h1 {
+  margin-top: 0;
+  /* TODO: Step 2: choose the heading color. */
+}
+.details {
+  /* TODO: Step 3: give the details more line spacing. */
+}

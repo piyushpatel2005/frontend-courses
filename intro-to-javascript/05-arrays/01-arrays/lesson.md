@@ -1,42 +1,37 @@
 ---
-title: Arrays
+title: Check whether a value is an array
 slug: arrays
 order: 1
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
-  - "Remember that arrays use zero-based indexing."
-  - "The last item is at colors[colors.length - 1]."
-summary: "The Starline Awards setlist needs an ordered place to store its stops. An array groups values inside square brackets, separated by commas."
-seo_title: Arrays | Introduction to JavaScript
-seo_description: "The Starline Awards setlist needs an ordered place to store its stops. An array groups values inside square brackets, separated by commas."
-seo_keywords: javascript, arrays, beginner javascript, programming practice
+  - "Pass the value to `Array.isArray(value)`."
+  - "Return the boolean directly; an empty array is still an array."
+summary: "Use Array.isArray to distinguish arrays from strings, numbers, and missing values."
+seo_title: "Check arrays with Array.isArray | Introduction to JavaScript"
+seo_description: "Practice Array.isArray in JavaScript with empty arrays, ordinary values, and null before processing a list."
+seo_keywords: javascript, arrays, Array.isArray, array type check
 ---
 
+You have already read array items, looped over them with `for...of`, and collected values with `push`. Before using those operations on an unfamiliar value, check that it really is an array.
 
-The Starline Awards setlist needs an ordered place to store its stops. An **array** groups values inside square brackets, separated by commas.
+`Array.isArray(value)` returns `true` for an array and `false` for anything else. The capital `A` matters. Call this function on `Array`, not on the value being checked.
 
 ```javascript run
-const stops = ["Harbor", "Museum", "Library"];
-console.log(stops[0]);
-console.log(stops.length);
-console.log(stops[stops.length - 1]);
+console.log(Array.isArray(["Harbor", "Museum"]));
+console.log(Array.isArray([]));
+console.log(Array.isArray("Harbor"));
+console.log(Array.isArray(null));
 ```
 
-An **index** is a position starting at zero. Three items have indices 0, 1, and 2; `length` is the count, not the last index. Reading an absent position gives `undefined`.
+The first two results are `true`. An empty array contains no items, but it is still an array. A string may have a `length`, yet it is not an array. `Array.isArray` also safely accepts `null` and `undefined`; it returns `false` rather than trying to read a property from them.
 
-![Three array values occupy indices zero through two; length is three.](array-index-map.svg)
-
-You can replace an item with an assignment such as `stops[1] = "Park"`. That changes the array, a **mutation**. `const` prevents assigning a different array to `stops`; it does not freeze its items.
-
-The supplied probe uses `JSON.stringify(colors)` to turn the array into text with brackets and quotes. You can leave that formatting code alone. Logging an array directly in this course's Console shows comma-separated values instead.
-
-Run the stops example, then build the different color list in your editor.
+`typeof` is not enough for this check: `typeof []` gives `"object"`. Use `Array.isArray` when your question is specifically whether a value is an array.
 
 ## Your Tasks
 
-1. Fill `colors` with `"red"`, `"green"`, and `"blue"` in that order.
-2. Log `red | blue` using index `0` and index `colors.length - 1`.
+1. In `script.js`, replace the temporary return in `isList(value)` so it returns whether `value` is an array. Use `Array.isArray` rather than checking whether the list is nonempty.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+The supplied calls try a populated array, an empty array, a string, a number, `null`, and `undefined`. Leave those calls in place. Run to see the results, then Submit. The checks compare behavior; they cannot prove which expression produced it.

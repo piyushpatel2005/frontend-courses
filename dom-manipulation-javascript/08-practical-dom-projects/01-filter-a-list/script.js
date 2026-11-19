@@ -5,7 +5,7 @@ query.addEventListener("input", () => {
   const term = query.value.trim().toLowerCase();
   let visible = 0;
   for (const recipe of recipes) {
-    recipe.hidden = !recipe.textContent.toLowerCase().includes(term);
+    // TODO 1: Hide this recipe only when its text does not match term.
     if (!recipe.hidden) visible += 1;
   }
   count.textContent = `${visible} recipes found`;

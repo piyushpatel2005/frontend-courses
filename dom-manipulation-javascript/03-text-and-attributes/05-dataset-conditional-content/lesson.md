@@ -13,6 +13,8 @@ seo_keywords:
 - dataset and conditional content
 - browser preview
 - data attributes
+hints:
+  - "Return `card.dataset.status` from `readStatus(card)`, keeping the stored string unchanged."
 ---
 
 The garden card stores its availability in `data-status`. Read that value to choose the message inside the card.
@@ -32,6 +34,12 @@ if (gardenCard.dataset.status === "open") {
 }
 ```
 
-Run: the message says visits are open. Change `data-status` in `index.html` to `closed` and Run again to see the other branch. Restore `open` afterward. The script reads the attribute when it runs; changing metadata alone does not automatically rerun this condition.
+Complete `readStatus(card)` first. The supplied condition then chooses the message from its returned value. Run: the completed function makes the message say visits are open. Change `data-status` in `index.html` to `closed` and Run again to see the other branch. Restore `open` afterward. The script reads the attribute when it runs; changing metadata alone does not automatically rerun this condition.
+
+A missing data attribute gives `undefined` through `dataset`, unlike `getAttribute()`, which returns `null`. A present `data-status=""` gives an empty string. Return those values unchanged rather than inventing a default.
+
+## Your task
+
+1. In `readStatus(card)`, return the supplied card's `dataset.status` value. Keep the supplied branching and output code unchanged.
 
 Page metadata is visible to anyone who inspects the page. Do not put secrets in it. In the next exercise, a supplied function lets you repeat the update after the value changes.

@@ -13,7 +13,8 @@ seo_keywords:
 - preventDefault selective
 - keyboard accessible search
 hints:
-- Return for non-Enter keys before calling preventDefault.
+- 'Return for non-Enter keys before calling `preventDefault()`.'
+- 'Listen for `"submit"` on the form, not for clicks on its button.'
 ---
 
 The recipe box provides a labeled field, Search button, and `showRecipe()` function. That function reads the current field value, trims it, and displays `Finding: ` followed by the term as text. Your job is to connect two ways of requesting it.

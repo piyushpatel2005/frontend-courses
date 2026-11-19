@@ -1,30 +1,39 @@
 ---
-title: "First HTML Page"
-slug: first-html-page
+title: "Your First HTML Page"
+slug: "first-html-page"
 order: 2
-language: html
-summary: Recreate the Meridian signal with the heading and paragraph tags from the preceding demo.
-seo_title: "Build the Meridian Signal | Introduction to HTML"
-seo_description: Practice h1 and p tags by rebuilding a mission signal card after seeing the tags in action.
-seo_keywords: [HTML exercise, HTML practice, h1 tag, p tag, first HTML page]
-lesson_type: coding
-hints:
-  - "Use one `<h1>` for the page's main signal."
-  - "Add a separate `<p>` element for each signal detail."
+language: "html"
+lesson_type: "coding"
+summary: "Write a heading and two paragraphs inside a supplied document frame."
+seo_title: "Your First HTML Page | Introduction to HTML"
+seo_description: "Write a heading and two paragraphs inside a supplied document frame."
+seo_keywords: ["HTML", "your first html page", "HTML practice"]
+hints: ["Use one `<h1>` and a separate `<p>` for each paragraph."]
+runtime: "srcdoc"
 ---
 
-The survey team has reached a new landing site. Write an arrival signal for the bridge using the heading and paragraph tags you just saw in the previous lesson. Choose new words rather than copying the demo's transmission.
+In the previous lesson, you added text inside supplied `h1` and `p` elements. Now write those elements yourself inside the supplied webpage code.
 
-The starter already contains the document setup. Edit `index.html` between `<body>` and `</body>`. Each paragraph needs its own opening `<p>` and closing `</p>`. You can also use the code from previous lesson for reference. There is also a way to check hints and finally, you have an option to check the full solution by clicking on *Solution*.
+The starter file already has the document structure. Your job is to add the visible content inside the `<body>`.
 
-## Your Tasks
+Each paragraph needs its own opening `<p>` and closing `</p>` tag. The heading uses `<h1>` and `</h1>`.
 
-1. Add exactly one `<h1>` that includes **Meridian** or **Signal**.
-2. Add a non-empty `<p>` with an arrival details, something like "Approaching Dock station 101".
-3. Add a second non-empty `<p>` with the team's next step ("Let's get ready for next mission").
+For this short page, you want to add single heading and couple of paragraphs with information like below. This is just an example code.
 
-## Check your page
+```html
+<h1>Kitchen notes</h1>
+<p>Recipes to try next.</p>
+<p>Keep a note of ingredient changes.</p>
+```
 
-Press **Run** to see a heading followed by two paragraphs. Press **Submit** to check each task. If text disappears or runs into the wrong element, compare your opening and closing tags.
+## Exercise
 
-The next lesson explains the document setup that was supplied here.
+Now, it's your turn. Edit `index.html` between `<body>` and `</body>`.
+
+1. Add exactly one `<h1>` with a page title of your choice.
+2. Add a non-empty `<p>` with your first paragraph.
+3. Add a second non-empty `<p>` with a second paragraph.
+
+## Check Your Page
+
+Press **Run** to see your heading followed by two paragraphs. Press **Submit** to check each task. If text disappears or runs into the wrong element, compare your opening and closing tags.

@@ -24,3 +24,4 @@ console.log(`CHECK loan description: ${book.describe()}`);
 const returned = book.returnItem(); const afterReturn = book.available;
 console.log(`CHECK return: ${returned},${afterReturn} | repeat: ${book.returnItem()},${book.available}`);
 console.log(`CHECK description: ${book.describe()}`);
+console.log(`CHECK other: ${new Book("Coast Guide","J. Reed").describe()}`);

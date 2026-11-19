@@ -61,6 +61,10 @@ test("The insertion helper transfers a fragment's two children", () => withPrevi
     assert.exists(fragment, "Insert the prepared DocumentFragment into the list");
     assert.equal(fragment.childNodes.length, 0, "Its children should move out of the fragment");
     for (const card of cards) assert.equal(card.querySelector("span")?.textContent, "Collection item");
+    window.addExhibits();
+    assert.equal(list.children.length, 5, "A repeated call adds two more cards");
+    assert.equal(list.firstElementChild, original, "Keep the sample node");
+    assert.equal(fragment.childNodes.length, 0, "The second fragment also empties");
   } finally {
     Element.prototype.append = append;
     Node.prototype.appendChild = appendChild;

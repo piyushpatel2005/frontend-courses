@@ -1,23 +1,22 @@
 ---
-title: "Color the Market Ticket"
+title: Color the Market Ticket
 slug: color-market-ticket
 order: 2
 language: css
-summary: Build a readable three-color CSS palette for a Lantern Lane Night Market ticket.
-seo_title: CSS Color Palette | Visual Style
-seo_description: Practice CSS color and background-color declarations by styling a readable night-market ticket.
+summary: Practice separate text and surface colors on a small ticket.
+seo_title: Color the Market Ticket | Introduction to CSS
+seo_description: Practice separate text and surface colors on a small ticket.
 seo_keywords:
-  - CSS color exercise
-  - background-color
-  - hex colors
-  - CSS styling
+- CSS
+- color the market ticket
 lesson_type: coding
 hints:
-  - Use `background-color` for the ticket surface and `color` for text.
-  - Keep each declaration inside the selector named in the task.
+- Use `background-color` for the ticket surface and `color` for text.
+- Keep each declaration inside the selector named in the task.
+runtime: srcdoc
 ---
 
-The flyer demo used different colors for surfaces and text. Apply that distinction to this smaller Lantern Lane ticket. Its layout and supporting text are supplied; edit the color rules in `style.css`.
+Color formats describe values; text and background properties decide where those values go. Practice that distinction on this ticket. Its layout and supporting text are supplied; edit the color rules in `style.css`.
 
 Use `background-color` for the ticket and badge surfaces. Use `color` for the heading and badge lettering. Changing a surface does not automatically choose readable text for it.
 

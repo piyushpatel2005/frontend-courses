@@ -13,9 +13,11 @@ seo_keywords:
   - table aria-sort
   - DOM replaceChildren
   - accessible table button
+hints:
+  - 'Replace the body’s children with the ordered elements using `body.replaceChildren(...rows)`.'
 ---
 
-A workshop schedule needs an alphabetical session list. This finished mini-project reorders existing rows when you press the button in the Session header; the button works with keyboard activation too.
+A workshop schedule needs an alphabetical session list. Reorder its existing rows when the button in the Session header is activated, while keeping each room attached to its session.
 
 ## Trace the sort
 
@@ -25,9 +27,15 @@ In `script.js`, `Array.from(body.rows)` copies the current row elements into an 
 
 The three dots in `replaceChildren(...rows)` pass the array elements as separate arguments. Moving an entire row preserves the session-to-room relationship. The expression `condition ? first : second` chooses a value: this handler uses it to switch between ascending and descending.
 
-## Try it in the preview
+`body.rows` is the table section's row collection; each row's `cells[0]` is its first cell. `Array.from` makes an array you can sort without changing the DOM yet. The comparison callback returns a negative number to place `a` before `b`, a positive number to place it after, or zero for an equal comparison. `localeCompare` supplies that sign for text; do not assume it returns exactly `-1` or `1`. This table uses simple text labels, not numeric quantities or dates.
 
-Read the initial order, activate Sort by session twice, and watch the first column and header state each time. Tab to the button and press Enter; it sorts without any custom keyboard listener. In the code, change one session title, run again, and check the alphabetical result before restoring it. The following exercise applies this pattern to a different table.
+The callback already computes the direction, sorts the array, and announces it on the header. Until you insert the ordered rows, changing the array does not change the visible table, so the unfinished preview can announce an order it has not applied.
+
+## Your Tasks
+
+1. In `script.js`, replace the body's children with the ordered `rows` after sorting. Move the existing row nodes rather than generating new markup.
+
+Run after your edit. Activate Sort by session twice and watch the first column and header state each time. Tab to the button and press Enter; it sorts without any custom keyboard listener. The ascending order is Bookbinding, Clay, Printmaking; descending reverses it. Submit also changes a title to check that the same row nodes move with their room cells. The following exercise asks you to implement the sorting callback too.
 
 ## Learn more
 

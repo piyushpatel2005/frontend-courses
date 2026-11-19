@@ -20,6 +20,6 @@ body {
 }
 @media (min-width: 40rem) {
   .forecast {
-    grid-template-columns: repeat(2, 1fr);
+    /* TODO: Step 1: Define the wider columns. */
   }
 }

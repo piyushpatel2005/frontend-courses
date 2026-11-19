@@ -31,6 +31,11 @@ test("Enter in the search field is handled and canceled", () => withPreviewLayou
   const letterAccepted = input.dispatchEvent(new KeyboardEvent("keydown", { key: "p", bubbles: true, cancelable: true }));
   assert.equal(tabAccepted, true, "Do not cancel Tab navigation");
   assert.equal(letterAccepted, true, "Do not cancel ordinary typing");
+  assert.equal(result.textContent, "Finding: Bread", "Other keys must not search");
+  input.value = "  <b>Soup</b>  ";
+  input.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true, cancelable: true}));
+  assert.equal(result.textContent, "Finding: <b>Soup</b>", "Read the current value on repeated searches");
+  assert.equal(result.children.length, 0, "Keep terms literal");
 })));
 test("Form submission shows the same result without navigation", () => withPreviewLayout(() => withRestoredState(async () => {
   const input = document.querySelector("#recipe");
@@ -39,4 +44,7 @@ test("Form submission shows the same result without navigation", () => withPrevi
   const submitted = form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
   assert.equal(submitted, false, "Prevent the form from navigating on submit");
   assert.equal(document.querySelector("#recipe-result").textContent, "Finding: Pie", "The Search button should use the same result");
+  input.value = "   ";
+  assert.equal(form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true})), false);
+  assert.equal(document.querySelector("#recipe-result").textContent, "Finding: ", "Repeat submission reads the current empty term");
 })));

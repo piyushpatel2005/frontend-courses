@@ -13,6 +13,9 @@ seo_keywords:
 - document.readyState
 - window and document
 - vanilla JavaScript initialization
+hints:
+  - "Assign the message to `document.querySelector(\"#startup-status\").textContent`."
+  - "Compare `doc.readyState` with `\"loading\"`; pass `initialize` to `addEventListener()` with `{ once: true }`, or call `initialize()` in the other branch."
 ---
 
 A deferred file runs after parsing. Code can also arrive later, for example when another script loads it. If you always wait for `DOMContentLoaded`, late-arriving code can wait forever: that event has already happened.

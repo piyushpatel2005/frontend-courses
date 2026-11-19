@@ -16,7 +16,7 @@ body {
   font-size: 26px;
 }
 .book-card p {
-  color: #bfd0e5;
+  /* TODO: Step 1: Color the nested paragraph. */
   line-height: 1.6;
 }
 a[target="_blank"] {

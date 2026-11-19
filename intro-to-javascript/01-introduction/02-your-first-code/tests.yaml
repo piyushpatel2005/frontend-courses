@@ -1,8 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "Checkpoint Cedar 8"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "Opening hours"

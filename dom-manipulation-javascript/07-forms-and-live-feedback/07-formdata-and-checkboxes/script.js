@@ -4,7 +4,8 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const visitor = String(data.get("visitor") ?? "").trim();
-  const interests = data.getAll("interest");
+  // TODO 1: Read every current interest value from data.
+  const interests = [];
   if (!visitor) {
     status.textContent = "Enter your name first.";
     return;

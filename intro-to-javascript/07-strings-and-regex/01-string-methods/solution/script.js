@@ -1,29 +1,10 @@
-const phrase = "hello world";
+function caseVersions(text) {
+  return [text.toUpperCase(), text.toLowerCase()];
+}
 
-// Task 1: Uppercase transformation
-
-const upperPhrase = phrase.toUpperCase();
-
-// Supplied check 1: leave this code in place.
-
+// Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + (upperPhrase));
+  console.log("CHECK 1: " + ([caseVersions("Hello World"),caseVersions(" Room 7 "),caseVersions("")].map(pair => JSON.stringify(pair)).join("|")));
 } catch (error) {
   console.log("CHECK 1: pending");
 }
-
-// Task 2: Word membership
-
-const hasWorld = phrase.includes("world");
-
-// Supplied check 2: leave this code in place.
-
-try {
-  console.log("CHECK 2: " + (`${typeof hasWorld} | ${hasWorld}`));
-} catch (error) {
-  console.log("CHECK 2: pending");
-}
-
-// Task 3: Separate combined result
-
-console.log(`${upperPhrase} | ${hasWorld}`);

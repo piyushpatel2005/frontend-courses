@@ -21,7 +21,7 @@ input {
   padding: .7rem;
   border: 2px solid #8ab17d;
   border-radius: .4rem;
-  margin-bottom: .75rem;
+  /* TODO: Step 1: Set input to margin-bottom: .75rem;. */
 }
 input:focus {
   outline: 3px solid #9a3412;

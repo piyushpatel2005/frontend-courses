@@ -1,2 +1,3 @@
 files:
   - path: script.js
+    readonly: false

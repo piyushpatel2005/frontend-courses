@@ -1,0 +1,5 @@
+.bulletin { display: grid; gap: 1rem; }
+article { padding: 1rem; background: #e0f2fe; }
+.bulletin {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}

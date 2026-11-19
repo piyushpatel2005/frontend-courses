@@ -1,7 +1,15 @@
-const seed = document.getElementById("seed-name");
+const seed = document.querySelector("#seed-name");
 seed.value = "Basil";
-const label = document.getElementById("seed-label");
-const text = label.firstChild;
-document.getElementById("current-value").textContent = seed.value;
-document.getElementById("original-value").textContent = seed.getAttribute("value");
-document.getElementById("node-kinds").textContent = `${label.nodeType} / ${text.nodeType}`;
+
+function readCurrent(input) {
+  // TODO: Step 1: Return the current input value.
+  return "";
+}
+
+function readDefault(input) {
+  // TODO: Step 2: Return the HTML value attribute.
+  return "";
+}
+
+document.querySelector("#current-value").textContent = readCurrent(seed);
+document.querySelector("#original-value").textContent = readDefault(seed);

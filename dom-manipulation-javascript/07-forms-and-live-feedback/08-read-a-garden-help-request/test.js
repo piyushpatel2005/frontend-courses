@@ -63,6 +63,7 @@ test("The report begins with the trimmed, literal guest name", () => withPreview
     document.querySelector("#guest").value = "  " + name + "  ";
     submitGarden();
     assert.equal(status.textContent.startsWith(name + " requested "), true);
+    assert.equal(status.textContent.endsWith("."), true, "End the report with a period");
     assert.equal(status.children.length, 0, "Names must not become HTML");
   }
 })));
@@ -72,7 +73,7 @@ test("Blank names replace the old request with an error", () => withPreviewLayou
     document.querySelector("#guest").value = blank;
     status.textContent = "Prior request";
     submitGarden();
-    assert.includes(status.textContent.toLowerCase(), "enter your name");
+    assert.equal(status.textContent, "Enter your name to request help.");
     assert.equal(status.textContent.includes("requested"), false);
   }
 })));

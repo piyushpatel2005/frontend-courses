@@ -1,19 +1,31 @@
 ---
-title: Read an Unordered Supply List
-slug: unordered-lists
+title: "Unordered lists"
+slug: "unordered-lists"
 order: 1
-language: html
-lesson_type: coding
-summary: Build a bulleted list for items without a fixed sequence.
-seo_title: Read an Unordered Supply List | Introduction to HTML
-seo_description: Build a bulleted list for items without a fixed sequence.
-seo_keywords: [HTML unordered list, ul element, li element]
+language: "html"
+lesson_type: "coding"
+summary: "Add an item inside a bulleted list."
+seo_title: "Unordered lists | Introduction to HTML"
+seo_description: "Add an item inside a bulleted list."
+seo_keywords: ["HTML", "unordered lists", "HTML practice"]
+runtime: "srcdoc"
 ---
 
-The garden table needs three supplies, but no one has to pack them in a particular order. Run the completed page and look for bullets.
+A paragraph works for a sentence; a list works for related items. Use `<ul>` when their sequence is not important. Put each item in its own `<li>` inside the list.
 
-An unordered list uses `<ul>` around its `<li>` items. The list element holds the group; each item is its own child. Choose this shape when sequence would imply a rule that does not exist.
+```html
+<ul>
+  <li>Notebook</li>
+  <li>Pencil</li>
+</ul>
+```
 
-## Check the preview
+The browser supplies the bullets. Do not type bullet characters into paragraphs or place loose text directly in `ul`.
 
-Remove one `<li>` temporarily and Run: one bullet disappears while the other items remain. Restore it before building your own list on the next page.
+## Exercise
+
+The list container and its first two items are supplied in `index.html`.
+
+1. Add a third `<li>` containing `Plant labels` inside the existing `<ul>`, after `Watering can`.
+
+Run to see another bullet, then Submit.

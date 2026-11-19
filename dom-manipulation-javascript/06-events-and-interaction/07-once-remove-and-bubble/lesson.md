@@ -1,25 +1,26 @@
 ---
-title: "Once Remove And Bubble"
+title: "Choose a listener's lifetime"
 slug: once-remove-and-bubble
 order: 7
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Limit or remove click listeners and decide when a child click should bubble to its parent.
-seo_title: Once, Remove, and Bubble | DOM Manipulation with JavaScript
-seo_description: Compare once listeners, removeEventListener, click bubbling, and stopPropagation in a small browser
-  example.
+summary: Remove a listener after its first response or explicitly when it is no longer needed.
+seo_title: Listener Lifetime and Removal | DOM Manipulation with JavaScript
+seo_description: Compare automatic once removal with removeEventListener using the same registered function reference.
 seo_keywords:
 - once click listener
 - removeEventListener
-- event bubbling stopPropagation
+- listener lifetime
+hints:
+- 'Use `chime.removeEventListener("click", ring)` with the same `ring` function reference.'
 ---
 
-The museum sound desk has a one-time announcement, a chime that can be disabled, and Normal and Quiet buttons inside a panel. They illustrate different reasons to limit a response.
+The museum sound desk has an announcement that should respond once and a chime that should respond until disabled. Both controls need a listener with a limited lifetime.
 
 Pass `{ once: true }` as the third argument to `addEventListener` to remove that listener after its first invocation. For later cleanup, `removeEventListener("click", ring)` must receive the same function object used at registration. A new function with identical source is still a different object. The capture setting must match too; these examples use the default, `false`.
 
-Clicks normally bubble to ancestors. The Normal button writes Normal, then the panel writes Panel. Quiet calls `event.stopPropagation()` so its click does not continue to the panel. It still runs the button's own response. Stopping propagation does not cancel a browser default, and `preventDefault` does not stop propagation.
+Automatic removal suits a response whose lifetime ends at its first invocation. Explicit removal suits one that remains active until another action ends it. Neither removes the button itself, and neither prevents other listeners on that button from running.
 
 ```javascript
 chime.addEventListener("click", ring);
@@ -28,8 +29,8 @@ disable.addEventListener("click", () => {
 });
 ```
 
-## Try the preview
+## Your Tasks
 
-Run and activate the announcement three times; the count stays at one. Ring the chime, disable it, then ring again; its count should stop.
+1. Complete the Disable chime callback in `script.js` so it removes the registered `ring` click listener from `chime`.
 
-Compare Normal and Quiet in the action log. Use propagation control only for the specific child that needs it, since other ancestor listeners may need ordinary clicks. Run again to restore listeners and counters before repeating the experiment.
+The one-time announcement is supplied as the automatic-removal variant. Run and activate it three times; the count stays at one. Ring the chime twice, disable it, then ring again; its count should stop. Disabling twice should be harmless. Run resets the document and registers the listener again. The next lesson reviews these lifetime choices before controlling how far one click travels.

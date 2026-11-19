@@ -14,8 +14,8 @@ seo_keywords:
   - aria-sort ascending descending
   - DOM mini project
 hints:
-  - Copy rows into an array with Array.from(tbody.rows), then compare first-cell text.
-  - Keep aria-sort on the column header; replaceChildren moves the original rows.
+  - 'Copy rows with `Array.from(body.rows)`, then compare first-cell text with `localeCompare`.'
+  - 'Keep `aria-sort` on the column header; `replaceChildren(...rows)` moves the original rows.'
 ---
 
 The neighborhood tool library lists available resources out of order. Add a sort button to the Resource header, then make it reorder the three existing rows alphabetically in either direction. The preceding workshop demo shows the full pattern.
@@ -67,6 +67,8 @@ Edit `index.html` for the button and `script.js` for the marked listener steps. 
 1. In the Resource header, add a labelled `type="button"` sort control with `id="sort-resources"` and initialize that header with `aria-sort="none"`.
 2. On its first click, sort whole resource rows A–Z and mark the header `aria-sort="ascending"`.
 3. On the next click, sort the whole rows Z–A and mark `aria-sort="descending"`; keep alternating on subsequent clicks.
+
+Tasks 2 and 3 depend on the button from task 1. Task 3 also needs the sorting and announcement code from task 2; changing a direction variable alone cannot reorder anything. Replace the temporary `const direction = "ascending"` for task 3 instead of declaring a second variable with that name.
 
 Try keyboard activation, then click again. Watch both columns: a category must stay with its resource, while the header's announced direction follows the visible order.
 

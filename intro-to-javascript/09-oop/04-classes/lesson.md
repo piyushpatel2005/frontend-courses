@@ -3,6 +3,7 @@ title: Classes
 slug: classes
 order: 4
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
@@ -35,7 +36,7 @@ class WorkshopSession {
 console.log(new WorkshopSession("Testing", 12).topic);
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`, then Run to inspect the supplied checkpoints. Submit checks the tasks in order. Keep the supplied probes. The balance checks need the constructor; the deposit and withdrawal probes also use `getBalance()`. The final description needs the completed transactions, and its log needs `toString()`. The output grader gives behavioral feedback but cannot enforce class syntax or rule out fixed printed answers.
 
 ## Your Tasks
 
@@ -44,4 +45,4 @@ Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Su
 3. Implement `deposit(amount)` to add positive amounts and leave the balance unchanged otherwise.
 4. Implement `withdraw(amount)`: return `false` without changing the balance for nonpositive amounts or insufficient funds; otherwise subtract and return `true`.
 5. Return an instance-based description from `toString()` in the format `BankAccount(owner: Alice, balance: $120)` after the supplied transactions.
-6. Log the current account description prefixed by `mission result: `; use the account after the supplied deposit and withdrawal.
+6. Log the current account description prefixed by `account result: `; use the account after the supplied deposit and withdrawal.

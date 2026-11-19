@@ -4,35 +4,35 @@ slug: missing-values
 order: 5
 language: javascript
 lesson_type: coding
-summary: Recognize undefined and null and choose a fallback without replacing zero.
-seo_title: Missing values and deliberate emptiness | Introduction to JavaScript
-seo_description: Recognize undefined and null and choose a fallback without replacing zero.
-seo_keywords: [javascript, missing values, beginner programming]
+runtime: pyodide
+summary: "Distinguish an absent value from a deliberately empty selection."
+seo_title: "JavaScript Missing Values: undefined and null"
+seo_description: "Recognize undefined and null, distinguish them from text, and represent an empty selection."
+seo_keywords: [javascript, undefined, "null", missing values]
 hints:
-  - Complete one numbered change and inspect its supplied checkpoint before moving on.
+  - 'Use `null` without quotes for the empty selection.'
+  - 'The string `"null"` contains text; it is not the value `null`.'
 ---
 
+A value can be missing without being zero or empty text. JavaScript has two values you will encounter for this situation: `undefined` and `null`.
 
-A field can be missing even when the rest of a record is usable. `undefined` commonly means no value was supplied: a `let` declaration without an initializer has that value. `null` is an explicit value you can choose to mean “nothing selected.” Neither is the text `"undefined"` or `"null"`.
+`undefined` commonly means no value was supplied. `null` is a value you deliberately choose to represent no selection or no result. Neither is a string.
 
 ```javascript run
-let deliveryNote;
-const chosenLocker = null;
-console.log(deliveryNote, chosenLocker);
-console.log(deliveryNote ?? "No note");
-console.log(0 ?? 8);
+const missingNote = undefined;
+const selectedLocker = null;
+console.log(missingNote);
+console.log(selectedLocker);
+console.log(typeof missingNote);
+console.log(typeof selectedLocker);
 ```
 
-`left ?? fallback` evaluates the fallback only when the left value is `null` or `undefined`. Zero and empty text stay as they are. Do not replace a legitimate zero just because a field is optional.
+Here the note is absent and no locker is selected. The first two logs print those values. The last two inspect their types. `typeof undefined` gives the string `"undefined"`. For historical reasons, `typeof null` gives `"object"`. This is a quirk of `typeof`, not a sign that `null` contains an object you can use.
 
-`typeof undefined` is `"undefined"`. For historical reasons, `typeof null` is `"object"`; that does not make null a usable object. Check `value === null` when you need to recognize that exact value. `===` compares without converting types; the decisions section will give you more practice with it.
+Do not substitute `0`, `false`, or `""` automatically. Those can be real data: zero remaining places, a false yes-or-no answer, or text with no characters. Your program decides what a missing value means for the particular field.
 
-The fields below represent a missing note, no selected seat, and a real count of zero. Report their values rather than inventing a replacement for the source data.
+## Your task
 
-Edit `script.js`. Leave the supplied probes in place; Run after each change and Submit to check the ordered tasks.
+The starter has a placeholder for a seat selection. Its supplied check uses `===`, which asks whether two values are strictly equal, without changing their types. It prints `true` only when the value is actually `null`, rather than the string `"null"`. You will write comparisons yourself in the operators module.
 
-## Your Tasks
-
-1. Set `noSeat` to `null`, without quotes.
-2. Set `noteLabel` to `incomingNote ?? "No note"`.
-3. Set `reportedCount` to `remaining ?? 10`, keeping the genuine zero.
+1. In `script.js`, replace `"pending"` with `null` as the value of `noSeat`. Keep the supplied check unchanged.

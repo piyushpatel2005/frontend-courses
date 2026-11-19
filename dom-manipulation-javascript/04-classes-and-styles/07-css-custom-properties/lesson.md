@@ -13,6 +13,8 @@ seo_keywords:
 - style.setProperty
 - style.removeProperty
 - CSS variables DOM
+hints:
+- 'Use `card.style.setProperty("--accent", "#b54435")` rather than assigning the badge color.'
 ---
 
 The market card uses one accent color for its border and badge. Change that shared value rather than setting two separate colors from JavaScript.
@@ -27,6 +29,12 @@ card.style.removeProperty("--accent");
 
 The first call sets an inline value on the card, overriding its stylesheet default. The second removes that inline declaration so the default applies again. It does not remove the stylesheet rule or erase the badge's styling.
 
-The completed click callbacks also update a status paragraph. Run and press Warm accent: both border and badge become brick red. Press Default accent: both return to blue. Change the warm hex color in `script.js`, Run, then restore it.
+The supplied click callbacks update a status paragraph and restore the default accent. The Warm accent color assignment is missing. Its status alone cannot prove the color changed; inspect both the border and badge.
 
 For debugging, `card.style.getPropertyValue("--accent")` reads the inline declaration only. `getComputedStyle(card).getPropertyValue("--accent")` reads the effective value after CSS rules apply. Keep color choices to a known palette rather than putting arbitrary visitor text into CSS. The next card uses the same set-and-remove pattern with a different palette.
+
+## Your Tasks
+
+1. In the Warm accent callback in `script.js`, set `--accent` on the card to `#b54435` with `style.setProperty`.
+
+Run and alternate Warm accent and Default accent twice. Both the border and inherited badge color should change together; resetting should leave no inline `--accent` declaration.

@@ -3,11 +3,12 @@ title: "Switch Case"
 slug: switch-case
 order: 7
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
   - "Each `case` matches the value after `switch (expression)`."
-  - "A return exits the function, so returning cases do not need break."
+  - "A `return` exits the function, so returning cases do not need `break`."
   - "Use `default` as the catch-all (like `else`)."
 summary: "Group exact day-name cases in a switch with an unknown-name fallback."
 seo_title: Switch Statement | Introduction to JavaScript
@@ -51,13 +52,13 @@ switch (light) {
 }
 ```
 
-Adjacent cases can share a result. The switch matches exact values: `"Saturday"` is not the same as `"saturday"`.
+Adjacent cases can share a result. The switch compares using strict equality, like `===`. It matches exact values: `"Saturday"` is not the same as `"saturday"`.
 
 The starter supplies `switch (day)` and all calls. Add each group of cases inside that switch. An empty case falls through to the next case, so Saturday can share Sunday's return without duplicating the result. A returned value ends the function; do not add a separate `break` after it.
 
 Run after each group. The weekend line completes first, then the weekday line, then unknown names. Incomplete groups reach the `undefined` fallback and remain visible rather than stopping the script.
 
-Edit `script.js`, Run to inspect the supplied probes, and Submit to check the tasks.
+Edit `script.js`, Run to inspect the supplied probes, and Submit to check the tasks. Each group has an independent check. The output checks cannot enforce the use of `switch`.
 
 ## Your Tasks
 

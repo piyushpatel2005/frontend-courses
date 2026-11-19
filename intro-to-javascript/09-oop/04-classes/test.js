@@ -19,5 +19,5 @@ test("Describe accounts", () => {
 });
 
 test("Standalone account", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("mission result: BankAccount(owner: Alice, balance: $120)"), true, "Expected checkpoint: mission result: BankAccount(owner: Alice, balance: $120)");
+  assert.equal(OUTPUT.split(/\r?\n/).includes("account result: BankAccount(owner: Alice, balance: $120)"), true, "Expected checkpoint: account result: BankAccount(owner: Alice, balance: $120)");
 });

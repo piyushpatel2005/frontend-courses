@@ -9,6 +9,8 @@ summary: Cancel a previous asynchronous lookup so slow results cannot replace fr
 seo_title: 'AbortController fetch race prevention | Beginner'
 seo_description: Cancel a previous asynchronous lookup so slow results cannot replace fresh ones.
 seo_keywords: AbortController, stale fetch, race condition
+hints:
+  - "Use `districtController?.abort()`. Aborting the new controller instead would cancel the request you just chose."
 ---
 
 Click Slow: North, then quickly click Fast: South. South should remain on the board even after the older lookup would have finished. Both results come from local timers; the demo never contacts a town service.
@@ -31,7 +33,14 @@ Read `lookUpDistrict()` in `script.js`. It checks the HTTP status, awaits JSON, 
 
 The mock rejects with a `DOMException` named `AbortError` when cancelled. That name lets `catch` distinguish an expected cancellation from a genuine current failure. The fixture also checks signals that were already aborted before the call and removes listeners when its timer finishes.
 
-Run the demo with a longer slow delay, such as `800`, to make the overlap easier to trigger. Restore it afterwards. The ferry exercise supplies the request plumbing so you can focus on the loading, cancellation, result, and error helpers.
+The starter creates a new controller for each lookup, passes its signal and guards both success and failure. It does not yet abort the previous controller, so the old signal never becomes aborted. That is the missing link.
+
+## Your Tasks
+
+1. In `script.js`, replace TODO 1 by aborting the previous `districtController` only if it exists. Do this before assigning the new controller.
+
+
+After the edit, start North and then South. South should stay visible. The delays only make the scenario visible; the checks release controlled requests in reverse order and do not grade elapsed time. The ferry exercise practices the separate loading, cancellation, result and error helpers.
 
 ## Learn more
 

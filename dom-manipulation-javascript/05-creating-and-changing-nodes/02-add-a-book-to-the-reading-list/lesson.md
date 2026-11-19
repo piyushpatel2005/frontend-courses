@@ -13,12 +13,12 @@ seo_keywords:
 - JavaScript list item
 - safe textContent
 hints:
-- Set textContent before calling append on the list.
+- 'Set `textContent` before returning the node; call `append` on the list.'
 ---
 
 The library list already contains The Secret Garden. Your JavaScript will prepare a second book and then insert it. Leave the supplied HTML and CSS in place; edit `script.js`.
 
-The garden demo performed creation and insertion together. Here the supplied `makeBook(title)` function separates them so you can check the invisible step first. `return` hands the created element back to its caller; it does not insert it. For example, a menu helper could return a prepared `li` to whichever menu needs it.
+The supply lesson separated preparation from supplied insertion. Here you write both steps. `makeBook(title)` prepares the node; `return` hands it back to its caller without inserting it. The append task uses that returned node, so task 2 depends on task 1. Finish the helper before writing its insertion call.
 
 The supplied `window.makeBook = makeBook` makes the helper available to the checks. Leave that line in place. It stores the function reference without calling the function.
 

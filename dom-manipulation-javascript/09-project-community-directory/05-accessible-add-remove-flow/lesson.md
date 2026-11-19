@@ -8,15 +8,16 @@ lesson_type: coding
 summary: 'Explore a seed-swap table: new rows use textContent, and one parent handles
   Remove clicks.'
 seo_title: Trace safe additions and delegated removal | DOM Manipulation with JavaScript
-seo_description: A completed seed-swap form safely adds entries and delegates removal
-  with accessible feedback.
+seo_description: Keep keyboard focus useful after a delegated removal in a seed-swap list, with safe additions and feedback supplied.
 seo_keywords:
 - JavaScript DOM manipulation
 - accessible delegated removal demo
 - browser DOM project
+hints:
+- 'After removal and its announcement, call `seedName.focus()` to return to the surviving input.'
 ---
 
-The seed-swap table is a separate completed example. Its form adds varieties, and its one stable list listener removes both the original row and rows created later.
+The seed-swap table supplies additions and delegated removal. Complete the focus handoff after a row disappears, before combining these behaviors with the directory's search and selection.
 
 ## Follow both events
 
@@ -24,4 +25,10 @@ The seed-swap table is a separate completed example. Its form adds varieties, an
 
 Run it with `<em>Marigold</em>`, remove the new entry, then remove Sunflower. You should see literal brackets and two working buttons. In the directory exercise you will reuse the *mechanics* while retaining search and selected details; it has different fields and data.
 
-After an invalid submission, focus stays on the field that needs a value. After adding or removing, it returns to that field. Try removing the last row with Space; you should still have a focused control. Duplicate varieties are separate entries in this example.
+After an invalid submission or a successful addition, the supplied code focuses the seed field. Removal needs the same handoff: deleting the focused Remove button leaves that control unavailable. Move focus to the surviving seed field after the row has been removed and announced.
+
+## Your Tasks
+
+1. At the end of the delegated removal callback in `script.js`, focus `seedName` so keyboard users can continue after removal.
+
+Run and remove the last row with Space while its Remove button is focused. The seed field should become focused. Add another variety and repeat, then Submit. Duplicate varieties are separate entries in this example; moving focus must not remove an extra row.

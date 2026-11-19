@@ -3,19 +3,20 @@ title: Scope
 slug: scope
 order: 3
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
-  - "Use the outer siteName inside your function."
-  - "Create a local sectionName inside the function and return a combined string."
-summary: "A backstage label needs a shared site name and a section name used only while building the label. Scope is the part of your program where a variable name is available."
+  - "Use the outer `siteName` inside your function."
+  - "Create a local `sectionName` inside the function and return a combined string."
+summary: "A page label can use a shared site name and a section name local to the function that builds it. Scope is the part of your program where a variable name is available."
 seo_title: Scope | Introduction to JavaScript
-seo_description: "A backstage label needs a shared site name and a section name used only while building the label. Scope is the part of your program where a variable name is available."
+seo_description: "A page label can use a shared site name and a section name local to the function that builds it. Scope is the part of your program where a variable name is available."
 seo_keywords: javascript, scope, beginner javascript, programming practice
 ---
 
 
-A backstage label needs a shared site name and a section name used only while building the label. **Scope** is the part of your program where a variable name is available.
+A page label can use a shared site name and a section name local to the function that builds it. **Scope** is the part of your program where a variable name is available.
 
 ```javascript run
 const gardenName = "East Garden";
@@ -39,4 +40,4 @@ Run the example and notice that only the shared name gets its own outside log.
 2. Complete `buildLabel()`: declare local `sectionName = "Variables"` and return `${siteName} - ${sectionName}`.
 3. Log the returned value of `buildLabel()` on its own line.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+Edit `script.js`, then Run after each step. Keep the supplied probes. Task 2 reads the site name from task 1, and task 3 uses the completed label. Submit checks output, not declaration locations; follow the scope requirements even if another implementation could print the same words.

@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "20"
+      "expected_output": "6"
     }
   ]
 }

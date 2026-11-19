@@ -9,7 +9,7 @@ function paint() {
   }
 }
 document.querySelector("#update-session").addEventListener("click", () => {
-  bookings[0].time = "09:30";
+  // TODO 1: Update the first booking's time to "09:30" before painting.
   paint();
 });
 paint();

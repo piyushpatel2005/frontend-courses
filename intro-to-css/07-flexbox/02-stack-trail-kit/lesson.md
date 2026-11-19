@@ -1,25 +1,28 @@
 ---
-title: "Stack the Trail Kit"
+title: Stack the Trail Kit
 slug: stack-trail-kit
 order: 2
 language: css
-summary: "A flex container has a main axis; `flex-direction` changes it."
-seo_title: "Flex Direction | Introduction to CSS"
-seo_description: "Practice stacking trail-kit cards using display flex and flex-direction column."
-seo_keywords: [CSS, exercise-flex-direction, layout, CSS exercise]
+summary: Turn a supplied flex row into a top-to-bottom column of kit cards.
+seo_title: Stack the Trail Kit | Introduction to CSS
+seo_description: Turn a supplied flex row into a top-to-bottom column of kit cards.
+seo_keywords:
+- CSS
+- stack the trail kit
 lesson_type: coding
 hints:
-  - "Use the demo as a reference, but write the rules yourself."
-  - "Run Preview before Submit to inspect the visible result."
+- 'Keep the supplied `display: flex` on `.kit-row`, the parent.'
+- Replace `row` with `column` in its `flex-direction` declaration.
+- Run Preview before Submit to inspect the visible result.
+runtime: srcdoc
 ---
 
-The demo switched between a row and a column. Here the supplied cards list a different kit: Water, Torch, and Whistle. Arrange them vertically using Flexbox.
+The preceding lesson made a flex container with `display: flex`. That declaration is already supplied here. The new cards—Water, Torch, and Whistle—start in a row. Turn their main axis downward to arrange them vertically using Flexbox.
 
-Edit `.kit-row` in `style.css`. The HTML, colors, padding, and gap are supplied. The starter already looks like a stack because block elements normally appear one below another; that is not yet a flex column.
+Edit `.kit-row` in `style.css`. Keep its supplied `display: flex`, gap, and card styling. Replace the existing `flex-direction: row` value rather than removing flex layout: ordinary block cards can look stacked too, but they are not flex items.
 
 ## Your Tasks
 
-1. Set `.kit-row` to `display: flex`.
-2. Set `.kit-row` to `flex-direction: column`.
+1. In `style.css`, replace `.kit-row`'s `flex-direction: row` with `flex-direction: column` so its flex items stack from top to bottom.
 
-Run Preview after each change. Step 1 makes a row using Flexbox's default direction. Step 2 turns that row into a top-to-bottom list. Submit after each step to check your progress.
+Use **Run** to compare the starting row with your column, then **Submit** to check the active flex layout and the cards' top-to-bottom order.

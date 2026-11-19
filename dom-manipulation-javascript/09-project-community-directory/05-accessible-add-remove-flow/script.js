@@ -30,5 +30,5 @@ seedList.addEventListener("click", (event) => {
   const name = row.querySelector("span").textContent;
   row.remove();
   seedStatus.textContent = `${name} removed.`;
-  seedName.focus();
+  // TODO 1: Return keyboard focus to the surviving seed field.
 });

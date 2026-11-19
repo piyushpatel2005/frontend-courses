@@ -5,6 +5,9 @@ order: 8
 language: javascript
 runtime: srcdoc
 lesson_type: coding
+hints:
+  - 'Keep each rejected outcome index so you can read `names[index]`.'
+  - 'Use `filter` and `map` to collect fulfilled values, or a loop that checks `item.status`.'
 summary: Aggregate independent offline award feeds with Promise.allSettled despite
   partial failures.
 seo_title: 'Project: Resilient Awards Feed | Introduction to JavaScript'
@@ -25,11 +28,19 @@ When reading outcomes, index `i` still refers to `names[i]`, even when a later r
 
 ## Your Tasks
 
-1. In async `compileFeeds(names)`, start every fixture call together and await all outcomes with `Promise.allSettled`, including rejections.
-2. Return a report with a `headlines` array containing every fulfilled headline in input order.
-3. Add a `failed` array to that report containing every rejected provider name in input order.
+1. In async `compileFeeds(names)`, replace the `results` placeholder: start every fixture call together and await all outcomes with `Promise.allSettled`, including rejections.
+2. Replace `headlines = undefined` with an array containing every fulfilled headline in input order.
+3. Replace `failed = undefined` with an array containing every rejected provider name in input order.
 4. Implement `reportFeeds()` to await `globalThis.compileFeeds(["stage", "press", "voting"])` and log the returned arrays as `Headlines: Stage ready, Votes counted | failed: press`.
 
-Edit `script.js`, **Run** to inspect the Console, then **Submit**. The reporter's startup call is supplied. Task 1 can pass before you return a report; tasks 2 and 3 check the report without requiring any log. The final check supplies its own report to test your formatting separately.
+Edit `script.js`, **Run** to inspect the Console, then **Submit**. The reporter's startup call and the report object are supplied. Task 1 can pass while the report's fields are unfinished. Tasks 2 and 3 need task 1's outcomes but do not require any log. The final check supplies its own report to test your formatting separately.
+
+## Hints
+
+Array callbacks can receive the original zero-based index as a second parameter: `(item, index) => ...`. Keep that index before filtering, because a filtered array has new positions.
+
+- Use `filter` followed by `map` for the successful values.
+- For failed names, retain the original outcome index. A `forEach` loop can append `names[index]` only for rejected outcomes. Alternatively, `flatMap` can return `[names[index]]` for a failure and `[]` for a success.
+- Use `.join(", ")` to format each returned array.
 
 This policy keeps partial successes but does not retry failures. The next pair adds a bounded retry loop for a single operation.

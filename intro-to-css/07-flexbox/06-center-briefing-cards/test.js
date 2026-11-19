@@ -24,11 +24,18 @@ function expectProperty(selector, property, value) {
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
-test('Make the briefing row a flex container.', () => {
+async function waitForLayout() {
+  const deadline = performance.now() + 1500;
+  while (!(innerWidth > 0 && document.body.getBoundingClientRect().height > 0)) {
+    assert.equal(performance.now() < deadline, true, 'The preview must finish layout before checking alignment.');
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+}
+test('Center the cards on the cross axis.', async () => {
+  await waitForLayout();
   expectProperty('.briefing-row', 'display', 'flex');
-});
-test('Center the cards on the cross axis.', () => {
   expectProperty('.briefing-row', 'align-items', 'center');
   const cards = rects('.briefing-row');
+  assert.equal(cards.every(r => r.width > 0 && r.height > 0), true, 'The cards must have visible layout boxes.');
   assert.equal(cards.every(r => near(r.top + r.height / 2, cards[0].top + cards[0].height / 2)), true, 'Align the vertical centers of all three cards.');
 });

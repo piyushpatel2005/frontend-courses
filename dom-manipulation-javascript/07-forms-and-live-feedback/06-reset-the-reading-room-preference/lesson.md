@@ -12,6 +12,9 @@ seo_keywords:
 - JavaScript form reset patterns
 - change event patterns
 - sync form UI
+hints:
+- 'Pass `renderLights` to the select’s `"change"` listener.'
+- 'Use a reset callback containing `setTimeout(renderLights, 0)` so the summary reads the restored value.'
 ---
 
 The reading room starts with Warm lighting. The supplied `renderLights()` copies the select's current value to its summary, but neither change nor reset calls it yet.

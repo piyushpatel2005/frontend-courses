@@ -1,44 +1,39 @@
 ---
-title: Array Mutation Methods
+title: Remove the last array item
 slug: array-mutation-methods
 order: 4
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
-  - "Use push() to add an item to the end of the array."
-  - "Use pop() to remove and store the last item."
-summary: "The setlist queue grows when an item arrives and shrinks when its last item is removed. `push(value)` adds at the end; `pop()` removes and returns the last value."
-seo_title: Array Mutation Methods | Introduction to JavaScript
-seo_description: "The setlist queue grows when an item arrives and shrinks when its last item is removed. `push(value)` adds at the end; `pop()` removes and returns the last value."
-seo_keywords: javascript, array mutation methods, beginner javascript, programming practice
+  - "Call `values.pop()` without an argument."
+  - "Return the removed value, not the array's new length."
+summary: "Use pop to remove and return the last item from an array."
+seo_title: "Remove array items with pop | Introduction to JavaScript"
+seo_description: "Practice JavaScript Array.pop, including the changed array, its returned value, and empty-array behavior."
+seo_keywords: javascript, array pop, array mutation, remove last item
 ---
 
-
-The setlist queue grows when an item arrives and shrinks when its last item is removed. `push(value)` adds at the end; `pop()` removes and returns the last value.
+You used `push` to add values at the end of an array. `pop()` works at the same end: it removes the last item and returns that item.
 
 ```javascript run
-const wateringQueue = ["fern", "ivy"];
-wateringQueue.push("orchid");
-console.log(wateringQueue.join(","));
-const lastPlant = wateringQueue.pop();
-console.log(lastPlant, wateringQueue.join(","));
+const plants = ["fern", "ivy"];
+plants.push("orchid");
+const removed = plants.pop();
+console.log(removed);
+console.log(plants.length);
+console.log(plants[plants.length - 1]);
 ```
 
-`join(",")` makes a string by placing commas between the values. It does not change the array. `push()` returns the new length, not the added item; `pop()` returns the removed item, or `undefined` for an empty array.
+The removed value is `"orchid"`. The same array now contains two items and ends with `"ivy"`. This change to an existing value is called **mutation**. A `const` declaration prevents reassignment of the variable, not changes to its array.
 
-Both mutation methods change the existing array. If you write `const other = wateringQueue`, the two names refer to the same array: `other.push(...)` changes what both names see.
-
-The diagram also previews `slice()`, which copies the outer array. You will use it in the next lesson.
-
-![Two names can refer to one array; slice creates a separate outer array.](shared-array-copy.svg)
-
-Run the example and compare the queue before and after removal. In the editor, leave each probe after its corresponding change so it can show the intermediate state.
+`pop()` takes no item or index argument. On an empty array, it returns `undefined` and leaves the array empty. Unlike `pop`, `push` returns the new length rather than an item.
 
 ## Your Tasks
 
-1. Use `queue.push("third")` to append the new item before the first probe.
-2. Replace the empty string in the `removedItem` declaration with `queue.pop()`.
-3. Log `first,second | third` using `queue.join(",")` and `removedItem`.
+1. Complete `removeLast(values)` in `script.js`: remove the last item using `pop()` and return the removed item.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+Keep the supplied arrays and calls. The probes show both the return value and the array after removal; returning the last item without removing it is not enough. In those probes, the supplied `join(",")` formatting converts array items to comma-separated text without changing them. You do not need to edit it.
+
+Run to inspect ordinary, single-item, and empty arrays, then Submit.

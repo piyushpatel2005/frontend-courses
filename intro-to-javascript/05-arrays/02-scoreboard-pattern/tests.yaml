@@ -1,12 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "Average: 80"
-    },
-    {
-      "index": 1,
-      "expected_output": "Average: 80"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "Average: 80"

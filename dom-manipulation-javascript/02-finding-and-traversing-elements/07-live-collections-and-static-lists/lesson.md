@@ -1,38 +1,46 @@
 ---
-title: "Live Collections And Static Lists"
+title: "Live collections and static lists"
 slug: live-collections-and-static-lists
 order: 7
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Watch a live collection change while an earlier static list keeps its membership.
-seo_title: Live HTMLCollection vs static NodeList | Beginner JavaScript DOM
-seo_description: Watch a live collection change while an earlier static list keeps
-  its membership.
+summary: "Return a live class collection and compare it with a static querySelectorAll result."
+seo_title: "Live HTMLCollection versus static NodeList | JavaScript DOM"
+seo_description: "Use getElementsByClassName and observe its live membership while an earlier querySelectorAll list keeps its original members."
 seo_keywords:
-- HTMLCollection live
-- NodeList static
-- getElementsByClassName
-- safe DOM iteration
+  - HTMLCollection live
+  - NodeList static
+  - getElementsByClassName
+hints:
+  - "Return `document.getElementsByClassName(className)` from `findLive(className)`."
 ---
 
-The pond survey starts with two sightings. The script takes two lists before adding a heron: one live collection and one static list.
+You have used the static NodeList from `querySelectorAll()`. Another browser method, `getElementsByClassName()`, returns a **live HTMLCollection**. Its membership changes when elements begin or stop matching the requested class.
 
-`getElementsByClassName("sighting")` takes a class name without a dot and returns a live HTMLCollection. `querySelectorAll(".sighting")` takes a CSS selector and returns a static NodeList. The live collection updates when elements start or stop matching that class. The static list keeps the elements matched by that query.
-
-![Both lists begin with two sightings; adding the heron changes the live count to three but leaves the static count at two](live-static-membership.svg)
-
-The supplied code uses a few node-creation calls to make the difference visible. `document.createElement("li")` makes a detached element; `className` assigns its class string, and `textContent` sets its label. `appendChild(next)` places it in the list. You will practice node creation in its own section later.
+Pass a class name without the selector dot:
 
 ```javascript
-const live = document.getElementsByClassName("sighting");
-const staticList = document.querySelectorAll(".sighting");
-const original = Array.from(live);
-original.forEach((entry) => {
-  entry.textContent += " — checked";
-});
+const live = document.getElementsByClassName("notice");
+const fixed = document.querySelectorAll(".notice");
 ```
 
-`Array.from(live)` copies the current element references into an array. That fixes the membership for this loop and gives you `forEach`, which HTMLCollection does not provide. Both lists still refer to real nodes, not copies of their text.
+Both collections initially refer to the same matching elements. If a matching notice is added later, `live.length` grows but `fixed.length` does not. Removing one changes the live collection too. The static list keeps its earlier references, even to an element removed from the page.
 
-Run the complete script. Frog and Dragonfly gain checked labels. Heron says new. The live count is 3 and the earlier static count is 2. Change the new element's `className` to `"other"` and Run again: the heron is still in the page, but it no longer matches the live collection, so that count stays 2. Restore `"sighting"` afterward.
+An HTMLCollection provides `length` and indexed entries. It does not have `forEach`; do not call array methods directly on it. The next lesson converts one to an array when fixed membership is useful.
+
+## Compare the pond lists
+
+The pond starts with Frog and Dragonfly. The supplied script captures both collections, labels the initial NodeList entries, then adds Heron. Only the live count should grow.
+
+![Live and static membership after adding Heron](live-static-membership.svg)
+
+The figure shortens the sighting labels. Both columns refer to the same original nodes; the static list does not contain copies of them.
+
+The node-creation lines are supplied setup: `document.createElement("li")` creates a detached element, `className` sets its class string, and `appendChild(next)` inserts it into the list. You will write those operations in the node-creation module. For this task, edit only `findLive(className)`.
+
+## Your task
+
+1. Return the live HTMLCollection for the supplied class name using `document.getElementsByClassName(className)`. Do not hardcode `"sighting"` or return a static list.
+
+Run should display a live count of **3** and a static count of **2** after the supplied insertion.

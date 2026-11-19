@@ -69,6 +69,7 @@ sessionList.addEventListener("click", (event) => {
   const item = button.closest("li");
   const index = Array.from(sessionList.children).indexOf(item);
   if (index < 0) return;
+  const removed = sessions[index]; // Supplied title snapshot for feedback.
   // TODO: Step 3: complete the corresponding task here.
   // TODO: Step 7: complete the corresponding task here.
   // TODO: Step 8: complete the corresponding task here.

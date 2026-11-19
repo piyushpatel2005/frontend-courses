@@ -3,20 +3,21 @@ title: "Project Calculator"
 slug: project-calculator
 order: 5
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
-  - "Each operation is a separate function: add, subtract, multiply, divide."
+  - "Each operation is a separate function: `add`, `subtract`, `multiply`, `divide`."
   - "The `calculate(a, op, b)` function calls the right operation using an if/else or switch."
-  - "Guard against division by zero: return null when b is 0."
-summary: "The awards desk needs a calculator that delegates work to small helpers. Each helper returns a number; `calculate` chooses which helper to call."
+  - "Guard against division by zero: return `null` when `b` is `0`."
+summary: "Build a calculator that delegates arithmetic to small helpers. Each helper returns a number; `calculate` chooses which helper to call."
 seo_title: Project - Calculator | Introduction to JavaScript
-seo_description: "The awards desk needs a calculator that delegates work to small helpers. Each helper returns a number; `calculate` chooses which helper to call."
+seo_description: "Build a calculator that delegates arithmetic to small helpers. Each helper returns a number; `calculate` chooses which helper to call."
 seo_keywords: javascript, project - calculator, beginner javascript, programming practice
 ---
 
 
-The awards desk needs a calculator that delegates work to small helpers. Each helper returns a number; `calculate` chooses which helper to call.
+Build a calculator that delegates arithmetic to small helpers. Each helper returns a number; `calculate` chooses which helper to call.
 
 This postage example uses the same pattern with different rules:
 
@@ -36,7 +37,7 @@ When `postage` calls `basePostage`, the returned number becomes part of the surr
 
 Use `null` to mean "no valid calculation" for division by zero or an unknown operator. Zero itself can be a valid result, so check `result === null` rather than `if (!result)` when choosing an error message. Return `null` consistently; the display code supplies the words.
 
-The starter includes empty declarations and guarded probes. Work on one helper at a time; a later unfinished helper will not prevent an earlier checkpoint from running.
+The starter includes empty declarations and supplied probes. Work on one helper at a time; a later unfinished helper will not prevent an earlier checkpoint from running. This exercise supplies finite numbers. Returning `null` for a zero divisor is the calculator's chosen policy, rather than JavaScript's built-in division behavior.
 
 ## Your Tasks
 
@@ -48,4 +49,4 @@ The starter includes empty declarations and guarded probes. Work on one helper a
 6. Log `10 + 5 = 15` using the result of `calculate(10, "+", 5)`.
 7. Log `8 / 0 = Error: Division by zero`, choosing the error text when `calculate(8, "/", 0)` returns `null`.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+Edit `script.js`, then Run after each step. Keep the supplied probes. The dispatcher in task 5 needs all four arithmetic helpers. The final addition message needs tasks 1 and 5; the division-error message needs tasks 4 and 5. Submit checks outputs, not whether you delegated to helpers.

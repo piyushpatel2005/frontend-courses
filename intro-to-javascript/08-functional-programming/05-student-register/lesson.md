@@ -1,40 +1,34 @@
 ---
-title: "Student Register"
-slug: student-register
+title: "Build an active student register"
+slug: "student-register"
 order: 5
-language: javascript
-lesson_type: coding
-summary: "Build a register from student records. Keep the `name`, `course`, and `active` keys shown in the preceding demo: the transformation reads those exact keys."
-seo_title: "Challenge: Student Register | Introduction to JavaScript"
-seo_description: "Build a register from student records. Keep the `name`, `course`, and `active` keys shown in the preceding demo: the transformation reads those exact keys."
-seo_keywords: javascript, coding challenge, programming practice
-hints:
-  - Start with the smallest function signature, then test one case at a time.
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Practice a reusable, nonmutating filter-and-map pipeline that returns labels for active students."
+seo_title: "Build an active student register | Introduction to JavaScript"
+seo_description: "Practice a reusable, nonmutating filter-and-map pipeline that returns labels for active students."
+seo_keywords: "javascript, build an active student register, coding practice"
+hints: ["Select with `student.active`, then format each selected record.", "Return the array from `map`; the supplied probes handle display."]
 ---
 
+Apply the pipeline and nonmutation rules to a student register. Each record has a `name`, a `course`, and a boolean `active` flag. Keep active students in their original order and return one `"Name: Course"` string per student.
 
-Build a register from student records. Keep the `name`, `course`, and `active` keys shown in the preceding demo: the transformation reads those exact keys.
+The caller supplies the records, so use the function parameter rather than a fixed outer array. Return the labels, not their joined display text. That keeps the transformation useful when a caller needs the array for another operation.
 
-First supply the records. Then implement `activeRegister(records)` so it uses its parameter rather than always reading the outer `students` variable. This makes the function reusable for another class list. Return an array of labels; the supplied probe joins them only for display.
-
-## Worked example
-
-A different register combines a filter with a map:
+The book example shows the same separation: select and transform first, then let the caller choose how to display the result. For an empty list or a list with no active students, the register should be an empty array. This is transfer practice; you do not need a new array method.
 
 ```javascript run
-const books = [{ title: "Atlas", ready: true }, { title: "Drift", ready: false }];
+const books = [
+  { title: "Atlas", ready: true },
+  { title: "Drift", ready: false }
+];
 const readyTitles = books.filter(book => book.ready).map(book => book.title);
 console.log(readyTitles.join(", "));
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
 ## Your Tasks
 
-1. Fill `students` with Ari (JavaScript, active), Bea (CSS, inactive), and Chen (JavaScript, active), using the keys `name`, `course`, and `active`.
-2. Return active records as `"Name: Course"` strings from `activeRegister(records)`, using `filter` followed by `map`.
-3. Log the joined register as the standalone line `Ari: JavaScript | Chen: JavaScript`.
-
-## Checkpoint
-
-Run your code after each small change. The Console shows supplied CHECK lines as you work and a separate joined register when you finish task 3.
+1. Complete `activeRegister(records)` using `filter` followed by `map`. Return active students as `"Name: Course"` strings in input order, without modifying any records.

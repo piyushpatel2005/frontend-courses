@@ -1,20 +1,14 @@
 ---
 title: "Relative File Paths"
-slug: relative-file-paths
+slug: "relative-file-paths"
 order: 2
-language: html
-lesson_type: coding
-runtime: srcdoc
-summary: Write relative and root-relative link paths by reading the current page’s
-  place in a small site.
-seo_title: Links between project files | Introduction to HTML
-seo_description: Write relative and root-relative link paths by reading the current
-  page’s place in a small site.
-seo_keywords:
-- HTML paths
-- relative links
-- root relative links
-- HTML href
+language: "html"
+lesson_type: "coding"
+runtime: "srcdoc"
+summary: "Write relative and root-relative link paths by reading the current page’s place in a small site."
+seo_title: "Relative File Paths | Introduction to HTML"
+seo_description: "Write relative and root-relative link paths by reading the current page’s place in a small site."
+seo_keywords: ["HTML paths", "relative links", "root relative links", "HTML href"]
 ---
 
 The café navigation used a full website address and a fragment. A site with several pages also needs links between files. A relative path starts from the current page’s folder, so the same text can point somewhere different after you move that page.
@@ -30,6 +24,12 @@ library/
 ```
 
 From `events/talks.html`, `booking.html` stays in `events`, while `../index.html` moves up to the library folder. On a hosted site, `/index.html` starts at the website root, regardless of the current folder. Use forward slashes, and match filename capitalization.
+
+For example, a sibling link can be written as:
+
+```html
+<a href="booking.html">Book a place</a>
+```
 
 ## Read the café’s folders
 
@@ -48,7 +48,7 @@ Treat `index.html` in the editor as the source for `events/repair.html` in that 
 
 The starter supplies three labeled anchors without destinations. Edit their opening tags in `index.html`. Keep their labels: a reader should know the destination before activating a link.
 
-## Your Tasks
+## Exercise
 
 1. Give the Schedule link `href="schedule.html"` to reach its sibling in `events`.
 2. Give the Home link `href="../index.html"` to move up one folder.

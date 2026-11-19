@@ -3,7 +3,10 @@ title: "Expense Precedence"
 slug: expense-precedence
 order: 5
 language: javascript
-lesson_type: interactive
+runtime: pyodide
+lesson_type: coding
+hints:
+  - "Group the repeated charges with parentheses before multiplying by `nights`."
 summary: "Convert text prices and separate repeated charges from a one-time fee."
 seo_title: Group and Convert Expense Inputs | JavaScript Console Practice
 seo_description: "Convert text prices and separate repeated charges from a one-time fee."
@@ -31,4 +34,12 @@ console.log("nightly:", nightlyRate + cleaningPerNight);
 console.log("total:", total);
 ```
 
-The corrected block prints `nightly: 45` before `total: 93`, so you can check the per-night amount separately from the whole bill. The parentheses matter: without them, only cleaning is multiplied. The booking fee stays outside the grouped product because it is paid once. In the next exercise, apply this model to a different expense report.
+The parentheses make the two per-night charges a single amount before multiplication. Without them, only cleaning is multiplied. The booking fee stays outside the grouped product because it is paid once.
+
+## Your Task
+
+The editor contains a different booking: three nights at 32 per night, cleaning at 4 per night, and one booking fee of 5. All conversions are supplied.
+
+1. In `script.js`, replace the `total` calculation with a grouped expression that multiplies both per-night charges by `nights`, then adds `bookingFee` once. Keep the supplied log; it should print `total: 113`.
+
+Run to inspect the total, then Submit. The output check cannot enforce the use of parentheses. The next exercise applies the same cost model to an event.

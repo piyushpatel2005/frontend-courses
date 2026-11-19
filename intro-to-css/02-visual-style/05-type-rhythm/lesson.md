@@ -1,29 +1,32 @@
 ---
-title: "Type Rhythm"
+title: Font families and fallbacks
 slug: type-rhythm
 order: 5
 language: css
-summary: Inspect font family, line height, and letter spacing in a readable CSS market note.
-seo_title: CSS Typography | Visual Style
-seo_description: See font-family, line-height, and letter-spacing shape the readability of a CSS event note.
-seo_keywords:
-  - CSS typography
-  - font family
-  - line height
-  - letter spacing
+runtime: srcdoc
 lesson_type: coding
+summary: Choose a font family with a generic fallback for unavailable fonts.
+seo_title: Font families and fallbacks | Introduction to CSS
+seo_description: Choose a font family with a generic fallback for unavailable fonts.
+seo_keywords:
+- CSS
+- font families and fallbacks
 hints:
-  - Typography rules can target the page body, a heading, or paragraphs separately.
+- Use `font-family` inside `body`; end the declaration with `;`.
 ---
 
-The bread-stall note uses familiar HTML. This time the changes are in the letters and lines rather than their background.
+Color changes letters without changing their shapes. `font-family` chooses the typeface. The browser tries the comma-separated list from left to right:
 
-`font-family: Georgia, serif` on `body` asks for Georgia first, then a generic serif font if Georgia is unavailable. A serif font has small finishing strokes on its letters. The note inherits this family; the small label has its own supplied Arial rule.
+```css
+body { font-family: Arial, sans-serif; }
+```
 
-The `.story` selector targets the longer paragraph. Its unitless `line-height: 1.7` makes each line 1.7 times the text's font size. It changes the line boxes, not the letter size. On `h1`, `letter-spacing: 0.04em` adds space between characters. An `em` here is relative to the heading's own font size.
+`Arial` is a named font; `sans-serif` is a generic category the browser can always resolve. Serif fonts have finishing strokes, while sans-serif fonts generally do not. Font availability differs between devices, so the same family list can render differently. Quote names containing spaces, such as `"Times New Roman"`.
 
-## Compare the spacing
+Text descendants normally inherit the body's family unless they have a declaration of their own. Set one family list for the whole supplied note. No font download is required.
 
-Run. Change `.story`'s line height to `1.2`, Run again, and compare the distance between lines. Restore `1.7`. Change the heading's letter spacing to `0`, compare, then restore `0.04em`. The supplied card layout stays the same. For ordinary reading text, start with comfortable text size and a unitless line height rather than a fixed card height. A roughly 45–75-character line is a useful starting range, not a rule for every label. Check actual paragraphs at narrow widths and with enlarged text; a heading treatment does not automatically suit body text.
+## Your Tasks
 
-The exercise uses `.note p`, a selector with a space meaning “paragraphs anywhere inside `.note`.” It applies line height to both the label and the longer paragraph.
+1. In `style.css`, set `font-family: Georgia, serif;` in the `body` rule.
+
+Use **Run** to inspect your change, then **Submit** to check it.

@@ -5,7 +5,11 @@ prerequisites:
   - course: intro-to-css
     note: "Recommended earlier step in the Front End Track; familiarity with styled HTML pages provides context for browser examples."
 title: Introduction to JavaScript
-description: Learn JavaScript from the ground up — variables, functions, arrays, objects, OOP, and async programming, all in an interactive coding environment.
+description: "Learn JavaScript through small coding tasks: values, decisions, functions, data collections, local modules, and asynchronous programs."
+summary: "Write and explain JavaScript programs before connecting them to the browser DOM."
+seo_title: "Introduction to JavaScript: Beginner Programming"
+seo_description: "Learn JavaScript step by step with Console-based exercises, local modules, and offline asynchronous examples, after HTML and CSS."
+seo_keywords: [javascript, beginner programming, variables, functions, arrays, objects, promises]
 language: javascript
 level: Beginner
 sort_order: 3
@@ -53,7 +57,7 @@ You will start by printing a value, then learn to make decisions, repeat work, o
 
 ## Before you begin
 
-This is the third course in HTML → CSS → JavaScript → vanilla DOM. You can already structure and style a page; you do not need previous programming experience. The opening example explains the connection to `script.js`. After that, most work happens in a JavaScript file and the Console. You will not use a JavaScript framework.
+This is the third course in HTML → CSS → JavaScript → vanilla DOM. You can already structure and style a page; you do not need previous programming experience. You start with one printed message in `script.js` and the Console. Page manipulation belongs in the following DOM course. You will not use a JavaScript framework.
 
 ## What you will learn
 
@@ -85,7 +89,7 @@ This is the third course in HTML → CSS → JavaScript → vanilla DOM. You can
 
 ## How to work through the lessons
 
-The opening lesson connects an HTML page to `script.js`. Later exercises focus on JavaScript and its Console output rather than changing page elements.
+The opening lessons focus on JavaScript and its Console output rather than changing page elements.
 
 - Read the explanation, then run the example and compare its output with the description.
 - Try the suggested small change. Predict what will happen before you run it again.

@@ -12,6 +12,10 @@ seo_keywords:
   - JavaScript DOM workshop planner
   - task render and update itinerary
   - accessible itinerary
+hints:
+  - 'Use `createElement("li")`, assign `dataset.title` and `textContent`, then return the detached element.'
+  - "Clear the list with `replaceChildren()` before the loop. Append each returned row; keep a null guard while task 1 is unfinished."
+  - "Change `sessions[0].time`, then call `renderSessions()`. Editing only the visible row does not update the source data."
 ---
 
 The studio demo kept one array as its source of truth. Apply that pattern to the community workshop planner; the starter already has two session objects and an empty list.
@@ -34,4 +38,4 @@ The supplied `window.workshopSessions` is a narrow reference to the same array, 
 2. Complete `renderSessions()` to replace the list with one row per session using your helper. The supplied call runs it at load; calling it again must not duplicate rows.
 3. Wire the update button to change the first time to 10:00 and rerender without adding duplicate rows.
 
-After the update, two rows should still appear and the first should read 10:00.
+After the update, two rows should still appear and the first should read `10:00`. Task 2 uses the row from task 1; task 3 uses both completed helpers. Those dependencies are intentional.

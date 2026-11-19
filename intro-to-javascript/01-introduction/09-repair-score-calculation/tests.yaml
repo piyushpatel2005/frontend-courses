@@ -1,8 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "12"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "before doubling: 6\nafter doubling: 12"

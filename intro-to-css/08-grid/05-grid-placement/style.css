@@ -14,6 +14,6 @@
   background: #ffe6be;
 }
 .card:first-child {
-  grid-column: 1 / -1;
+  /* TODO: Step 1: Set .card:first-child to grid-column: 1 / -1;. */
   background: #f7bf61;
 }

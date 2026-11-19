@@ -1,21 +1,14 @@
 ---
 title: "Form Validation And Submission"
-slug: form-validation-and-submission
+slug: "form-validation-and-submission"
 order: 9
-language: html
-lesson_type: coding
-runtime: srcdoc
-summary: Choose GET or POST deliberately, name submitted answers, and distinguish
-  submit and reset buttons while practicing native validation.
-seo_title: Form validation and submission | Introduction to HTML
-seo_description: Choose GET or POST deliberately, name submitted answers, and distinguish
-  submit and reset buttons while practicing native validation.
-seo_keywords:
-- HTML GET POST
-- HTML required
-- HTML minlength
-- submit button
-- reset button
+language: "html"
+lesson_type: "coding"
+runtime: "srcdoc"
+summary: "Choose GET or POST deliberately, name submitted answers, and distinguish submit and reset buttons while practicing native validation."
+seo_title: "Form Validation And Submission | Introduction to HTML"
+seo_description: "Choose GET or POST deliberately, name submitted answers, and distinguish submit and reset buttons while practicing native validation."
+seo_keywords: ["HTML GET POST", "HTML required", "HTML minlength", "submit button", "reset button"]
 ---
 
 You can collect text and choices. Now trace what happens between filling a form and sending its answers. A workshop search is a useful small example: its search words are not private, and the result could have a shareable address.
@@ -28,7 +21,7 @@ Use GET for retrieving results, not for actions that change stored data. POST se
 
 ## Let the browser check first
 
-`required` rejects an empty answer. `minlength="3"` requests at least three characters of user-entered text; use it with `required` when empty text must fail too. For example:
+`required` rejects an empty answer. It is a boolean attribute: its presence enables it, so `required="false"` still requires a value. `minlength="3"` requests at least three characters of user-entered text; use it with `required` when empty text must fail too. For example:
 
 ```html
 <label for="shelf-search">Shelf search (at least 4 characters)</label>
@@ -43,7 +36,7 @@ Inside a form, an ordinary `<button>` defaults to submission. Use `type="submit"
 
 The starter has a labeled workshop-search field and two buttons with deliberately wrong types. The action path is supplied. Edit `index.html` without adding JavaScript. This lesson has no search service; the form must not send a completed request.
 
-## Your Tasks
+## Exercise
 
 1. Set the supplied form’s `method` explicitly to `get`.
 2. Give its search input `name="q"` so the search words have a submission key.

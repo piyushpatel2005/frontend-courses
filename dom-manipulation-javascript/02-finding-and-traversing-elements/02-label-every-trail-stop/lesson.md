@@ -1,26 +1,40 @@
 ---
-title: "Label Every Trail Stop"
+title: "Update every element in a NodeList"
 slug: label-every-trail-stop
 order: 2
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Append a label to every trail stop without changing its name.
-seo_title: "Label Every Trail Stop | JavaScript DOM"
-seo_description: Append a label to every trail stop without changing its name.
+summary: "Use a NodeList's forEach method to append text to every matching element."
+seo_title: "Loop through a NodeList with forEach | JavaScript DOM"
+seo_description: "Pass a callback to NodeList.forEach and update each element's textContent without losing its existing label."
 seo_keywords:
-- JavaScript DOM
-- querySelectorAll
-- NodeList forEach
-- DOM list
+  - NodeList forEach
+  - textContent
+  - DOM iteration
+hints:
+  - "Call `stops.forEach()` with an arrow callback that uses `stop.textContent += \" — marked\"`."
 ---
 
-Label each stop on the creek trail. The market demo used a NodeList and a callback to update several elements; use the same approach with the `.stop` items in this page.
+You can now collect matching elements. To change each one, use the NodeList's `forEach()` method. You already used callbacks with arrays; here each callback receives an element reference instead of an ordinary data value.
 
-Edit `script.js`. The HTML and list styling are supplied. Keep each existing name and append the suffix, including its leading space. `stop.textContent += " — marked"` describes the change to one stop; place that change inside the callback so it reaches every match.
+For a page with `.note` elements:
 
-Run to check Old mill, Stone crossing, and Lookout, then Submit. A change to only the first stop is not enough.
+```javascript
+const notes = document.querySelectorAll(".note");
+notes.forEach((note) => {
+  note.textContent += " — read";
+});
+```
 
-## Your Tasks
+`forEach` calls the callback once for each entry. `note` is a parameter name you choose, not another selector. The `+=` assignment keeps the existing text and adds the suffix. An empty list makes zero callback calls.
 
-1. Use `querySelectorAll(".stop")` and `forEach` to append ` — marked` to every trail stop.
+## Label the trail stops
+
+The supplied call passes all `.stop` elements to `markStops(stops)`. Put the loop inside this function. Preserve **Old mill**, **Stone crossing**, and **Lookout**, then append ` — marked` to each name, including the leading space.
+
+This function appends a suffix each time it is called; calling it twice appends twice. A fresh Run rebuilds the original HTML before making the supplied call, so repeated Runs do not accumulate suffixes from older previews.
+
+## Your task
+
+1. Inside `markStops(stops)`, use `stops.forEach()` to append ` — marked` to every supplied element's `textContent`. Keep each existing label.

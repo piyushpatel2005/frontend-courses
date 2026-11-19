@@ -1,15 +1,6 @@
-// Step 1
-
 function greet(name) { return `Hello, ${name}!`; }
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Greeting: ${greet("Alice")} | ${greet("Bob")} | ${greet("")}`);
-} catch (error) {
-  console.log("Step 1 pending");
+function itemLabel(name) { return `Item: ${name}`; }
+function applyLabel(format, value) {
+  return format(value);
 }
-
-// Step 2
-
-console.log(`${greet("Alice")} | ${greet("Bob")}`);
+console.log(`labels: ${applyLabel(greet,"Mira")} | ${applyLabel(itemLabel,"Folder")}`);

@@ -29,13 +29,11 @@ globalThis.fetchUser = fetchUser;
 globalThis.fetchPosts = fetchPosts;
 globalThis.fetchNotifications = fetchNotifications;
 
-// TODO: Implement loadDashboard()
-// TODO: Step 1: In async loadDashboard(), await globalThis.fetchUser() before starting any dependent lookup.
 async function loadDashboard() {
-  // TODO: Step 2: Complete task 2 for Promise.all.
-  // TODO: Step 3: Complete task 3 for the marked code.
-  // TODO: Step 4: Complete task 4 for try.
-
+  // TODO: Step 1 - await the user and store it in user.
+  // TODO: Step 2 - await both lookups into posts and notifications.
+  // TODO: Step 3 - return the activity summary.
+  // TODO: Step 4 - wrap loading in try/catch and return the fallback on rejection.
 }
 
 globalThis.loadDashboard = loadDashboard;

@@ -3,12 +3,13 @@ title: Conditionals
 slug: conditionals
 order: 4
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
   - "Use `if (score >= 90)` to check for grade A."
   - "Place higher cutoffs before lower ones; each matching branch returns immediately."
-  - "The final return handles scores below 60."
+  - "The final `return` handles scores below 60."
 summary: "Build grade branches one at a time and check both ends of each range."
 seo_title: Conditionals | Introduction to JavaScript
 seo_description: "Build grade branches one at a time and check both ends of each range."
@@ -16,7 +17,7 @@ seo_keywords: javascript, conditionals, beginner javascript, programming practic
 ---
 
 
-This section teaches a script to choose between outcomes. Keep the work in `script.js` and check results in the Console.
+Comparisons now give you boolean results. An `if` statement uses one of those results to choose which code runs. This exercise classifies numeric scores from 0 through 100.
 
 Conditional statements let your program make decisions. `score >= 90` asks whether a number is at least 90 and yields `true` or `false`. In an `if / else if / else` chain, JavaScript checks conditions from top to bottom and runs only the first matching branch. Put the highest threshold first so 95 does not get classified by a lower one.
 
@@ -44,7 +45,7 @@ function accessLevel(age) {
 console.log(accessLevel(20));
 ```
 
-Use the supplied function shape to classify scores. This version returns from each matching branch, so it can use consecutive `if` statements without `else if`.
+A single-statement branch can omit braces, as in the example. Braces are required to group several statements into one branch. Use the supplied function shape to classify scores. This version returns from each matching branch, so it can use consecutive `if` statements without `else if`.
 
 The starter supplies the function and its calls. `undefined` means the fallback has no finished result yet; keep it until the last task so unfinished grades can still be printed safely. Change only the indicated branch or fallback at each step.
 
@@ -60,9 +61,12 @@ A `return` ends the current function call immediately. Because every matching br
 
 Each earlier line should stay correct as you add the next branch. The probes include both ends of each range, not just a score in its middle.
 
-Edit `script.js`, Run to inspect the supplied probes, and Submit to check the tasks.
+Edit `script.js`, Run to inspect the supplied probes, and Submit to check the tasks. Each range has its own check; output checks cannot prove that branches produced the results.
 
-![The accessLevel example returns adult or minor on separate paths, ending the call.](conditional-return-paths.svg)
+![Return Ends the Call](conditional-return-paths.svg)
+
+This diagram follows the separate `accessLevel` example: each selected return ends that call.
+
 
 ## Your Tasks
 

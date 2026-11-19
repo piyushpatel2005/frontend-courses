@@ -15,8 +15,8 @@
 
 /* Write the new declarations at the marked sites below. */
 .workshop-grid {
-  /* TODO: Step 1: Set display here. */
+  display: grid;
 }
 .workshop-grid {
-  /* TODO: Step 2: Set grid-template-columns here. */
+  /* TODO: Step 1: Set grid-template-columns here. */
 }

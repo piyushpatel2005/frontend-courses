@@ -1,25 +1,16 @@
-// Native focus/layout checks need a rendered document, not only parsed markup.
-async function withPreviewLayout(check) {
-  await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
-}
-test("Reports the original href", () => withPreviewLayout(() => {
-  const destination = document.querySelector("#destination");
-  assert.exists(destination, "Keep #destination");
-  assert.equal(destination.textContent.trim(), "Previous destination: #", "Read href before updating it");
-}));
-test("Sets the link destination", () => withPreviewLayout(() => {
-  const link = document.querySelector("#club-link");
-  assert.exists(link, "Keep #club-link");
-  assert.equal(link.getAttribute("href"), "https://example.org/reading-club", "Set the specified href");
-}));
-test("Sets the link accessible name", () => withPreviewLayout(() => {
-  const link = document.querySelector("#club-link");
-  assert.exists(link, "Keep #club-link");
-  assert.equal(link.getAttribute("aria-label"), "View the reading club schedule", "Give the link a clear accessible name");
-}));
-test("Removes the draft marker", () => withPreviewLayout(() => {
-  const link = document.querySelector("#club-link");
-  assert.exists(link, "Keep #club-link");
-  assert.equal(link.hasAttribute("data-draft"), false, "Remove data-draft entirely");
-}));
+test("Remove only the draft attribute, repeatedly", () => {
+  const link = document.createElement("a");
+  link.setAttribute("href", "#guide");
+  link.setAttribute("aria-label", "Read the guide");
+  link.textContent = "Guide";
+  for (const value of ["yes", "false", ""]) {
+    link.setAttribute("data-draft", value);
+    clearDraft(link);
+    clearDraft(link);
+    assert.equal(link.getAttribute("data-draft"), null);
+    assert.equal(link.getAttribute("href"), "#guide");
+    assert.equal(link.getAttribute("aria-label"), "Read the guide");
+    assert.equal(link.textContent, "Guide");
+  }
+  assert.equal(document.querySelector("#club-link").getAttribute("data-draft"), null);
+});

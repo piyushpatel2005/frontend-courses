@@ -14,6 +14,8 @@ seo_keywords:
 - checked property
 - disabled property
 - hasAttribute JavaScript
+hints:
+  - "Inside `updateBooking()`, assign `!consent.checked` to `reserve.disabled`."
 ---
 
 A garden-tour booking button becomes available when the visitor checks the agreement box. Read the checkbox's current state and use it to set the button's state.
@@ -24,11 +26,11 @@ A garden-tour booking button becomes available when the visitor checks the agree
 
 Changing `button.disabled` also changes the presence of its attribute. A checkbox is different: `.checked` tracks its current state, while the `checked` attribute describes its default state. Read `.checked` after someone interacts. `hasAttribute("disabled")` returns a boolean telling you whether the button has that attribute.
 
-![A checkbox's checked attribute describes its default while its checked property follows interaction](checkbox-current-state.svg)
+![Checkbox default and current state](checkbox-current-state.svg)
 
 ## A supplied connection to the checkbox
 
-This demo introduces the small event connection needed for the next few lessons. `consent.addEventListener("change", updateBooking)` registers a **listener** on the checkbox. The string `"change"` names the event to wait for. `updateBooking` is the callback function the browser should call when that change happens.
+This lesson supplies the small event connection needed for the next few lessons. `consent.addEventListener("change", updateBooking)` registers a **listener** on the checkbox. The string `"change"` names the event to wait for. `updateBooking` is the callback function the browser should call when that change happens.
 
 Pass the function name without parentheses to register it for later. The separate `updateBooking()` call runs it now, once, to initialize the page. Unlike the earlier `forEach` callback, this callback waits for an interaction. The Events section will cover event objects and other listener patterns; you do not need those yet.
 
@@ -46,6 +48,10 @@ consent.addEventListener("change", updateBooking);
 updateBooking();
 ```
 
-`!` reverses a boolean: checked means not disabled. Run, check the box, then uncheck it. The message and button should change together. A disabled native button cannot be activated by an ordinary user click.
+`!` reverses a boolean: checked means not disabled. Complete the missing property assignment in the editor. The message branches and listener are supplied. Run, check the box, then uncheck it. The message and button should change together. A disabled native button cannot be activated by an ordinary user click.
+
+## Your task
+
+1. In `updateBooking()`, set `reserve.disabled` to the opposite of `consent.checked`. Checking must enable the button, and unchecking must disable it on every change.
 
 For a direct attribute experiment, temporarily remove the final `updateBooking()` call and change the HTML to `disabled="false"`. Run: the button is still disabled because the attribute is present. Restore both edits afterward. The initial function call would otherwise set the button state before you could inspect the markup alone.

@@ -1,8 +1,22 @@
+function snapshot(collection) {
+  // TODO: Step 1: Return an array of the collection's current entries.
+  return [];
+}
+
+// Supplied setup: process originals, then add their backups.
 const liveStations = document.getElementsByClassName("station");
 const initialStations = document.querySelectorAll(".station");
-const originalStations = Array.from(liveStations);
-const stations = document.getElementById("stations");
-// TODO: Step 1: complete the corresponding task here.
-// TODO: Step 2: complete the corresponding task here.
-// TODO: Step 3: complete the corresponding task here.
-// TODO: Step 4: complete the corresponding task here.
+const originalStations = snapshot(liveStations);
+const stations = document.querySelector("#stations");
+originalStations.forEach((station) => {
+  station.textContent += " — staffed";
+});
+originalStations.forEach((station) => {
+  const name = station.textContent.replace(" — staffed", "").trim();
+  const backup = document.createElement("li");
+  backup.className = "station";
+  backup.textContent = `${name} — backup`;
+  stations.appendChild(backup);
+});
+document.querySelector("#live-count").textContent = liveStations.length;
+document.querySelector("#static-count").textContent = initialStations.length;

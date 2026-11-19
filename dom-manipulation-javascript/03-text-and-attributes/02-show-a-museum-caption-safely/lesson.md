@@ -11,16 +11,19 @@ seo_description: Show a museum caption with its angle brackets intact.
 seo_keywords:
 - JavaScript DOM
 - textContent and innerHTML
-- browser preview
-- JavaScript DOM
+- literal text rendering
+hints:
+  - "Inside `showCaption(text)`, assign `text` to `caption.textContent`."
 ---
 
 A museum visitor's caption contains `<clouds>`. Those characters are part of the caption, not instructions to create an element.
 
-The starter selects `#caption` and supplies `visitorCaption`. Finish `script.js` by assigning that string to the paragraph's `textContent`, as the board-note demo did. The HTML and CSS are ready.
+The starter selects `#caption`, supplies `visitorCaption`, and passes it to `showCaption(text)`. Inside that function, assign the `text` parameter to the paragraph's `textContent`. This replaces any previous caption without parsing markup. The HTML and CSS are ready.
+
+Unlike the previous reading function, this function changes the element. Keep it reusable: later calls may pass another string or an empty string to clear the caption.
 
 Run and look for the complete caption, brackets included. Submit checks the text and makes sure the paragraph contains no child elements.
 
 ## Your Tasks
 
-1. Display `visitorCaption` in `#caption` using `textContent`, showing `A sketch of <clouds>` literally without creating a `<clouds>` element.
+1. In `showCaption(text)`, assign the supplied `text` to `caption.textContent`. The supplied call must show `A sketch of <clouds>` literally; later calls must replace it with their own exact text without creating child elements.

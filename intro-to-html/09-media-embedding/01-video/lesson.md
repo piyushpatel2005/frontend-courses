@@ -1,62 +1,71 @@
 ---
-title: "Video"
+title: HTML video basics
 slug: video
 order: 1
 language: html
-summary: Build video markup with controls, alternative sources, a poster, and a captions track.
-seo_title: Embed Video with HTML
-seo_description: Learn to embed accessible HTML video with controls, source formats, captions, and poster images.
+summary: Add native controls, display dimensions, and alternative formats to a playable HTML video.
+seo_title: HTML video basics | HTML media
+seo_description: Add native controls, display dimensions, and alternative formats to a playable HTML video.
 seo_keywords:
-  - HTML video
-  - video element
-  - video captions
-  - HTML media
+- HTML video
+- video controls
+- video source type
+- video dimensions
 lesson_type: coding
+runtime: srcdoc
 validationRules: []
-hints: []
+hints:
+- Add `controls` to `<video>`, not `<source>`.
+- Write numeric `width` and `height` attributes without `px`.
+- Put `type="video/mp4"` and `type="video/webm"` on their respective `<source>` tags.
 ---
 
-The hall's contact form collects messages. This section changes direction: you will describe media that visitors can watch or listen to. Start with a welcome video for Riverlight Community Hall.
+A `<video>` element plays a video file inside the page. The supplied clip shows a green square moving right and plays two generated tones. There are no people or spoken words in this recording.
 
-## Read the player markup
+## Connect a player to a file
 
-A `<video>` element creates the player. `controls` asks the browser to supply play, pause, volume, and seeking controls. Nested `<source>` elements offer different encodings of the same clip; `type` identifies each format. The browser chooses a supported source.
-
-Here is a library-tour example. Its filenames illustrate files that would need to be hosted beside the page:
+For one file, put `src` directly on the player. This small filename example assumes the file is hosted beside the page:
 
 ```html
-<video controls width="480" height="270" poster="library-tour.jpg">
-  <source src="library-tour.mp4" type="video/mp4">
-  <source src="library-tour.webm" type="video/webm">
-  <track kind="captions" src="library-tour-en.vtt" srclang="en" label="English">
+<video src="rotation.mp4" controls width="480" height="270">
   Your browser does not support the video element.
 </video>
 ```
 
-`poster` names the still image displayed before playback. A captions `<track>` links to a WebVTT (`.vtt`) file containing timed text for speech and relevant sounds. `srclang` identifies its language; `label` names it in the player's menu. Adding the tag alone does not create captions: the file must exist and match the recording.
+`controls` asks the browser for play, pause, seeking, and volume controls. The exact controls vary by browser. `width` and `height` reserve the display area in CSS pixels; these HTML attributes use numbers without `px`. They do not change the recording's resolution.
 
-![A video contains alternative sources and a separate captions track; its poster is a still image.](video-resource-relationships.svg)
+For alternative encodings of the same recording, leave `src` off `<video>` and nest `<source>` elements instead:
 
-The fallback sentence inside `<video>` is for browsers that do not support the element. It is not an error message for missing or unplayable files. Put any always-available transcript or download link outside the player.
+```html
+<video controls>
+  <source src="rotation.mp4" type="video/mp4">
+  <source src="rotation.webm" type="video/webm">
+</video>
+```
 
-## Practice the structure
+`type` describes the format with a MIME type. The browser considers sources in order and can skip a format it cannot play. A `src` on the player takes precedence over this list. File extensions alone do not guarantee codec support.
 
-Edit `index.html`. The starter supplies a heading, not a finished player. The hall filenames below are placeholders, so this exercise checks HTML relationships rather than playback. No video, poster, or captions files are supplied.
+The fallback sentence inside `<video>` is for browsers that do not support the element. It is not a load-error message in a modern browser. We will put readable alternatives outside the player in the captions lesson.
 
-Put the file addresses on the nested `<source>` elements, not on `<video>` itself. A `src` on the player would take precedence over its source list.
+## Practice with real media
 
-## Your Tasks
+The long `data:` URLs are supplied media, not code you need to type. Each contains the bytes of an original four-second recording packaged with this module. Keep those values unchanged and edit only the nearby tags or attributes. On a hosted website, a normal filename can replace each data URL. This preview uses embedded bytes because it does not publish the module's media files.
 
-1. Below the heading, add one `<video>` with `controls`.
-2. Inside that video, add a `<source>` for `hall-welcome.mp4` with `type="video/mp4"`.
-3. Add a second source inside the same video for `hall-welcome.webm` with `type="video/webm"`.
-4. Give the video `poster="hall-welcome.jpg"`.
-5. Inside the video, add a captions track for `hall-welcome-en.vtt` with `kind="captions"`, `srclang="en"`, and `label="English"`.
+The starter supplies the player and both sources. The first is MP4; the second is WebM. Their placement and embedded bytes are already correct.
 
-Run to inspect the player area, then Submit to check your markup. An empty player or failed media request is expected with these placeholder files. A passing check does not prove that a video plays or its captions are accurate.
+## Your tasks
 
-## Playback choices
+Edit `index.html` at the numbered comments.
 
-`preload="metadata"` hints that the browser should fetch basic media details. `loop` repeats the clip; `muted` starts it without sound. Leave `autoplay` off for this welcome video so visitors choose when to start. Browsers often block audible autoplay, and even muted autoplay is not guaranteed.
+1. Add `controls` to the supplied `<video>`.
+2. Set the video's `width` to `320` and `height` to `180`.
+3. Give the first `<source>` the MIME type `video/mp4`.
+4. Give the second `<source>` the MIME type `video/webm`.
 
-After publishing real files, test playback and the captions menu separately. Check that the captions convey the spoken words and important sounds, not just that a menu item appears.
+Run, press Play, and watch the square move. Start with a comfortable device volume. Submit checks your markup; pressing Play checks the media itself.
+
+## Check your understanding
+
+Why should this source-list player have no `src` attribute of its own?
+
+**Answer:** A `src` on `<video>` takes precedence over the nested sources, so the alternatives would not be used.

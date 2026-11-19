@@ -5,7 +5,7 @@ function showResult() {
 }
 field.addEventListener("keydown", function (event) {
   if (event.key !== "Enter") return;
-  event.preventDefault();
+  // TODO 1: Cancel this Enter key's default action.
   showResult();
 });
 form.addEventListener("submit", function (event) {

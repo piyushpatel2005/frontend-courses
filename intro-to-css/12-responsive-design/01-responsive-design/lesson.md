@@ -1,18 +1,24 @@
 ---
-title: "Responsive Design"
+title: Mobile-first breakpoints
 slug: responsive-design
 order: 1
 language: css
-summary: "See how a one-column forecast switches to two columns at a breakpoint."
-seo_title: "Garden forecast | Intro to CSS"
-seo_description: "Inspect a mobile-first forecast grid and its 40rem media query."
-seo_keywords:
-  - CSS
-  - media queries and flexible layouts
-  - HTML
-  - beginner CSS
+runtime: srcdoc
 lesson_type: coding
+summary: Start with one column and add a wider layout at a minimum viewport width.
+seo_title: Mobile-first breakpoints | Introduction to CSS
+seo_description: Start with one column and add a wider layout at a minimum viewport
+  width.
+seo_keywords:
+- CSS
+- mobile-first breakpoints
+hints:
+- The `min-width` condition includes its boundary; keep the base `1fr` outside it.
 ---
+
+The forecast values are illustrative, not live weather data.
+
+
 
 The two forecast cards need to be readable on a phone and sit side by side when there is room. The supplied HTML already includes a viewport tag in `<head>`; it lets a phone use its own width for the layout.
 
@@ -22,16 +28,12 @@ In `style.css`, `.forecast` is a grid with one `1fr` column by default. The `@me
 
 The viewport is the area where this document renders. Inside this course it is the preview iframe, not the whole browser window and not the card's width. Resize the preview pane if its divider allows it. Otherwise open the example in a separate browser page and resize that page; merely zooming the lesson text is not the same test.
 
-`rem` is a length based on the root font size for ordinary properties. In media queries it uses the browser's initial font size, commonly 16px. With that default, 40rem is 640px. A `min-width` query includes its boundary, so this demo changes at 640px, not only above it. The nested `.forecast` rule comes later and overrides the earlier columns while the query matches.
+`rem` is a length based on the root font size for ordinary properties. In media queries it uses the browser's initial font size, commonly 16px. With that default, 40rem is 640px. A `min-width` query includes its boundary, so this example changes at 640px, not only above it. The nested `.forecast` rule comes later and overrides the earlier columns while the query matches.
 
 ![Illustrative 400px and 800px forecast viewports show stacked and side-by-side cards.](forecast-breakpoint.svg)
 
-## Try the demo
+## Your Tasks
 
-Preview the page at a narrow and a wide width. Below 40rem the cards stack; at 40rem and above they share a row. Temporarily change `40rem` to `50rem`, resize again, and notice where the layout switches. Restore `40rem` before moving on.
+1. Inside `@media (min-width: 40rem)`, set `.forecast` to `grid-template-columns: repeat(2, 1fr);`.
 
-**Checkpoint:** You can find both `.forecast` rules and explain why the wider one wins only at its breakpoint. Next you will adapt a different forecast using the same pattern.
-
-## Learn more
-
-For more examples of breakpoints and fluid layouts, see [MDN's responsive design guide](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
+Use **Run** to inspect your change, then **Submit** to check it.

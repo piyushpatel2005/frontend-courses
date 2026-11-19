@@ -12,22 +12,27 @@ seo_keywords:
 - accessible disclosure JavaScript
 - aria-expanded toggle
 - hidden panel
+hints:
+- 'Read the old `aria-expanded` string, compare it with `"true"`, then use its opposite for the new attribute.'
+- 'Set `directions.hidden` to the old open state: an open panel needs to become hidden.'
 ---
 
 A transit help page keeps long directions tucked away until the visitor asks for them.
 
 ## Read the running example
 
-You have already changed classes and visibility and handled click events. This time visibility is only half the state: the button must describe the panel it controls, so someone who cannot see the menu gets the same information.
+This is practice with the disclosure state contract from the classes module, now without a styling class. The button must describe the panel it controls, so someone who cannot see the panel gets the same information.
 
 A real `<button>` already supports keyboard activation. Its `aria-expanded` tells assistive technology whether the controlled content is open. Keep that attribute and the panel’s `hidden` property synchronized in the same click handler; `aria-controls` points to the panel ID. Toggling a visual class alone cannot convey state to screen readers.
 
-Run the preview while the directions are closed. The handler reads the old expanded state before writing the new one: if the panel was open, `directions.hidden = isOpen` hides it. Change the button label, Run again, and confirm that the same control still opens the same panel.
+The supplied callback is empty. Read the old expanded state before writing the new one: if the panel was open, `directions.hidden = isOpen` hides it. The new attribute must use `String(!isOpen)`. Unlike the earlier `classList.toggle` result, this `isOpen` describes the state before the change.
 
-## Try it in the preview
+## Your Tasks
+
+1. Complete the click callback in `script.js` to alternate the panel's visibility and the button's `aria-expanded` together on every activation.
 
 Activate the Directions button with click or keyboard. The panel appears and disappears; inspect how `aria-expanded` changes from “false” to “true” alongside `hidden`. Both describe the same state.
 
-This is a finished example, not a graded task. The next exercise uses different data and leaves the behavior for you to write.
+Run after your edit and activate the button four times, then Submit. This task checks one coherent transition: visibility and its accessible announcement must agree in both directions.
 
 Keep keyboard focus on the button when opening or closing this disclosure. These directions are plain text, so opening them does not add a new Tab stop. The next exercise contains links, which become reachable with Tab while its panel is open.

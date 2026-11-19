@@ -19,6 +19,7 @@ test("delay fulfills only after its requested timer", async () => {
     }
     assert.equal(timers.length, 0, "Schedule one timer per delay call");
   } finally { globalThis.setTimeout = original; }
+  assert.equal(await globalThis.delay(0, "native timer"), "native timer");
 });
 test("loadMessage awaits and transforms the received text", async () => {
   await globalThis.initialBroadcast;

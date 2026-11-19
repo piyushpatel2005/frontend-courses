@@ -1,37 +1,50 @@
 ---
-title: "Report the Library Room State"
+title: "Identify element and text nodes"
 slug: report-the-library-room-state
 order: 11
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Change an input's current value while preserving its HTML default, then report element and text node types.
-seo_title: "Report the Library Room State | JavaScript DOM"
-seo_description: Practice reading a live input property, its original value attribute, and the node types of an element and its text child.
+summary: "Read nodeType to distinguish an element from the text node inside it."
+seo_title: "Element and text node types | JavaScript DOM"
+seo_description: "Inspect an element and its first child, then read their nodeType values without confusing text nodes with HTML elements."
 seo_keywords:
-- DOM property
-- HTML value attribute
-- input value
-- element and text node types
+  - nodeType
+  - element node
+  - text node
+  - firstChild
+hints:
+  - "Return `node.nodeType` from `readNodeType(node)`; the supplied calls pass different nodes."
 ---
 
-A library meeting has moved from **West room** to **East room**. Update the input's current value, then report it alongside the original HTML default. Finish by inspecting the room-sign element and its text child.
+The DOM tree includes more than elements. A paragraph's words are stored in text nodes inside the paragraph element. This difference matters when you move through the tree.
 
-## Use the supplied page
+For this exact HTML:
 
-Open `index.html` to find the input and the report fields. The input has `id="room-input"` and `value="West room"`. Leave that markup unchanged and work in `script.js`.
+```html
+<span id="label">Packet</span>
+```
 
-Select the input once and keep its reference in a variable. As in the seed-desk demo, `.value` reads or changes the current value, while `.getAttribute("value")` reads the markup default. Use `textContent` to put each value into its report field.
+The span is an element node, and **Packet** is inside its first child, a text node. An element's `firstChild` property returns its first child node, or `null` if it has no children. It does not promise an element: whitespace and comments are nodes too.
 
-The span with `id="room-label"` contains `Room sign` directly. Its `nodeType` and `firstChild.nodeType` should produce `1 / 3`. You can build that text with a template literal, as in the demo, or by joining the two values with the string `" / "`.
+Every node has a numeric `nodeType` property. `1` identifies an element; `3` identifies text. For example:
 
-Run after each task. First the input changes, then each report line replaces its **Pending** text. Submit checks the four outcomes in the same order.
+```javascript
+const label = document.querySelector("#label");
+console.log(label.nodeType);
+console.log(label.firstChild.nodeType);
+```
 
-## Your Tasks
+For the exact markup above, these reads give `1` and `3`. Moving the word to a new line does not make it an element; whitespace is still text.
 
-1. Set the `value` property of the `#room-input` element to `East room`. The supplied HTML `value` attribute stays `West room`; do not edit the markup.
-2. Display the input's current `value` property in `#current-room`.
-3. Read the input's original `value` attribute with `getAttribute` and display it in `#default-room`.
-4. Display the `nodeType` of `#room-label` and the `nodeType` of its `firstChild` in `#room-node-types` as `1 / 3`.
+## Read the supplied nodes
 
-You can now follow a document reference, select a specific element, and read its properties. The module quiz checks those distinctions before you work with groups of elements.
+The input and its current/default report are completed setup from the last lesson. The new task is the `readNodeType(node)` function. The supplied code selects `#room-label`, passes the element and its first child to your function, and displays their returned numbers as `1 / 3`.
+
+Keep the supplied HTML, report wiring, and input setup. You only need to replace one return statement. Tests pass element and text nodes in different orders, so return the property rather than one fixed number.
+
+## Your task
+
+1. Return the supplied node's `nodeType` from `readNodeType(node)`.
+
+You can now tell the difference between a whole document, an element reference, a property value, and a text node. Next, connect a page update to the moment the document becomes available.

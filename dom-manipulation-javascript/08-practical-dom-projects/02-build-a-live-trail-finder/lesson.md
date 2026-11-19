@@ -12,6 +12,9 @@ seo_keywords:
 - JavaScript live search patterns
 - filter DOM cards
 - trail finder project
+hints:
+- 'Loop through `trails`, assign each row’s `hidden` state, and increment `visible` for matches.'
+- 'Use `visible` in the count text after the loop.'
 ---
 
 Help visitors search a small trail list. This reuses labelled inputs, event listeners, `textContent`, a node collection, and a live result count.
@@ -40,7 +43,7 @@ In your trail finder, also update the live result count on every edit, including
 
 Run the starter, then edit `script.js`. Run after each task to inspect the preview; Submit checks your changes in task order.
 
-Treat surrounding spaces as accidental input: trim the query before comparing it. A spaces-only query should behave like clearing the field.
+The supplied callback trims and lowercases the query as `term` and starts `visible` at zero. Loop through `trails`, set their visibility, and increment `visible` for each match. A spaces-only query should behave like clearing the field. Task 2 depends on the filtering/counting loop from task 1; it reports that loop's result.
 
 ## Your Tasks
 

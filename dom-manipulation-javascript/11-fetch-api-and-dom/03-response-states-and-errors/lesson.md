@@ -9,6 +9,8 @@ summary: Distinguish HTTP failures, network rejections, and empty data in a brow
 seo_title: 'Fetch response.ok, loading and error states | Beginner'
 seo_description: Distinguish HTTP failures, network rejections, and empty data in a browser interface.
 seo_keywords: response.ok, fetch error handling, empty state
+hints:
+  - "Negate `response.ok` in an `if` condition. `throw new Error(...)` transfers control to the supplied `catch`."
 ---
 
 A library lookup needs more than a list. People should be able to tell whether it is still working, found nothing, or failed. Run this example and try each scenario in the selector. They are fixed offline cases, not the status of a real library.
@@ -34,8 +36,19 @@ try {
 
 An empty array is a successful answer. It needs a different message from a failed request. The demo clears old rows as a new lookup starts, so an earlier result cannot look current while the next response is pending.
 
-![A pending request ends in results, empty success, or failure](request-state-transitions.svg)
+![Three alternative outcomes of one lookup](request-state-transitions.svg)
 
-Choose Records and click Check records; you should get one title. Choose Empty and check again; the old title should disappear. HTTP error and Network failure should both report a problem. The mock normally settles too quickly for Loading to be visible; change its supplied delay from `150` to `800` to watch that state, then restore it.
+Only one outcome applies to a lookup. A later click starts Loading again and clears the previous rows.
+
+The request, loading message, renderer and `catch` are supplied. The missing decision belongs between receiving the response and reading its body.
+
+## Your Tasks
+
+1. In `script.js`, replace TODO 1 with a check of `response.ok`. When it is false, throw an `Error` whose message is `HTTP ` followed by `response.status`. Do not parse an unsuccessful body.
+
+
+Choose Records and click Check records; you should get one title. Empty should clear it without reporting failure. Before your edit, HTTP error reaches the JSON parser; afterward, it reports `HTTP 503`. Network failure already reaches `catch` because the fixture rejects. The fixture's timer is only a teaching delay, not an assertion about network speed. Checks hold a Promise pending and release it explicitly.
+
+The supplied route includes `?mode=...`, a query parameter selecting a fixture scenario. `encodeURIComponent(mode)` encodes a value for that URL. You do not edit this routing; a later lesson introduces query construction with `URLSearchParams`.
 
 The fixture uses `new URL(url, "https://preview.invalid")` only to parse a relative route. It never contacts that domain. A fixed base also works when the preview document's own address is `about:srcdoc`.

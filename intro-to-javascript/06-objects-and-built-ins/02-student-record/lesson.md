@@ -1,36 +1,35 @@
 ---
-title: "Student Record"
+title: Update object properties
 slug: student-record
 order: 2
 language: javascript
 lesson_type: coding
-summary: Build a student record object from explicit key-value pairs and update one property.
-seo_title: Student Course Record Objects | Introduction to JavaScript
-seo_description: Practice creating and updating a JavaScript object with explicit student-record key-value pairs.
-seo_keywords: javascript objects, key value pairs, student record, object properties
+runtime: pyodide
+summary: "Replace an existing object property and add a new property without replacing the object."
+seo_title: Update object properties | Introduction to JavaScript
+seo_description: "Replace an existing object property and add a new property without replacing the object."
+seo_keywords: javascript, object mutation, property assignment, const objects
 hints:
-  - "Write each key, a colon, and its value: name: \"Riley\"."
-  - "Use student.score = 92 to replace the original score."
+  - "Assign `newScore` to `record.score` to update the supplied record."
+  - "Assign `\"enrolled\"` to `record.status` to add that property."
 ---
 
-
-A coordinator records Riley's course and score. When Riley improves, update the score inside the existing object rather than creating a second record.
+You can create a record with named properties. To change one fact without creating another record, assign a new value to that property.
 
 ```javascript run
 const exhibit = { title: "Fossils", visitors: 6 };
 exhibit.visitors = 7;
-console.log(exhibit.title, exhibit.visitors);
+exhibit.open = true;
+console.log(exhibit.title, exhibit.visitors, exhibit.open);
 ```
 
-Dot notation reads a property; an assignment to that property replaces its value. Assigning to a new key adds a property. `const` stops you from replacing the whole object with another value, but it does not freeze the object's properties.
+An assignment to an existing key replaces its value. An assignment to a missing key adds a property. Neither assignment replaces the whole object. `const` prevents rebinding `exhibit`; it does not freeze the object's properties.
 
-The starter already declares `student` and prints three `CHECK` lines. Fill in the object and make each change at its comment, before the corresponding check. Leave those checks in place. Their supplied `try`/`catch` blocks show `pending` if a check cannot run yet; you do not need to write error-handling code here. Edit `script.js`, Run to inspect progress, then Submit to check the tasks.
+Passing an object to a function does not create a separate object. A parameter such as `record` can refer to the caller's object, and `record.score = newScore` changes that same record. Reassigning the parameter to a new object would not update the caller's original record.
 
-## Your Tasks
+## Your tasks
 
-1. Fill `student` with `name: "Riley"`, `course: "JavaScript"`, and `score: 88`.
-2. Update `student.score` to `92` with dot notation.
-3. Add `student.status` with the value `"enrolled"`.
-4. Log `Riley | JavaScript | 92 | enrolled` on its own Console line using the record's properties.
+1. Complete `updateScore(record, newScore)` so it changes the supplied record's `score` property to `newScore`, preserving the other properties.
+2. Complete `enroll(record)` so it adds or replaces the supplied record's `status` property with `"enrolled"`, preserving the other properties.
 
-After step 1, only the first check should pass. The final summary belongs after both property changes, so it shows the updated record.
+Insert each assignment at its TODO in `script.js`. These helpers change their argument; they do not need to return a value. Their probes use separate records, so each task can pass independently. Keep the probes, Run, then Submit. Checks inspect printed record values rather than the source technique.

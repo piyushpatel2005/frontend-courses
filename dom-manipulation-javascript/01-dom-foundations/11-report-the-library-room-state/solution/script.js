@@ -1,6 +1,13 @@
-const room = document.getElementById("room-input");
+// Supplied input report from the preceding topic.
+const room = document.querySelector("#room-input");
 room.value = "East room";
-document.getElementById("current-room").textContent = room.value;
-document.getElementById("default-room").textContent = room.getAttribute("value");
-const label = document.getElementById("room-label");
-document.getElementById("room-node-types").textContent = `${label.nodeType} / ${label.firstChild.nodeType}`;
+document.querySelector("#current-room").textContent = room.value;
+document.querySelector("#default-room").textContent = room.getAttribute("value");
+
+function readNodeType(node) {
+  return node.nodeType;
+}
+
+const label = document.querySelector("#room-label");
+document.querySelector("#room-node-types").textContent =
+  `${readNodeType(label)} / ${readNodeType(label.firstChild)}`;

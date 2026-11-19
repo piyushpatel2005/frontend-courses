@@ -1,7 +1,10 @@
-const cueOrder = [];
-cueOrder.push("Lights");
-setTimeout(() => {
-  cueOrder.push("Cue: curtain");
+function scheduleCue(label, callback) {
+  // TODO: Step 1 - call callback(label) inside a zero-delay timer.
+}
+
+const cueOrder = ["Start"];
+scheduleCue("doors", (label) => {
+  cueOrder.push(`Cue: ${label}`);
   console.log(cueOrder.join(" | "));
-}, 0);
-cueOrder.push("Music");
+});
+cueOrder.push("Registered");

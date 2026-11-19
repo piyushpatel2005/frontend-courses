@@ -12,6 +12,14 @@ seo_keywords:
   - mock fetch task
   - JavaScript dashboard
   - accessible status
+hints:
+  - "Create the `li`, `strong`, and `span`; assign literal text before appending the children to the detached row."
+  - "Clear with `replaceChildren()`, then append each returned row. This task depends on task 1."
+  - "Read `items.length` when composing the message rather than counting old DOM rows."
+  - "Update the status and clear the list before the request settles."
+  - "Throw on `!response.ok` but let successful responses continue to JSON parsing."
+  - "Clear the list, set the error message and set `retry.hidden = false` inside this helper."
+  - "Empty data is not a failure. Write its own message without revealing Retry."
 ---
 
 Build the community events dashboard using the trail demo as a guide. Keep its three supplied events unchanged; one title deliberately looks like HTML.
@@ -29,5 +37,8 @@ Edit `script.js`, Run to inspect the preview, then Submit to check your work. Th
 5. Make `checkDashboardResponse(response)` throw when `response.ok` is false. The loader calls it before reading JSON.
 6. Make `showDashboardFailure()` clear outdated rows, announce `Could not load entries. Try again.`, and reveal Retry. The supplied Retry listener starts another load and hides the button.
 7. Make `showDashboardEmpty()` announce `No matching entries.`.
+
+
+Each check isolates its helper except rendering, which uses task 1's row. The supplied loader connects the completed helpers and starts an initial request.
 
 Run with the normal fixture, then temporarily set `failNext: true` and Run again. Retry should recover. Set `items: []` to try an empty success, then restore all three events. These edits are experiments, not changes to carry into the next exercise.

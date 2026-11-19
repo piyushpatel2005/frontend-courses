@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="445" viewBox="0 0 467 445" role="img" aria-labelledby="title desc">
+<title id="title">An Absolute Pin</title><desc id="desc">The relative map card supplies the containing block for an absolute Today pin. Top and right insets are 12px from the inner border edges; spacing is schematic.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
+<rect width="467" height="445" fill="white"/>
+<text x="233.5" y="35" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1e293b" xml:space="preserve" style="white-space:pre">An Absolute Pin</text>
+<text x="233.5" y="100" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">position: relative</text>
+<rect x="24" y="120" width="419" height="235" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="133" y="168" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">top: 12px</text>
+<polyline points="279,122 279,198" fill="none" stroke="#64748b" stroke-width="2"/>
+<polyline points="273,122 285,122" fill="none" stroke="#64748b" stroke-width="2"/>
+<polyline points="273,198 285,198" fill="none" stroke="#64748b" stroke-width="2"/>
+<rect x="300" y="198" width="101" height="49" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+<text x="350.5" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Today</text>
+<polyline points="401,264 440,264" fill="none" stroke="#64748b" stroke-width="2"/>
+<polyline points="401,258 401,270" fill="none" stroke="#64748b" stroke-width="2"/>
+<polyline points="440,258 440,270" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="340" y="299" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">right: 12px</text>
+<text x="163" y="334" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Library Courtyard</text>
+<text x="233.5" y="422" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">position: absolute</text>
+<text x="233.5" y="70" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">.map-card</text>
+<text x="233.5" y="388" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">.pickup-pin</text>
+</svg>

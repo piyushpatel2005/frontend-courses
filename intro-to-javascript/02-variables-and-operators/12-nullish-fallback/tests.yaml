@@ -1,0 +1,3 @@
+blocks:
+  - index: 0
+    expected_output: "missing: 4\nzero: 0\nfalse: false"

@@ -1,60 +1,39 @@
 ---
-title: Type Conversion
+title: "Converting text to numbers"
 slug: type-conversion
 order: 4
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
-  - "Use `Number()` to convert a string to a number."
-  - "Use `String()` or template literals to convert a number to a string."
-  - "Use `Boolean()` to convert any value to true/false."
-summary: "Convert a text price into a number before calculating and formatting a total."
-seo_title: Type Conversion | Introduction to JavaScript
-seo_description: "Convert a text price into a number before calculating and formatting a total."
-seo_keywords: javascript, type conversion, beginner javascript, programming practice
+  - "`Number(priceStr)` returns a numeric value without changing `priceStr`."
+summary: "Convert numeric text before using addition."
+seo_title: "Convert strings with Number | Introduction to JavaScript"
+seo_description: "Convert numeric text with Number and inspect its type before doing arithmetic."
+seo_keywords: javascript, Number, type conversion, numeric strings
 ---
 
-
-A price arrives as text. Convert it into a number before calculating the order total, then format the result as a message.
-
-## Convert deliberately
-
-`Number("42")` returns the number `42`. It does not change the original string; store the returned value under a new name. `typeof` lets you check the difference even when the Console prints the same digits.
+A quoted price is a string, even when it contains only digits. With two numbers, `+` adds. When one operand is a string, `+` joins text instead.
 
 ```javascript run
 const deliveryText = "8";
+console.log(deliveryText + 2);
 const delivery = Number(deliveryText);
-console.log(deliveryText, typeof deliveryText);
 console.log(delivery, typeof delivery);
 console.log(delivery + 2);
 ```
 
-`String(42)` goes the other way and returns `"42"`. A template literal also turns inserted values into text for display. Keep the calculation numeric until you need that final message.
+`Number(deliveryText)` calls JavaScript's built-in conversion function. Put the value to convert inside its parentheses. The call returns a number that you can store in a new variable. It does not change the original string.
 
-`Boolean(0)` and `Boolean("")` return `false`; `Boolean(1)` and `Boolean("hello")` return `true`. Boolean conversion asks whether a value is truthy, not what its text means: even `Boolean("false")` is `true` because that string is not empty.
+The first log joins the digit text. After conversion, the addition uses numbers. `typeof` makes the distinction visible even when the digits themselves look the same.
 
-## Watch what `+` receives
-
-With two numbers, `+` adds. With a string operand, it joins text instead:
-
-```javascript run
-console.log("8" + 2);
-console.log(Number("8") + 2);
-```
-
-Other arithmetic operators can convert strings automatically: `"8" * 2` produces `16`. That automatic conversion is called coercion. Use explicit `Number()` here so the code says what kind of value the calculation expects; getting a numeric product alone does not prove you converted the input yourself.
-
-Not all text is a usable number. `Number("abc")` gives `NaN` (“not a number”), while an empty string converts to 0. This exercise supplies valid numeric text. Checking unknown input is a separate job.
-
-The starter has a checkpoint after every placeholder. Complete the conversion before calculating the total, and keep the dollar sign in the final display string rather than in the numeric price.
-
-Edit `script.js`, Run to inspect each checkpoint, then Submit to check the completed tasks. The supplied probes do not need rewriting.
+`Number("abc")` returns `NaN`, meaning “not a number.” An empty string converts to `0`. Conversion alone does not establish whether unknown input is suitable for your calculation. This exercise supplies valid numeric text.
 
 ## Your Task
 
-1. Set `priceStr` to `"29"`; the provided probe will show `priceStr: 29 (string)`.
-2. Convert `priceStr` with `Number()` into `price`; the provided probe will show `price: 29 (number)`.
-3. Set `quantity` to `3`; the provided probe will show `quantity: 3`.
-4. Calculate `total` as `price * quantity`; the provided probe will show `total: 87 (number)`.
-5. Log `Total: $87` using the numeric `total`.
+The price string and the Console checkpoints in `script.js` are supplied. Keep them unchanged.
+
+1. Replace the temporary `0` assigned to `price` with `Number(priceStr)`. The checkpoints should show `price: 29 number` and `with fee: 32`.
+
+The fee addition is supplied to show how the converted value behaves. Submit verifies the result, not the exact conversion syntax.

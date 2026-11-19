@@ -1,1 +1,1 @@
-export const shifts = [{ label: "Garden meetup", volunteers: 2 }];
+export const shifts = [{ label: "Garden meetup", location: "Library", volunteers: 2 }];

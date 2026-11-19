@@ -5,6 +5,10 @@ order: 10
 language: javascript
 runtime: srcdoc
 lesson_type: coding
+hints:
+  - 'Put `return await api(score)` inside the retry loop and its `try` block.'
+  - 'Rethrow the caught error only when the current attempt reaches `maxAttempts`.'
+  - 'Check `Number.isInteger(maxAttempts)` and positivity before the first API call.'
 summary: Retry offline score uploads and surface persistent errors without endless attempts.
 seo_title: 'Project: Reliable Score Delivery | Introduction to JavaScript'
 seo_description: Retry offline score uploads and surface persistent errors without endless attempts.
@@ -17,7 +21,7 @@ seo_keywords:
 
 Save a score through a local service that may reject several attempts. `createScoreApi(failures)` returns a fresh offline fixture: it rejects the chosen number of calls, then fulfills with `{ score, attempts }`. Its `calls()` method lets you inspect how often it ran. It never sends a request.
 
-Reuse the demo's sequential loop. `maxAttempts` counts every call, including the first. Return immediately after success. Use `return await api(score)` inside `try` so a rejection reaches your `catch` before you decide whether another attempt is allowed.
+Reuse the previous exercise's sequential loop. `maxAttempts` counts every call, including the first. Return immediately after success. Use `return await api(score)` inside `try` so a rejection reaches your `catch` before you decide whether another attempt is allowed.
 
 Keep the supplied `globalThis` assignments. The reporter calls `globalThis.deliverScore` so its check can provide a result without depending on earlier tasks.
 
@@ -31,6 +35,15 @@ Keep the supplied `globalThis` assignments. The reporter calls `globalThis.deliv
 
 Edit `script.js`, **Run**, then **Submit**. The supplied startup call handles a rejection while you work. For task 2 you can temporarily leave the exhausted path without a final throw; task 3 adds that behavior. The tests check each milestone separately.
 
-## Broadcast complete
+## Hints
+
+- For task 1, `return await api(score)` is enough. For task 2, move that statement inside a `try` inside your loop; an empty `catch` can temporarily allow another attempt.
+- Task 3 adds a condition inside that catch: rethrow when the attempt number reaches `maxAttempts`. It depends on the loop from task 2.
+- `Number.isInteger` returns `false` for fractions, `NaN`, `Infinity`, and strings. Combine it with `maxAttempts <= 0` to reject invalid budgets.
+- Task 4's guard goes before the loop even though you implement it later. The final reporter is tested independently with supplied delivery results.
+
+## From values to browser interaction
 
 You have scheduled delayed work, awaited dependent results, kept partial successes, and limited retries. All services in this section were offline fixtures. The quiz asks when to choose each pattern.
+
+The next course applies JavaScript to the browser's document: selecting elements, responding to events, and updating visible content with native DOM APIs. Keep functions, arrays, objects and callback timing in mind. This course has not yet taught DOM selection or event listeners, and these offline exercises have not taught real HTTP requests.

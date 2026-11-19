@@ -1,7 +1,9 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const query=document.querySelector("#trail-query"), list=document.querySelector("#trails"), count=document.querySelector("#trail-count"), nodes=[...list.childNodes];
+  const value=query.value, text=count.textContent, states=[...list.children].map(n=>[n,n.hidden]);
+  try { return await check(); } finally { list.replaceChildren(...nodes); states.forEach(([n,hidden])=>n.hidden=hidden); query.value=value; count.textContent=text; }
 }
 test("typing filters case insensitively and clearing restores all", () => withPreviewLayout(() => {
   const query = document.querySelector("#trail-query");

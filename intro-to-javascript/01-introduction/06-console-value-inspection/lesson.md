@@ -1,35 +1,34 @@
 ---
-title: "Console Value Inspection"
+title: "Print Labels beside Values"
 slug: console-value-inspection
 order: 6
 language: javascript
-lesson_type: interactive
-summary: "Compare the value and type of text and numeric check-in fields."
-seo_title: Inspect Values in the Console | JavaScript Console Practice
-seo_description: "Compare the value and type of text and numeric check-in fields."
-seo_keywords: javascript console inspection, typeof values, debugging input
+lesson_type: coding
+runtime: pyodide
+summary: "Print a label, a value, and its type with one console.log call."
+seo_title: "Inspect JavaScript Values with Labeled Console Output"
+seo_description: "Pass several arguments to console.log to label a value and inspect its type without changing it."
+seo_keywords: javascript, console.log, arguments, debugging, typeof
+hints:
+  - 'Separate the label, value, and type expression with commas inside `console.log(...)`.'
+  - 'Quote `"count:"`, but read `scannedCount` without quotes.'
 ---
 
-
-The check-in desk has two fields that look like counts. Before adding anything, inspect what JavaScript actually received. `console.log()` can print a label beside a value; `typeof` tells you its primitive type. A quoted digit is still text.
-
-Run this first checkpoint:
+A Console full of unlabeled values is difficult to read. You can put a short label beside each value instead of remembering which statement printed it.
 
 ```javascript run
-const aisle = "C";
 const seats = 12;
-console.log("aisle:", aisle, typeof aisle);
 console.log("seats:", seats, typeof seats);
 ```
 
-The Console shows the field, its value, and its type. Now compare two values that look alike but are not interchangeable:
+Each value passed between the parentheses is an **argument**. Commas separate the three arguments here: the label, the value, and the type label. This course's Console puts a space between them and finishes the call with a new line.
 
-```javascript run
-const scannedCount = "12";
-const verifiedCount = 12;
-console.log("scanned:", scannedCount, typeof scannedCount);
-console.log("verified:", verifiedCount, typeof verifiedCount);
-console.log("same type:", typeof scannedCount === typeof verifiedCount);
-```
+The colon belongs inside the quoted label. It is ordinary text, not JavaScript punctuation in this position. The commas outside the quotes separate arguments; they do not appear in the output.
 
-The `===` operator asks whether two values are exactly equal without converting their types. Here it compares the two type labels, `"string"` and `"number"`, rather than adding the counts. The last line is `false`. You have not changed either value; you have diagnosed the mismatch. In the next exercise you will inspect a different set of check-in fields before reporting them.
+Change `seats` from `12` to `"12"` in the example and Run. The visible digits stay the same, but the type label changes. Printing a type helps you notice that difference before trying a calculation. The log does not change the original value.
+
+## Your task
+
+The supplied `scannedCount` contains text. Replace the empty log below it; do not change the supplied value.
+
+1. Print `count: 7 string` on one line by passing `"count:"`, `scannedCount`, and `typeof scannedCount` as three arguments to `console.log`.

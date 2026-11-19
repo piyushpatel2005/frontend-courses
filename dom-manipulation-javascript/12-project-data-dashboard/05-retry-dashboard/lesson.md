@@ -7,14 +7,18 @@ runtime: srcdoc
 lesson_type: coding
 summary: Inspect request cancellation and retry behavior in a trail search dashboard.
 seo_title: AbortController dashboard retry demo
-seo_description: See an offline API dashboard retry failed requests and protect its list from late responses with AbortController.
+seo_description: "Compare request numbers before rendering an asynchronously loaded result. Practice with native browser APIs and a focused coding task."
 seo_keywords:
   - AbortController demo
   - stale response
   - retry UI
+hints:
+  - "Compare with `!==`. The local number identifies this operation; the shared counter identifies the latest one. A match allows rendering."
 ---
 
-Set the trail fixture's delay to `800` and Run. Search for `Cedar`, then quickly search for `River`. Only River lookout should be allowed to replace the list. Reset the delay after trying it.
+Cancellation is already wired here, as it was for the ferry lookup. Add a second safeguard based on request identity: only the newest request number may change the results. The starter is missing that success check; the error check is supplied.
+
+A delayed dependency can still finish after cancellation. Instead of relying on a particular delay, compare the number captured by this operation with the latest shared number.
 
 The demo uses cancellation and a request number. Cancellation asks the earlier request to stop. The number protects later work too: if an old operation finishes anyway, it must not render or report an error over the new one.
 
@@ -33,7 +37,16 @@ if (request !== latestRequest) return;
 
 `++latestRequest` increases the shared counter and gives this call its own number. After JSON parsing, equality means no newer load has started. The `catch` block checks the number too, then ignores `AbortError`. A current network or HTTP failure still shows the error message and Retry.
 
-![Only the newest request may update the dashboard](latest-request-guard.svg)
+![A late older request cannot replace the newest result](latest-request-guard.svg)
+
+These are illustrative request numbers: request 2 finishes first. Request 1 must not replace it, even if cancellation was ignored by the dependency.
+
+## Your Tasks
+
+1. In `script.js`, replace TODO 1 with an early return when the local `request` number differs from `latestRequest`. Keep it after JSON parsing and before `render(data.items)`.
+
+
+The normal fixture honors aborts, so rapid searches alone might not expose the missing guard. Submit also uses a controlled fixture that finishes old work anyway and releases the newer response first.
 
 To try recovery, set `failNext: true` and Run again. Click Retry after the error: it should rerun the current query and hide the button while pending. All failures and delays are local fixture behavior, not measurements of a real service.
 

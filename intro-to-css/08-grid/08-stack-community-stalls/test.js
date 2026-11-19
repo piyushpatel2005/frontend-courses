@@ -34,7 +34,15 @@ function expectDeclared(selector, property, value, source = 'external') {
   assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use ' + value + ' for ' + selector + ' ' + property + '.');
 }
 
-test('Narrow preview has a one-column conditional rule',()=>{
+async function waitForLayout() {
+ const deadline=performance.now()+1500;
+ while(!(innerWidth>0&&document.body.getBoundingClientRect().height>0)){
+  assert.equal(performance.now()<deadline,true,'The preview must finish layout before checking columns.');
+  await new Promise(resolve=>setTimeout(resolve,20));
+ }
+}
+test('Narrow preview has a one-column conditional rule',async()=>{
+ await waitForLayout();
  const rules=sourceRules(),media=rules.filter(r=>r instanceof CSSMediaRule&&r.conditionText.replace(/\s/g,'')==='(max-width:36rem)');
  assert.equal(media.some(m=>Array.from(m.cssRules).some(r=>r.selectorText==='.responsive-grid'&&r.style.gridTemplateColumns==='1fr')),true,'Put the single column inside @media (max-width: 36rem).');
  if(matchMedia('(max-width: 36rem)').matches){const g=document.querySelector('.responsive-grid'),cards=Array.from(g.children);assert.equal(cards.every((c,i)=>!i||c.getBoundingClientRect().top>=cards[i-1].getBoundingClientRect().bottom),true,'Stack the cards in the narrow preview.');}

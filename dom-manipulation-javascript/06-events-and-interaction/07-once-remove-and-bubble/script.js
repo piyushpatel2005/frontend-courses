@@ -11,13 +11,6 @@ function ring() {
 }
 chime.addEventListener("click", ring);
 document.querySelector("#disable").addEventListener("click", function () {
-  chime.removeEventListener("click", ring);
+  // TODO 1: Remove the registered ring listener from chime.
 });
-const log = document.querySelector("#log");
-const panel = document.querySelector("#panel");
-panel.addEventListener("click", function () { log.textContent += "Panel "; });
-document.querySelector("#normal").addEventListener("click", function () { log.textContent += "Normal "; });
-document.querySelector("#quiet").addEventListener("click", function (event) {
-  event.stopPropagation();
-  log.textContent += "Quiet ";
-});
+

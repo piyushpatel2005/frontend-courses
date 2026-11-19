@@ -1,7 +1,14 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const card = document.querySelector("#workshop-card");
+  const status = document.querySelector("#theme-status");
+  const before = [card.getAttribute("style"), status.textContent];
+  try { return await check(); }
+  finally {
+    if (before[0] === null) card.removeAttribute("style"); else card.setAttribute("style", before[0]);
+    status.textContent = before[1];
+  }
 }
 test("Names the initial accent", () => withPreviewLayout(() => {
   assert.equal(document.querySelector("#theme-status").textContent.trim(),

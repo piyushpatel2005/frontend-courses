@@ -5,8 +5,7 @@ tools.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button || !tools.contains(button)) return;
   const item = button.closest("li");
-  tools.querySelectorAll("li").forEach((row) => row.classList.remove("selected"));
-  item.classList.add("selected");
+  // TODO 1: Move the selected class from the previous tool to item.
   toolName.textContent = item.dataset.tool;
   loanNote.textContent = item.dataset.note;
 });

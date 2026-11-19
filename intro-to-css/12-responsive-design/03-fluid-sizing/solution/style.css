@@ -1,0 +1,4 @@
+.page-shell { margin: 3rem auto; background: #e0f2fe; font-family: system-ui, sans-serif; }
+.page-shell {
+  width: min(90%, 46rem);
+}

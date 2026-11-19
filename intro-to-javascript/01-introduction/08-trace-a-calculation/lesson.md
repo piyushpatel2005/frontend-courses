@@ -1,40 +1,44 @@
 ---
-title: "Trace A Calculation"
+title: "Trace a Calculation"
 slug: trace-a-calculation
 order: 8
 language: javascript
-lesson_type: interactive
-summary: "Trace why grouping a one-time fee changes an invoice total."
-seo_title: Trace a Faulty Calculation | JavaScript Console Practice
-seo_description: "Trace why grouping a one-time fee changes an invoice total."
-seo_keywords: javascript calculation debugging, console trace, parentheses
+lesson_type: coding
+runtime: pyodide
+summary: "Use evaluation order to charge a fixed fee once rather than once per item."
+seo_title: "Trace JavaScript Arithmetic and Parentheses"
+seo_description: "Read addition and multiplication expressions, compare their grouping, and calculate an item total with one fixed fee."
+seo_keywords: javascript, arithmetic, evaluation order, parentheses
+hints:
+  - 'Multiply `sessionCost` by `sessions` before adding `setupFee`.'
+  - 'Use `*` for multiplication and `+` for addition.'
 ---
 
+A declaration can store the result of a calculation, not just a fixed value. JavaScript uses `+` for addition and `*` for multiplication. For example, `3 * 4` is an expression whose value is a number.
 
-A rehearsal invoice charges for two sessions and one fixed setup fee. The wrong expression multiplies the fee too. Log the parts so you can see where the discrepancy starts.
-
-![Two invoice expressions showing whether the fixed fee is charged once or twice.](calculation-order.svg)
-
-```javascript run
-const sessionCost = 15;
-const setupFee = 4;
-const sessions = 2;
-const faultyTotal = (sessionCost + setupFee) * sessions;
-console.log("sessions:", sessionCost * sessions);
-console.log("setup:", setupFee);
-console.log("faulty:", faultyTotal);
-```
-
-Parentheses tell JavaScript to evaluate the enclosed addition first. The faulty expression adds the setup fee to each session, then charges that combined amount twice. The sessions cost 30, so one setup fee of 4 should produce 34, not 38.
-
-In the corrected example, multiplication happens before addition. Run the second block and compare its total with the first; these are two separate examples, so each declares its own inputs:
+A total sometimes combines a repeated cost with a one-time fee. The grouping matters: charging a fee once differs from adding it to every item.
 
 ```javascript run
 const sessionCost = 15;
 const setupFee = 4;
 const sessions = 2;
-const correctedTotal = sessionCost * sessions + setupFee;
-console.log("corrected:", correctedTotal);
+console.log("fee per session:", (sessionCost + setupFee) * sessions);
+console.log("fee once:", sessionCost * sessions + setupFee);
 ```
 
-The next exercise applies the same trace-and-fix method to bonus points, with a different formula.
+In the first expression, parentheses make JavaScript add the fee to the session cost first. It then multiplies that combined value by the session count, so the fee is repeated too.
+
+In the second expression, multiplication happens before addition. JavaScript calculates the session cost for all sessions, then adds one fee. Here parentheses around the multiplication would make the grouping explicit without changing the result: `(sessionCost * sessions) + setupFee`.
+
+![Compare the Grouping](calculation-order.svg)
+
+
+These grouping parentheses are inside the expression. They have a different job from the outer parentheses in `console.log(...)`, which enclose the arguments to print.
+
+## Your task
+
+`script.js` supplies a different price, session count, and fixed setup fee. Replace the placeholder `0` assigned to `total`. Keep the inputs and the supplied log unchanged.
+
+1. Calculate `total` from `sessionCost`, `sessions`, and `setupFee`, charging the setup fee only once. The log should print `total: 41`.
+
+Before Submit, Run and check the calculation in parts. You can temporarily log the multiplied session cost on a separate line, then remove that extra log before submitting the requested final output.

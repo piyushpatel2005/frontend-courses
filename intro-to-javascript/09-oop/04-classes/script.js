@@ -1,23 +1,22 @@
 class BankAccount {
-  // TODO: Step 1: Initialize each account with its owner and initialBalance in the constructor.
-constructor(owner, initialBalance = 0) {  }
-  // TODO: Step 2: Return the current balance from getBalance().
-getBalance() {  }
-  // TODO: Step 3: Implement deposit(amount) to add positive amounts and leave the balance unchanged otherwise.
-deposit(amount) {  }
-  // TODO: Step 4: Complete task 4 for withdraw(amount).
-withdraw(amount) {  }
-  // TODO: Step 5: Complete task 5 for toString().
-toString() {  }
+  // TODO 1: Store owner and initialBalance on this instance.
+  constructor(owner, initialBalance = 0) {}
+  // TODO 2: Return this account's balance.
+  getBalance() {}
+  // TODO 3: Add positive amounts only.
+  deposit(amount) {}
+  // TODO 4: Reject nonpositive or unaffordable withdrawals; otherwise subtract and return true.
+  withdraw(amount) {}
+  // TODO 5: Return the account description.
+  toString() {}
 }
 const account = new BankAccount("Alice",100);
 // Supplied transactions for the final description.
 account.deposit(50);
 account.withdraw(30);
-
+// TODO 6: Log the current description with the prefix "account result: ".
 
 // Supplied checkpoints. Do not replace them with fixed answers.
-// TODO: Step 6: Complete task 6 for mission result: .
 console.log(`CHECK constructor: ${new BankAccount("Alice",100).owner},${new BankAccount("Alice",100).balance} | default: ${new BankAccount("Jo").balance}`);
 console.log(`CHECK balance: ${new BankAccount("Alice",100).getBalance()}`);
 const deposits = new BankAccount("Test",0);

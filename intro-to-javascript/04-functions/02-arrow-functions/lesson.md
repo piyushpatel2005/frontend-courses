@@ -1,22 +1,20 @@
 ---
-title: Arrow Functions
+title: "Writing arrow functions"
 slug: arrow-functions
 order: 2
 language: javascript
+runtime: pyodide
 lesson_type: coding
-validationRules: []
+summary: "Assign arrow functions and return a value from an expression body."
+seo_title: "JavaScript arrow functions | Introduction to JavaScript"
+seo_description: "Write arrow functions with expression bodies and understand when braces require an explicit return."
+seo_keywords: javascript, arrow function, expression body, return
 hints:
-  - "Arrow function: `const fn = (params) => expression;`"
-  - "Omit `{}` and `return` for single-expression arrow functions."
-  - "Arrow functions with one parameter don't need parentheses: `n => n * 2`."
-summary: "The backstage desk needs three small calculations. An arrow function is a function value you can assign to a variable and call by that variable's name."
-seo_title: Arrow Functions | Introduction to JavaScript
-seo_description: "The backstage desk needs three small calculations. An arrow function is a function value you can assign to a variable and call by that variable's name."
-seo_keywords: javascript, arrow functions, beginner javascript, programming practice
+  - "The form `const square = (n) => n * n;` stores a function value."
+  - "With braces after `=>`, write an explicit `return`."
 ---
 
-
-The backstage desk needs three small calculations. An arrow function is a function value you can assign to a variable and call by that variable's name.
+You can store an existing function value in a variable. An **arrow function** creates a function value directly where you need one.
 
 ```javascript run
 const triple = (n) => n * 3;
@@ -25,19 +23,16 @@ console.log(triple(4));
 console.log(ticketTotal(7, 2));
 ```
 
-The parameters go before `=>`; the expression after it supplies the return value. Parentheses are optional for one parameter, but required for zero or several. Define the variable before calling it.
+The parameters go before `=>`; the expression after it becomes the returned value. Parentheses are optional for one parameter, but required for zero or several. For example, `n => n * 3` has the same result as `(n) => n * 3`. Define the variable before calling it.
 
-Braces change the rule: a body such as `n => { return n * 3; }` needs an explicit `return`. Writing `n => { n * 3; }` returns `undefined`.
-
-For the temperature helper, `Math.round(x)` rounds a number to its nearest integer. `Math.round(value * 10) / 10` therefore rounds to one decimal place. This is the only `Math` tool needed here; the built-ins section covers more. For parity, `% 2` is the remainder after division by two, so a remainder of zero means even.
-
-Run the example, then use the same return pattern for your different calculations. Use an expression body for the arithmetic helpers, or a braced body with `return`.
+Braces change the rule: `(n) => { return n * 3; }` needs an explicit `return`. Writing `(n) => { n * 3; }` returns `undefined`. Use an expression body for a short calculation and a braced body when you need several statements.
 
 ## Your Tasks
 
-1. Replace `null` in `square` with an arrow function that returns its number multiplied by itself.
-2. Replace `null` in `celsius` with an arrow function that converts Fahrenheit using `(f - 32) * 5 / 9`, rounded to one decimal place.
-3. Replace `null` in `isEven` with an arrow function returning whether `n % 2 === 0`.
-4. Log `5² = 25 | 98°F = 36.7°C | 4 is even: true` using the three functions.
+The starter supplies `pending`, an empty function that returns `undefined`. It lets the unfinished calls run. Replace the two assignments that currently use `pending`; do not edit that helper or the probes.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+1. Assign `square` an arrow function that returns its input multiplied by itself.
+2. Assign `isEven` an arrow function that returns whether its input has remainder zero when divided by two.
+3. Replace the last TODO with a log of `Square: 25 | Even: true`, using calls to `square(5)` and `isEven(4)` in a template literal.
+
+The helpers are independent; the final message needs both. Run after each edit, then Submit. Output checks cannot distinguish arrow functions from other implementations. Rounding and the `Math` tools are covered later with built-in objects.

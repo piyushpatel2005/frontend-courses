@@ -3,6 +3,7 @@ title: "Build Shipping Labels"
 slug: build-shipping-labels
 order: 8
 language: javascript
+runtime: pyodide
 lesson_type: coding
 summary: "The community delivery desk needs a label from a package code, its weight, and an optional service. You will build the base fee first, then the label, then the express surcharge."
 seo_title: "Shipping Labels with Defaults Exercise | Introduction to JavaScript"
@@ -37,4 +38,4 @@ The default belongs in the parameter list. The helper's return value belongs in 
 3. Complete `expressExtra(service)` so express delivery adds 3 and regular delivery adds 0.
 4. Log `Regular label: PK-8: regular $7` using `shippingLabel("PK-8", 3, "regular")`.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+Edit `script.js`, then Run after each step. Keep the supplied probes. The regular labels need task 1; the express-label check needs tasks 1 and 2 as well as the surcharge helper. The final regular message needs tasks 1 and 2. These output checks cannot enforce helper calls or default-parameter syntax.

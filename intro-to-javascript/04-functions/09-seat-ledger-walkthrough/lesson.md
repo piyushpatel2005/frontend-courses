@@ -3,11 +3,14 @@ title: "Seat Ledger Walkthrough"
 slug: seat-ledger-walkthrough
 order: 9
 language: javascript
-lesson_type: interactive
+runtime: pyodide
+lesson_type: coding
+hints:
+  - "Place the `remaining === 0` guard before subtraction."
 summary: "The concert desk must remember its remaining seats and refuse a reservation when none are left. A guard at the beginning of the returned function checks that limit before changing the count."
 seo_title: "Seat Ledger Closure Walkthrough | JavaScript Console Demo"
 seo_description: "The concert desk must remember its remaining seats and refuse a reservation when none are left. A guard at the beginning of the returned function checks that limit before changing the count."
-seo_keywords: [javascript, "seat ledger walkthrough", interactive example]
+seo_keywords: [javascript, closure, guard, remaining seats]
 ---
 
 
@@ -32,4 +35,12 @@ console.log(eastDesk());
 
 Run it and trace only `eastDesk`: its remaining count goes from 2 to 1 to 0, then stays at 0. The intervening west-desk call changes a different variable created by a different factory call.
 
-The `return "Sold out"` exits before subtraction. In the next lesson, use that early-return pattern to reject an expense without reducing a budget.
+The `return "Sold out"` exits before subtraction.
+
+## Your Task
+
+The editor supplies a seat desk with a nonnegative whole-number capacity. Its returned function currently subtracts even after the last seat is taken.
+
+1. Replace TODO 1 in `script.js` with an early return of `"Sold out"` when `remaining === 0`, before subtraction. Keep the rest unchanged. A one-seat desk should produce `Seats left: 0 | Sold out | Sold out`; a zero-seat desk should immediately produce `Sold out`.
+
+Run to inspect repeated refusal, then Submit. Output checks cannot prove the internal state or guard syntax. The next lesson uses this pattern to reject an expense without reducing a budget.

@@ -1,7 +1,10 @@
-const card = document.querySelector("#soup-card");
-const badge = card.querySelector(".optional-badge");
-if (badge) {
-  badge.textContent = "Seasonal";
+function findStatus(card) {
+  // TODO: Step 1: Search inside card for its status.
+  return null;
 }
-const status = card.querySelector(".status");
-status.textContent = "Ready to serve";
+
+const card = document.querySelector("#soup-card");
+const status = findStatus(card);
+if (status !== null) {
+  status.textContent = "Ready to serve";
+}

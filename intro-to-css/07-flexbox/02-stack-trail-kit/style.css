@@ -4,6 +4,8 @@
   font-family: system-ui, sans-serif;
 }
 .kit-row {
+  display: flex;
+  /* TODO: Step 1: Replace row with column. */
   flex-direction: row;
   gap: 1rem;
 }
@@ -11,12 +13,4 @@
   padding: 1rem;
   border-radius: .75rem;
   background: #dff1ff;
-}
-
-/* Write the new declarations at the marked sites below. */
-.kit-row {
-  /* TODO: Step 1: Set display here. */
-}
-.kit-row {
-  /* TODO: Step 2: Set flex-direction here. */
 }

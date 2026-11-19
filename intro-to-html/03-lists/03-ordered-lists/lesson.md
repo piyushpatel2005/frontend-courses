@@ -1,19 +1,31 @@
 ---
-title: Read Numbered and Lettered Steps
-slug: ordered-lists
+title: "Ordered lists"
+slug: "ordered-lists"
 order: 3
-language: html
-lesson_type: coding
-summary: Choose ordered list numbering and start it at a specific step or letter.
-seo_title: Read Numbered and Lettered Steps | Introduction to HTML
-seo_description: Choose ordered list numbering and start it at a specific step or letter.
-seo_keywords: [HTML ordered list, ol start attribute, ol type attribute, alphabetic list]
+language: "html"
+lesson_type: "coding"
+summary: "Choose ordered-list markup for steps whose sequence matters."
+seo_title: "Ordered lists | Introduction to HTML"
+seo_description: "Choose ordered-list markup for steps whose sequence matters."
+seo_keywords: ["HTML", "ordered lists", "HTML practice"]
+runtime: "srcdoc"
 ---
 
-An event program continues after its first three steps. Run the finished page: the first sequence begins at 4, the second at C, and a third example starts at iv.
+Use an ordered list when changing the sequence would change the instructions. `<ol>` holds the same `<li>` elements as an unordered list, but the browser numbers them.
 
-Use `<ol>` when position matters. Each direct `<li>` is one step. `start="4"` starts at the fourth position instead of 1. `type="A"` displays A, B, C; `type="a"` uses lowercase letters. `type="I"` and `type="i"` display uppercase and lowercase Roman numerals. **`start` is always an integer**, even with letters or Roman numerals: `type="A" start="3"` displays C, not the literal word `C` in the attribute.
+```html
+<ol>
+  <li>Wash the vegetables.</li>
+  <li>Slice the vegetables.</li>
+</ol>
+```
 
-## Check the preview
+Changing `ul` to `ol` changes both the list's meaning and its default markers. Keep opening and closing tags paired.
 
-Change `type="A"` to `type="a"` and Run to compare C with c; restore it. A `reversed` ordered list counts down when the sequence really runs backward, but a normal schedule should count forward.
+## Exercise
+
+The starter has instructions in a bulleted list. Edit `index.html`.
+
+1. Change the list container from `<ul>` to `<ol>`, keeping `Open the file` before `Read the contents`.
+
+Run to see the numbered sequence, then Submit.

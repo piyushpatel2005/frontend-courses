@@ -14,19 +14,26 @@ seo_title: "Reuse a local package folder | Introduction to JavaScript"
 seo_description: "Expose a local module through an index file and distinguish it from npm installation."
 seo_keywords: [javascript packages, package manifest, local re-exports]
 hints:
-  - "Check the relative path from the importing file, including its .js extension."
+  - "Write `export { formatShift } from \"../../format/shift.js\";`."
+  - "Keep the `shifts` import and change only the formatter import path and display argument."
 ---
 
-The shift card works. Another page could reuse its formatting without knowing which file inside `format/` holds the function. Make a small **local package-like folder** with a public entry file. This lesson starts with the completed shift card from the previous lesson.
+The shift formatter now lives in its own module. Another entry file can expose that function without copying its implementation. A **re-export** passes an existing export through a new module.
 
-`src/packages/shift-labels/index.js` can re-export a function from `../../format/shift.js`. Then `src/main.js` imports from `./packages/shift-labels/index.js`. The index file is a doorway to a module you already wrote; it does not download anything.
+Use the pattern `export { name } from "relative/path.js";`. For example:
 
-`package.json` is shown read-only to illustrate a package manifest's name and version. **This ESM preview does not run `npm install`, npm scripts, Node.js, or a terminal.** The manifest does not install or resolve dependencies here. In a separate local Node project, a package manager could use a manifest to manage dependencies; this lesson only uses relative files already in the File Explorer.
+```javascript
+// src/shared/index.js
+export { formatDate } from "../format/date.js";
+```
 
-Open the new index file, add its re-export, then update the entry file. Run: the card should change from **Garden meetup at Library — 2 volunteers** to **Shift: Garden meetup at Library — 2 volunteers**. If you see an unresolved import, count the `..` segments from the `packages/shift-labels` folder back to `src`.
+In this exercise, `src/packages/shift-labels/index.js` re-exports `formatShift` from `../../format/shift.js`. The two `..` segments move from `shift-labels` to `packages`, then to `src`. The main file can then import from `./packages/shift-labels/index.js`.
+
+The name `index.js` is a convention for a public entry file, not automatic folder resolution here. Use the full relative filename. This is a local package-like folder; it does not download anything. The read-only `package.json` illustrates a manifest's name and version. This browser preview does not run `npm install`, npm scripts, Node.js, or a terminal. Its manifest does not install dependencies.
+
+The completed shift record and formatter are supplied from the previous lesson. Replace the index's temporary function with a re-export. Then use that entry path in `src/main.js` and add the `Shift: ` prefix. Leave the supplied display function unchanged. Task 2 depends on task 1. Tests check the re-exported function's identity and behavior; follow the requested main-file import rather than hardcoding the display.
 
 ## Your Tasks
 
-1. Re-export `formatShift` from `../../format/shift.js` in `src/packages/shift-labels/index.js`.
-2. Change `src/main.js` to import `formatShift` from `./packages/shift-labels/index.js` and display `Shift: Garden meetup at Library — 2 volunteers`.
-
+1. Replace the placeholder in `src/packages/shift-labels/index.js` with a named re-export of `formatShift` from `../../format/shift.js`.
+2. In `src/main.js`, import `formatShift` from `./packages/shift-labels/index.js` and display `Shift: ${formatShift(shifts[0])}` as a template literal. This depends on task 1.

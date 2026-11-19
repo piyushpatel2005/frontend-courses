@@ -1,39 +1,37 @@
 ---
-title: What Is HTML?
-slug: what-is-html
+title: "What Is HTML?"
+slug: "what-is-html"
 order: 1
-language: html
-summary: See a complete HTML page use headings and paragraphs before writing those tags yourself.
-seo_title: "What Is HTML? See Tags in Action | Introduction to HTML"
-seo_description: See h1 and p tags rendered in a working HTML page before completing a guided HTML exercise.
-seo_keywords: [HTML, HTML tags, h1 tag, p tag, HTML preview]
-lesson_type: coding
+language: "html"
+lesson_type: "coding"
+summary: "Fill a heading and paragraph while learning how HTML tags describe content."
+seo_title: "What Is HTML? | Introduction to HTML"
+seo_description: "Fill a heading and paragraph while learning how HTML tags describe content."
+seo_keywords: ["HTML", "what is html?", "HTML practice"]
+runtime: "srcdoc"
+hints: ["Write your text between the opening and closing `<h1>` or `<p>` tags."]
 ---
 
-Welcome to the world of web development. This course is about HTML coding. HTML provides the skeleton, the content of the web pages. You can see a very simple HTML code in the code editor. You may not understand it all at the moment, but do not worry, you will understand that fully by the end of the course.
-
-HTML stands for **HyperText Markup Language**. It labels the parts of a page as a heading, a paragraph, a hyperlink, an image, etc. The browser reads those labels and displays the content.
-
-Our first examples come from the survey vessel **Meridian**. You will make short signal pages before trying separate community projects later in the course. You do not need to carry code between lessons.
-
-## Tags and Elements
-
-Below is a single line from the code.
+Welcome to the world of web development. In this lesson, you will learn the core language of web which is used to write content into web pages. HTML stands for **HyperText Markup Language**. It describes the content of a web page. HTML is a mark up language and it consists of tags. Tags tell the web browsers which part of the text is a heading and which text is a paragraph.
 
 ```html
-<p>A transmission has arrived from the survey zone.</p>
+<h1>Opening hours</h1>
+<p>Open Monday to Friday.</p>
 ```
 
-Here, `<p>` is the opening tag. `</p>` is the closing tag; notice the slash. The tags and the text between them make one **element**. Type the angle brackets as shown, and change the words between them when you want different content.
+In above code snippet, `<p>` is an opening tag. `</p>` is its closing tag; the slash marks the end. The opening and closing tags along with the text between them form an **element**. An `h1` identifies the main heading, while a `p` tag identifies a paragraph. When you open this content in the browser, the browser displays only the text inside those tags as you can see.
 
-The completed `index.html` in the editor uses `<h1>` for its main heading and two `<p>` elements for separate paragraphs. Tags tell the browser what each piece is, not just how large to draw it. 
+![An opening h1 tag, its text, and its closing tag form one heading element.](html-element-and-tags.svg)
 
-## Run and compare
+The figure labels the heading in the example above. The tags mark its boundaries; the content is the text you see.
 
-For this lesson, simply Press **Run** button. Find the prominent “Meridian Signal” heading and the two paragraphs below it. In the editor, change only the heading's words, run again, then restore them. This lesson doesn't have any specific tests.
+The code in the editor is little more than this. Leave those other text as it is and you will learn its parts shortly. Text between `<!--` and `-->` is a comment. These are explanatory notes about the code you write. In this code, I have included the comments to suggest what you need to do in this lesson. In programming world, `TODO` is a common terminology to suggest that something needs to be done at this point so we will follow the same convention of TODO comments. You can also notice that the comments are not displayed in the preview. They are only there for explanation.
 
-The surrounding document has two parts:
+## Exercise
 
-![The html element contains head for page information and body for visible content.](html-document-structure.svg)
+Edit `index.html` and include heading and small paragraph. You can use the code above as a reference.
 
-Next, write a new arrival signal using the same heading-and-paragraph pattern.
+1. Write heading between `<h1>` and closing tag `</h1>` a non-empty page heading.
+2. Similarly, fill the empty `<p>` with a non-empty description of the page.
+
+Press **Run** to see the result, then **Submit** to check both changes. Next, you will write the tags yourself instead of filling existing elements.

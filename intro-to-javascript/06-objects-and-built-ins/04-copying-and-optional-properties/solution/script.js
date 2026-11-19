@@ -1,10 +1,14 @@
-const source = { label: "Morning", remaining: 0 };
+function withLabel(source, label) {
+  return { ...source, label: label };
+}
 
-const revised = { ...source, label: "Evening" };
-console.log(`Step 1: ${source.label},${revised.label},${source !== revised}`);
-
-const city = source.contact?.city ?? "Unknown";
-console.log(`Step 2: ${city}`);
-
-const count = source.remaining ?? 5;
-console.log(`Step 3: ${count}`);
+// Supplied probes: leave these in place.
+const source = { label: "Morning", remaining: 0, contact: { city: "Oslo" } };
+const revised = withLabel(source, "Evening");
+console.log(`Copy: ${revised.label} | ${revised.remaining} | ${source.label} | ${revised !== source}`);
+console.log(`Nested shared: ${revised.contact === source.contact}`);
+revised.label = "Changed";
+console.log(`After edit: ${source.label}`);
+const other = withLabel({ label: "Old", count: 7 }, "New");
+console.log(`Other: ${other.label} | ${other.count}`);
+console.log(`Empty: ${withLabel({}, "First").label}`);

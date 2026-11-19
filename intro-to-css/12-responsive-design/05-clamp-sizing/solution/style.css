@@ -1,0 +1,4 @@
+.card { background: #e0f2fe; }
+.card {
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}

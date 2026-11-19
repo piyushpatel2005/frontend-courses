@@ -1,7 +1,3 @@
-test("Three invocations", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK callbacks: run,run,run"), true, "Expected checkpoint: CHECK callbacks: run,run,run");
-});
-
-test("Standalone runs", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("run,run,run"), true, "Expected checkpoint: run,run,run");
+test("Stop a callback-driven loop: 1", () => {
+  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK 1: true"), true, "Check the supplied CHECK 1 line.");
 });

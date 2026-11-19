@@ -12,6 +12,10 @@ seo_keywords:
 - JavaScript form validation patterns
 - submit preventDefault
 - library request form
+hints:
+- 'Call `event.preventDefault()` before the blank/valid branches.'
+- 'Use `book.setAttribute("aria-invalid", "true")` and `book.focus()` for the blank field.'
+- 'Use `status.textContent` for the confirmation and `book.removeAttribute("aria-invalid")` after correction.'
 ---
 
 The library request preview needs separate feedback for blank and valid book titles. It does not send or reserve anything. The form, label, live status, and description connection are supplied.

@@ -1,31 +1,39 @@
 ---
-title: "Object Key Value Pairs"
+title: Store named values in an object
 slug: object-key-value-pairs
 order: 1
 language: javascript
-lesson_type: interactive
-summary: See how JavaScript objects store named key-value pairs before building a student record.
-seo_title: Object Key-Value Pairs | Introduction to JavaScript
-seo_description: Learn how JavaScript objects pair property keys with values through a runnable example.
-seo_keywords: javascript objects, key value pairs, object properties, beginner javascript
+lesson_type: coding
+runtime: pyodide
+summary: "Create JavaScript objects with explicit key-value pairs and read their properties with dot notation."
+seo_title: Store named values in an object | Introduction to JavaScript
+seo_description: "Create JavaScript objects with explicit key-value pairs and read their properties with dot notation."
+seo_keywords: javascript, objects, key value pairs, dot notation
+hints:
+  - "Put property keys before `:` and their values after it."
+  - "Use the function parameters as property values, such as `name: name`."
 ---
 
-
-A producer profile needs a name, a role, and a city. An array could hold all three, but you would have to remember which position means what. An object gives each value a name.
+Your pantry pairs used index 0 for a name and index 1 for a count. An object gives each value a named property, so you do not have to remember its position.
 
 ```javascript run
-const person = {
-  name: "Mina",
-  role: "Producer",
-  city: "Seoul"
+const book = {
+  title: "Field guide",
+  pages: 120,
+  available: true
 };
-console.log(`${person.name} is a ${person.role} from ${person.city}.`);
+console.log(book.title, book.pages, book.available);
+console.log(book.publisher);
 ```
 
-The braces enclose the object. Each **property** pairs a key on the left of `:` with a value on the right; commas separate properties. Here all three values are strings, but an object can also hold numbers, booleans, arrays, or other objects.
+Braces enclose an **object literal**. Each property has a key on the left of `:` and a value on the right. Commas separate properties. Here the values have different types: a string, a number, and a Boolean.
 
-`person.name` reads the property whose key is `name`. It produces `"Mina"`, not the word `"name"`. A missing property, such as `person.age`, produces `undefined`.
+`book.title` uses dot notation to read the property named `title`. A missing property such as `book.publisher` evaluates to `undefined`. Arrays can also be property values, as can other objects.
 
-The backticks build a message: `${person.name}` inserts that property's value into the text. The strings section explains this output style in more detail.
+A property value may come from a variable. In `{ pages: pageCount }`, `pages` is the key and the current value of `pageCount` becomes its value. If both names happen to match, write `{ pages: pages }` for now so the two roles remain visible. Each evaluation of an object literal creates a new object.
 
-Run the example and locate each property in the resulting sentence. In the next lesson, you will create a student record and change one of its values.
+## Your task
+
+1. Complete `createStudent(name, course, score)` in `script.js`. Return a new object with the keys `name`, `course`, and `score`, using the corresponding parameter values. Write the explicit key-value pairs.
+
+Replace the empty object in the return statement. Keep the supplied probes, which read the properties from two different records. Run before Submit. Checks compare printed values, not whether you used explicit rather than shorthand properties.

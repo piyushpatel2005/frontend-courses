@@ -24,7 +24,15 @@ function expectProperty(selector, property, value) {
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
-test('Add a one-rem gap in both directions.', () => {
+async function waitForLayout() {
+  const deadline = performance.now() + 1500;
+  while (!(innerWidth > 0 && document.body.getBoundingClientRect().height > 0)) {
+    assert.equal(performance.now() < deadline, true, 'The preview must finish layout before checking gaps.');
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+}
+test('Add a one-rem gap in both directions.', async () => {
+  await waitForLayout();
   const grid = document.querySelector('.event-grid'), style = getComputedStyle(grid);
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   assert.equal(declarations(grid, 'row-gap').includes('1rem') && declarations(grid, 'column-gap').includes('1rem'), true, 'Use gap: 1rem for both rows and columns.');

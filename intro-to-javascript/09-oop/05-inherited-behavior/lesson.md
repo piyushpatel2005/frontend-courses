@@ -3,7 +3,11 @@ title: "Inherited Behavior"
 slug: inherited-behavior
 order: 5
 language: javascript
-lesson_type: interactive
+runtime: pyodide
+lesson_type: coding
+hints:
+  - "Call `super.describe()` inside the child method to get the parent description."
+  - "Append `this.location` with a template literal."
 summary: "A scheduled notice is a notice with one extra field. `extends Notice` links the child class to its parent. The child constructor calls `super(label)` to initialize the parent's part of the same object, then stores `hour`. Call `super` before using `this` in a derived constructor."
 seo_title: "An inherited notice | Introduction to JavaScript"
 seo_description: "A scheduled notice is a notice with one extra field. `extends Notice` links the child class to its parent. The child constructor calls `super(label)` to initialize the parent's part of the same object, then stores `hour`. Call `super` before using `this` in a derived constructor."
@@ -32,6 +36,10 @@ console.log(notice instanceof Notice);
 console.log(notice.describe());
 ```
 
-## What to notice
+## Your Tasks
 
-Predict the last line if the hour were `11:00`, then trace where that value would enter the description. Next, use inheritance for **shapes** that calculate their areas.
+The starter supplies the parent class and both constructors. Edit the one TODO in `script.js`, Run to inspect the two notices, then Submit. These output checks cannot distinguish a `super` call from manually repeating the parent's text; use `super.describe()` to practice extending inherited behavior.
+
+1. Complete `LocatedNotice.describe()` so it returns the parent description followed by ` in ` and the instance's `location`. The supplied calls should produce `Notice: Repairs in Room 2` and `Notice: Collection in Hall`.
+
+Next, use inheritance for shapes that calculate their areas.

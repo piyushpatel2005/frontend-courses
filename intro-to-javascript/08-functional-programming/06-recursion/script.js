@@ -1,15 +1,11 @@
-// TODO: Step 1: Complete task 1 for power(base, exp).
+// TODO 1: Implement recursive power(base, exp) for nonnegative integer exponents: return 1 at exponent zero, otherwise multiply base by the result for exp - 1.
 function power(base, exp) {
-  // Add a base case, then a smaller recursive call.
+  return undefined;
 }
-// TODO: Step 2: Implement recursive flatten(arr) for finite nested arrays; an empty input returns [].
-function flatten(arr) {
-  return [];
-}
-// Log the combined result here.
 
-// Supplied checkpoints. Do not replace them with fixed answers.
-// TODO: Step 3: Log 2^10 = 1024 | flatten: 1,2,3,4,5 using calls to your functions.
-console.log(`CHECK power: ${[[2,10],[3,3],[5,0],[2,1]].map(([base, exp]) => power(base, exp)).join(",")}`);
-console.log(`CHECK flatten: ${flatten([1,[2,[3,[4,5]]]]).join(",")} | empty: ${flatten([]).length}`);
-console.log(`CHECK other flatten: ${flatten([[9],[],[8,[7]]]).join(",")}`);
+// Supplied probe; leave this in place.
+try {
+  console.log("CHECK 1: " + ([power(2, 10), power(3, 3), power(5, 0), power(2, 1), power(-2, 3), power(0, 4), power(0, 0), power(0.5, 2)].join(",")));
+} catch (error) {
+  console.log("CHECK 1: pending");
+}

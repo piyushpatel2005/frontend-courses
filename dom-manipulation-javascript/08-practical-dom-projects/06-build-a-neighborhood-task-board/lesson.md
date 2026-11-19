@@ -12,6 +12,10 @@ seo_keywords:
 - JavaScript task list project
 - add remove DOM nodes
 - delegated click patterns
+hints:
+- 'Return the new `li` from `createTask`; use `textContent` for the title and include it in the Remove button’s accessible name.'
+- 'In the supplied delegated callback, `item` is already the clicked row; call `item.remove()`.'
+- 'Use the supplied `title` for the removal message, then call `input.focus()`.'
 ---
 
 Build a neighborhood task board that can change throughout the day. Reuse form validation, node creation, safe text insertion, and events from the earlier modules. The starter includes one task so you can test deletion before adding anything.
@@ -43,8 +47,10 @@ Repeated task titles are allowed; remove only the row whose button was activated
 1. Show feedback in `#task-status` for a blank or spaces-only submission, without adding a task. Navigation prevention is supplied.
 2. Complete `createTask(title)` to return a detached `li` with a literal-text `span` and a named native Remove button.
 3. On valid submission, append the row returned by `createTask(title)` to `#tasks`.
-4. Delegate Remove clicks on `#tasks` so both original and future rows can be removed, including a click on a child inside the button.
+4. Complete the supplied delegated callback on `#tasks` by removing the clicked `item`, including when the click begins on a child inside its button.
 5. Announce the removed task in `#task-status`.
 6. After removal, focus `#task-name` so the keyboard user can continue.
 
-Add a task containing `<b>` characters, remove it, and then remove the original task. You should see plain angle brackets rather than a bold element; if only the original button works, move the listener to the list.
+Task 3 needs the prepared row from task 2. Tasks 5 and 6 need task 4 to remove the row they describe; neither needs the other. The supplied listener and target lookup already handle future rows, so do not add another listener for each row.
+
+Add a task containing `<b>` characters, remove it, and then remove the original task. Add the same title twice and remove the second copy; only that row should disappear. You should see plain angle brackets rather than a bold element.

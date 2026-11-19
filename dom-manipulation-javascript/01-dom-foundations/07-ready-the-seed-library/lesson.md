@@ -1,35 +1,35 @@
 ---
-title: "Ready the Seed Library"
+title: "Set a page-ready data attribute"
 slug: ready-the-seed-library
 order: 7
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Add defer to a head script and initialize a visible page-ready state after
-  parsing.
-seo_title: "Ready the Seed Library | JavaScript DOM"
-seo_description: Add defer to a head script and initialize a visible page-ready state
-  after parsing. Practice in a live JavaScript DOM preview.
+summary: "Update the body's data-ready attribute through dataset."
+seo_title: "Set data attributes with dataset | JavaScript DOM"
+seo_description: "Write a supplied ready-state value to the body's data-ready attribute and let existing CSS display the result."
 seo_keywords:
-- JavaScript DOM
-- defer attribute
-- head script
-- document.body
+  - JavaScript dataset
+  - data-ready attribute
+  - DOM state
+hints:
+  - "Assign the `value` parameter to `document.body.dataset.ready` inside `setReady(value)`."
 ---
 
-The seed-library page already has a `script.js` tag in its head. It is missing `defer`, and the starter script does not yet mark the body ready.
+The script's loading setup is now supplied with `defer`. Your change concerns the value the script writes after the body exists.
 
-## Two small edits
+The earlier badges used **custom data attributes** as supplied wiring. An HTML attribute beginning with `data-` stores a value chosen by the page author. JavaScript accesses it through the element's `dataset` object. For example:
 
-In `index.html`, add `defer` to the existing script tag. You do not need a second tag. In a saved page, that makes the external script wait until the HTML has been parsed.
+```javascript
+document.body.dataset.status = "open";
+```
 
-Then edit `script.js` to set the body's ready state. The workshop demo used `dataset.ready`; this page uses the same property. The supplied CSS shows **Seed library ready** when `data-ready` is `"yes"`.
+That writes `data-status="open"` on `<body>`. It does not replace the body's text. Data attribute values are strings; CSS can match them with a selector such as `body[data-status="open"]`.
 
-Press Run after each change. Adding `defer` alone will not change the waiting badge; the JavaScript assignment makes that visible change. Submit checks the head tag and body state independently.
+Here the supplied stylesheet watches `data-ready="yes"` to display **Seed library ready**. The function `setReady(value)` should write whichever string its caller supplies to that attribute. Assigning `"no"` later replaces the old value, so the ready badge no longer appears.
 
-As in the demo, the course preview injects your JavaScript separately. A working badge here does not prove that the external script tag has the correct loading setup.
+Edit only `script.js`. The supplied call uses `"yes"` for the first Run. After completing the task, you can temporarily change the call to `"no"` and Run to inspect the reverse state, then restore `"yes"`. The tests call the function with both values repeatedly.
 
-## Your Tasks
+## Your task
 
-1. Give the external `script.js` tag in the document head a `defer` attribute so it waits until the HTML has been parsed.
-2. Set `document.body.dataset.ready` to `"yes"` in `script.js` to reveal the seed-library ready badge.
+1. Inside `setReady(value)`, assign `value` to `document.body.dataset.ready`. Keep the supplied call so Run shows the ready badge.

@@ -3,7 +3,7 @@ slug: intro-to-html
 image: cover.svg
 prerequisites: []
 title: Introduction to HTML
-description: Learn HTML5 from scratch — structure, text, links, forms, media, and semantic elements through hands-on coding exercises.
+description: "Learn HTML through focused coding practice: text, lists, links, tables, forms, semantic structure, and three small page projects."
 language: html
 level: Beginner
 sort_order: 1
@@ -44,46 +44,45 @@ modules:
   - slug: project-resume
     title: Project - Resume
     sort_order: 12
+seo_title: "Introduction to HTML: Coding Practice for Beginners"
+seo_description: "Learn HTML by editing real markup, checking focused exercises, and building a visiting card, contact form, and semantic resume."
+seo_keywords: ["HTML course", "HTML for beginners", "HTML coding practice", "semantic HTML"]
+summary: "Learn HTML with focused editor exercises and build a visiting card, a contact form, and a semantic resume."
 ---
 
 # Build your first web pages
 
-HTML describes the content of a web page and the meaning of its parts. You mark a line as a heading, give a link a destination, or connect a form label to its input. The browser turns that markup into the page you can see and use. You do not need programming experience or a local installation to start these lessons.
+HTML describes the content of a web page and the meaning of its parts. You mark a line as a heading, give a link a destination, or connect a form label to its input. You do not need programming experience or a local installation to begin.
 
-You'll begin with small signal pages, practise each new element on a different example, and bring those pieces together in a contributor card, a community-hall contact form, and a resume. These are separate projects. Within a project's sequence, the next starter supplies the earlier work so you can focus on the new step.
+Start with small changes to supplied markup, then write elements and combine them into complete pages. The projects are a visiting card, a contact form, and a resume. Within each project, the next starter includes the earlier completed reference so you can focus on the new work.
 
-## How to work through a lesson
+## Working through a lesson
 
-- Read the short explanation and compare its example with the preview.
-- In an ungraded walkthrough, try the suggested small edit and notice what changes. A demo shows the pattern; the following exercise asks you to use it on different content.
-- In an exercise, edit the named file and complete one numbered task at a time. Use Run to inspect your page and Submit to check your work.
-- Read a failed check as a specific thing to inspect. A page can look right while a label, link, or heading relationship still needs fixing.
-- Finish each section with its quiz. In a project, use the earlier examples as a reference rather than copying a whole answer.
+Read the focused explanation and compare its short HTML example with the incomplete starter in the editor. The example teaches a pattern; the Exercise asks you to apply it to different content.
+
+Complete one numbered task at a time. Numbered TODO comments show the edit sites. Use **Run** to inspect the page and the course's **Submit** control to check your work. Every coding lesson includes a full reference solution. Later practice asks you to choose structures and combine earlier skills, rather than repeat a completed demonstration.
+
+Read a failed check as a specific thing to inspect. A page can look right while a label, link, or heading relationship still needs fixing. Finish each module with its quiz.
 
 ## What you will learn
 
-- How tags, elements, attributes, and a complete HTML document fit together.
-- How to organize headings, paragraphs, inline text, lists, links, images, and data tables.
-- When to use `div` and `span`, and when an element with a more specific meaning is a better choice.
-- How to label common form controls, group choices, and use the browser's built-in validation.
-- How to include video, audio, and embedded pages, with accessible text and clear expectations about external content.
-- How semantic elements give a page a useful structure for people and assistive technology.
+1. **Introduction to HTML:** tags, headings and paragraphs, the document frame, language, titles, and source comments.
+2. **Text content:** heading levels, emphasis, line and thematic breaks, subscripts, superscripts, outdated and revised text, quotations, abbreviations, and code fragments.
+3. **Lists:** unordered and ordered items, continued numbering, descriptions, nesting, and choosing a list by its purpose.
+4. **Links and images:** destinations, relative paths, text alternatives, image dimensions, and where a small amount of CSS can live.
+5. **Containers and data tables:** generic block and inline grouping, scoped table headers, captions, classes, unique IDs, and column groups.
+6. **Visiting-card project:** a profile image, contact list, and email, phone, and portfolio links.
+7. **Head and metadata:** page titles, viewport and description metadata, sharing metadata, and character references.
+8. **Forms:** connected labels, appropriate input types, checkboxes, radio groups, multiline text, fixed choices, validation, submission methods, grouped options, and optional suggestions.
+9. **Contact-form project:** labeled required fields, reply preferences, consent, and grouped choices.
+10. **Media and embedding:** playable video and audio with supplied files, alternative formats, native controls, dimensions, playback options, posters, timed captions, transcripts, and the boundaries of embedded pages.
+11. **Semantic HTML:** page regions, native disclosures, keyboard-friendly navigation, structured dates, contextual highlights, and captioned figures.
+12. **Resume project:** a readable semantic document with work samples, contact actions, and a download link.
 
-HTML supplies structure and meaning. The small styling lesson introduces CSS, but detailed visual design belongs in the next course. A form can collect fields and validate them in the browser; delivering a message needs a separate service, which these exercises do not build. Do not enter personal information into practice forms.
+## What the preview can and cannot prove
 
-## Course outline
+HTML supplies structure and meaning. The small styling lesson introduces CSS, but detailed visual design belongs in the next course. Forms can collect answers and request browser validation; delivering messages or storing answers needs a separate service. Do not enter private information into practice forms or activate a completed form's submit action unless a lesson explicitly provides a safe local behavior.
 
-1. **Introduction to HTML** — what HTML is, tags vs. elements vs. attributes, and your first complete page.
-2. **Text Content** — headings, paragraphs, emphasis, subscripts, superscripts, strikethrough and edit semantics, quotations, abbreviations, and code.
-3. **Lists** — bullets, numbered and lettered sequences, custom starting positions, descriptions, and a combined survey loadout.
-4. **Links and Images** — anchor tags, relative file paths, image alternatives, and a first CSS connection.
-5. **Containers and Data Tables** — grouping with `div`/`span`, captioned data tables with row and column headers, column slots, classes and IDs.
-6. **Project - Visiting Card** — build a personal visiting card page with content hierarchy, image, links, and structure.
-7. **Head and Metadata** — the `<head>` element, page titles, `<meta>` tags, and HTML entities.
-8. **Forms** — form structure, text/email/password inputs, checkboxes, radio buttons, grouped select options, textarea, GET/POST, validation, and button behavior.
-9. **Project - Contact Us Form** — build a contact form with labels, inputs, validation attributes, and a submit action; processing messages requires a separate service.
-10. **Media and Embedding** — video, audio, and iframes.
-11. **Semantic HTML** — `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<footer>`, `<figure>`, `<details>`, `<time>`, `<mark>`, keyboard order, skip links, and decorative image alternatives.
-12. **Project - Resume** — create a semantic resume page with profile, experience, skills, and contact details.
+Some examples refer to destination pages or files that are not hosted here. Their lessons distinguish markup checks from working downloads or remote behavior. The iframe lesson is informational because the preview rejects nested frames. A passing HTML check is not proof that an external resource loads or that a description is accurate.
 
-The next course is **CSS**. Bring your understanding of elements, classes, IDs, and reading order; CSS will add presentation. After that, JavaScript teaches programming, and the DOM course uses vanilla JavaScript to update pages without a framework.
+Continue with **CSS** to work on presentation while preserving the source's reading order and meaning. JavaScript follows CSS, and the DOM course then uses vanilla JavaScript to update pages without a framework.

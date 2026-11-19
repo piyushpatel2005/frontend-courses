@@ -15,6 +15,8 @@ seo_keywords:
 - script defer
 - external script
 - DOM initialization
+hints:
+  - "Add the boolean `defer` attribute to the supplied `<script>` tag in `index.html`."
 ---
 
 The earlier page placed its script at the end of the body, after the elements it needed. A script in the head needs a different arrangement: when the browser reaches that tag, it may not have created the body yet. At that point `document.body` is `null`, and assigning one of its properties fails.
@@ -29,7 +31,7 @@ For an ordinary external script in a saved HTML page, add `defer`:
 
 The browser can fetch `script.js` while it continues parsing the HTML. It executes the deferred script after parsing finishes, when the body exists. This use of `defer` applies to an external script with `src`, not an inline script containing JavaScript text.
 
-![A saved HTML page reaches a deferred script, finishes parsing the body, and then executes the script](deferred-script-order.svg)
+![Deferred external script order](deferred-script-order.svg)
 
 ## Read the workshop example
 
@@ -39,10 +41,14 @@ Open `index.html` and find the script tag in the head. In `script.js`, this assi
 document.body.dataset.ready = "yes";
 ```
 
-The supplied CSS watches `data-ready="yes"` and reveals **Workshop open**. Press Run to see it. Change `"yes"` to `"no"` and Run again: the ready message disappears. Restore `"yes"`.
+The supplied CSS watches `data-ready="yes"` and reveals **Workshop open**. As in the language badge, `dataset.ready` supplies an HTML `data-ready` attribute for the CSS to read. Keep that script unchanged; today's edit is the loading attribute in HTML.
 
 ## What this preview can show
 
 The course preview injects the edited JavaScript separately, after the page content. It does not fetch your editor's `script.js` through the external tag. Removing `defer` here therefore does **not** demonstrate the real loading-order problem.
 
-The tag above is the setup to use when you save `index.html`, `style.css`, and `script.js` together as actual files. In this course, inspect the tag to learn the loading setup and use Run to observe the DOM assignment. The next exercise checks those two things separately.
+The tag above is the setup to use when you save `index.html`, `style.css`, and `script.js` together as actual files. Submit checks the loading attribute on the supplied tag, not real external-file loading. The preview may already show **Workshop open** before your edit; that supplied DOM assignment is not the assessed task.
+
+## Your task
+
+1. In `index.html`, add `defer` to the supplied external script tag in the head, keeping its `id` and `src`. Leave the JavaScript and CSS unchanged.

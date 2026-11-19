@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "art: 2 | music: 1"
+      "expected_output": "2\n1"
     }
   ]
 }

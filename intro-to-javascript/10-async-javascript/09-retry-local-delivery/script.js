@@ -8,7 +8,8 @@ function makeCueCourier() {
 }
 async function retryCue(sendCue, maxAttempts) {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    try { return await sendCue(); }
+    // TODO: Step 1 - await rejection inside this try before deciding to retry.
+    try { return sendCue(); }
     catch (error) { if (attempt === maxAttempts) throw error; }
   }
 }

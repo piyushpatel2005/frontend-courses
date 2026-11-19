@@ -5,7 +5,7 @@
 }
 .briefing-row {
   display: flex;
-  align-items: center;
+  /* TODO: Step 1: Set .briefing-row to align-items: center;. */
   min-height: 10rem;
   gap: 1rem;
   background: #edf7ee;

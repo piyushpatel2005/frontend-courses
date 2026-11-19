@@ -1,44 +1,21 @@
-// Task 1: Initial student properties
-
-// TODO: Step 1: Fill student with name: "Riley", course: "JavaScript", and score: 88.
-const student = {};
-
-// Supplied check 1: leave this code in place.
-
-try {
-  console.log("CHECK 1: " + (`${student.name} | ${student.course} | ${student.score}`));
-} catch (error) {
-  console.log("CHECK 1: pending");
+function updateScore(record, newScore) {
+  // TODO: Step 1: Update the score on the supplied record.
 }
 
-// Task 2: Updated score
-
-// Update student.score here.
-
-// Supplied check 2: leave this code in place.
-
-// TODO: Step 2: Update student.score to 92 with dot notation.
-try {
-  console.log("CHECK 2: " + (student.score));
-} catch (error) {
-  console.log("CHECK 2: pending");
+function enroll(record) {
+  // TODO: Step 2: Set the supplied record status to enrolled.
 }
 
-// Task 3: Enrolled status
-
-// Add student.status here.
-
-// Supplied check 3: leave this code in place.
-
-// TODO: Step 3: Add student.status with the value "enrolled".
-try {
-  console.log("CHECK 3: " + (student.status));
-} catch (error) {
-  console.log("CHECK 3: pending");
-}
-
-// Task 4: Separate student summary
-
-// Log the final record here.
-
-// TODO: Step 4: Log Riley | JavaScript | 92 | enrolled on its own Console line using the record's properties.
+// Supplied probes: leave these in place.
+const student = { name: "Riley", course: "JavaScript", score: 88 };
+updateScore(student, 92);
+console.log(`Score: ${student.name} | ${student.course} | ${student.score}`);
+const other = { name: "Ari", score: 7 };
+updateScore(other, 0);
+console.log(`Zero: ${other.name} | ${other.score}`);
+const newcomer = { name: "Lee", score: 80 };
+enroll(newcomer);
+console.log(`Added: ${newcomer.name} | ${newcomer.score} | ${newcomer.status}`);
+const returning = { name: "Sam", status: "pending" };
+enroll(returning);
+console.log(`Replaced: ${returning.name} | ${returning.status}`);

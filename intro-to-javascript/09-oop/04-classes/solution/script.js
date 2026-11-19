@@ -10,7 +10,7 @@ const account = new BankAccount("Alice",100);
 // Supplied transactions for the final description.
 account.deposit(50);
 account.withdraw(30);
-console.log(`mission result: ${account.toString()}`);
+console.log(`account result: ${account.toString()}`);
 
 // Supplied checkpoints. Do not replace them with fixed answers.
 console.log(`CHECK constructor: ${new BankAccount("Alice",100).owner},${new BankAccount("Alice",100).balance} | default: ${new BankAccount("Jo").balance}`);

@@ -5,6 +5,10 @@ order: 4
 language: javascript
 runtime: srcdoc
 lesson_type: coding
+hints:
+  - 'Call `resolve(value)` inside the timer, not before it.'
+  - 'Place the zero-divisor guard before `return a / b`.'
+  - 'Use `await` on the helper calls before logging their values.'
 summary: Create a delayed Promise, await an uppercase message, and reject division by zero.
 seo_title: 'Promises and Async Await | Introduction to JavaScript'
 seo_description: Create a delayed Promise, await an uppercase message, and reject division by zero.
@@ -12,7 +16,7 @@ seo_keywords: javascript, promises, async, await, asynchronous programming
 ---
 
 
-Build a delayed broadcast message, then add a division helper that can reject invalid input. The rehearsal demo showed both the successful cue and its rejected empty-cue case.
+Build a delayed broadcast message, then add a division helper that can reject invalid input. The previous exercise used both a fulfilled cue and a rejected empty-cue case.
 
 `delay(ms, value)` must return a Promise. Inside its executor, register a timer whose callback calls `resolve(value)`. Treat `ms` as a nonnegative number in this exercise. The delay is a minimum wait, not an exact appointment.
 
@@ -29,3 +33,10 @@ The supplied `globalThis` assignments make each helper available to the preview 
 5. Implement `reportBroadcast()` to await `globalThis.loadMessage()` and `globalThis.safeDivide(10, 2)`, then log their results as `HELLO ASYNC | 10/2 = 5`.
 
 Edit `script.js`, **Run** to inspect the Console, then **Submit**. The startup call is supplied and catches errors while you work. Earlier helpers can pass without the final reporting function. Try `safeDivide(9, 0).catch(error => console.log(error.message))` after finishing to observe the rejected path without an unhandled rejection.
+
+## Hints
+
+- The Promise executor receives `resolve`; use `new Promise(resolve => { ... })` and call `resolve(value)` inside your timer callback.
+- The zero-divisor guard belongs before `return a / b`, even though you implement the ordinary quotient first.
+- `globalThis` is the object exposing globals in this preview. The supplied assignments let checks replace one helper temporarily without completing your other tasks.
+- Use `await` for each helper result in `reportBroadcast()`; logging a Promise does not log its fulfilled value.

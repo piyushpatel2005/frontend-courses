@@ -1,8 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "Exhibit open: 23"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "The program has started."

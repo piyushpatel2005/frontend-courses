@@ -12,7 +12,10 @@ seo_keywords:
 - JavaScript DOM
 - classList.add, remove, and contains
 - browser preview
-- JavaScript DOM
+- favourite class state
+hints:
+- 'Use `bookCard.classList.add("active")` and `bookCard.classList.remove("active")`.'
+- 'Read `bookCard.classList.contains("active")` after the class change to choose `"yes"` or `"no"`.'
 ---
 
 Let readers mark The Field Guide as a favourite. The card's `note` class supplies its base appearance; `active` adds the green highlight.
@@ -21,7 +24,7 @@ The two click listeners are already in `script.js`. Add your statements inside t
 
 After changing the class, use `bookCard.classList.contains("active")` to choose the status text. An `if`/`else` works. The shorter expression `condition ? "yes" : "no"` also works: it returns the first value when the condition is true, otherwise the second.
 
-Run after each task. Favourite should add the highlight; Remove favourite should clear it. Neither button should remove the base `note` class. Submit to check the class changes and messages separately.
+Run after each task. Favourite should add the highlight; Remove favourite should clear it. Neither button should remove the base `note` class. Try each button twice, then switch back. Task 2 reports the result of task 1, so it needs that class change to pass. Task 4 likewise depends on task 3; these messages are not independent of the state they describe.
 
 ## Your Tasks
 

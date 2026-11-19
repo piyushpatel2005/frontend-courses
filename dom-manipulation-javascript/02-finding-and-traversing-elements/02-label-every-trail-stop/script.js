@@ -1,1 +1,5 @@
-// TODO: Step 1: complete the corresponding task here.
+function markStops(stops) {
+  // TODO: Step 1: Append the suffix to each supplied stop.
+}
+
+markStops(document.querySelectorAll(".stop"));

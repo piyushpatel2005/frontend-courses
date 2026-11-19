@@ -1,6 +1,6 @@
 :root {
   --ink: #183153;
-  --accent: #e76f51;
+  /* TODO: Step 1: Define the shared accent color. */
   --paper: #fff8e7;
 }
 body {

@@ -15,8 +15,8 @@ seo_keywords:
 - style.removeProperty example
 - DOM card theme
 hints:
-- Call style.setProperty("--accent", value) on the card, not on the button.
-- removeProperty removes the inline override so the stylesheet value wins again.
+- 'Call `style.setProperty("--accent", value)` on the card, not on the button.'
+- '`removeProperty` removes the inline override so the stylesheet value wins again.'
 ---
 
 Give the ceramics workshop card a plum accent and a Reset accent button. The stylesheet already uses `--accent` for both the border and tag, with a teal default of `#167069`.

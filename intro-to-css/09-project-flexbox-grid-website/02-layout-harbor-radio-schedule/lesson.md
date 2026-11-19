@@ -1,23 +1,22 @@
 ---
-title: "Lay Out the Harbor Radio Schedule"
+title: Lay Out a Program Schedule
 slug: layout-harbor-radio-schedule
 order: 2
 language: css
-summary: Combine flexbox and grid for a one-page Harbor Radio schedule.
-seo_title: Harbor radio schedule | Intro to CSS
-seo_description: Learn using flexbox for controls and grid for cards by building a small, visible CSS interface.
+summary: Combine a Flexbox header and a three-column Grid schedule.
+seo_title: Lay Out a Program Schedule | Introduction to CSS
+seo_description: Combine a Flexbox header and a three-column Grid schedule.
 seo_keywords:
-  - CSS
-  - using flexbox for controls and grid for cards
-  - HTML
-  - beginner CSS
+- CSS
+- lay out a program schedule
 lesson_type: coding
 hints:
-  - Keep the stylesheet linked from the document head.
-  - Change one declaration at a time, then use Run Preview to inspect the result.
+- Keep the stylesheet linked from the document head.
+- Change one declaration at a time, then use Run Preview to inspect the result.
+runtime: srcdoc
 ---
 
-Arrange Harbor Radio's heading and shows using the two layout tools from the River Radio demo. This is a fresh lineup, not an extension of the previous workshop page.
+Arrange the supplied heading and program cards using the two layout tools from the preceding lesson. This is a fresh lineup, not an extension of the previous workshop page.
 
 The HTML supplies the title, placeholder button, and three shows. The CSS supplies colors, spacing, the header's alignment settings, and `display: grid` for the shows. The supplied wrapping rule lets long show names fit narrow equal tracks. Edit only `style.css`.
 

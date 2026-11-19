@@ -4,7 +4,7 @@
   font-family: system-ui, sans-serif;
 }
 .kit-row {
-  display: flex;
+  /* TODO: Step 1: Set .kit-row to display: flex;. */
   flex-direction: row;
   gap: 1rem;
 }

@@ -3,15 +3,16 @@ title: "Library Checkout"
 slug: library-checkout
 order: 10
 language: javascript
+runtime: pyodide
 lesson_type: coding
 summary: "Build a library model using the equipment desk's pattern. `LibraryItem` owns the title and private loan status. `Book` adds an author and a description while inheriting the loan rules."
 seo_title: "Library Checkout OOP Project | Introduction to JavaScript"
 seo_description: "Build a library model using the equipment desk's pattern. `LibraryItem` owns the title and private loan status. `Book` adds an author and a description while inheriting the loan rules."
 seo_keywords: javascript, oop project, inheritance, private fields, library checkout
 hints:
-  - "Call super(title) before assigning the book author."
-  - "Keep the loan state in #checkedOut; change it only inside methods."
-  - "Return false for an invalid checkout or return without changing state."
+  - "Call `super(title)` before assigning the book author."
+  - "Keep the loan state in `#checkedOut`; change it only inside methods."
+  - "Return `false` for an invalid checkout or return without changing state."
 ---
 
 
@@ -36,7 +37,7 @@ lamp.switchOn();
 console.log(lamp.isOn);
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`, then Run and Submit. Keep the supplied probes. Checkout checks use the availability getter, and return checks first need a successful checkout. The final description check needs all earlier behavior and varies the title and author with a second book. Output checks verify results but cannot prove inheritance or privacy.
 
 ## Your Tasks
 

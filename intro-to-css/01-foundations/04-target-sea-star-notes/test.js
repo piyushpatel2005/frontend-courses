@@ -34,14 +34,8 @@ function expectDeclared(selector, property, value, source = 'external') {
   assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use ' + value + ' for ' + selector + ' ' + property + '.');
 }
 
-test("Element selector spaces both paragraphs", () => {
-  assert.equal(declaration('p', 'line-height').lineHeight, '1.6', 'Use unitless line-height: 1.6 in the p rule.'); expectStyle('p', 'line-height', '1.6');
-});
 
-test("Care-tip class highlights only the care note", () => {
-  expectDeclared('.care-tip', 'background-color', '#fff4cc'); expectStyle('.care-tip', 'background-color', '#fff4cc'); each('p:not(.care-tip)', s => assert.notEqual(s.backgroundColor, valueFor('background-color', '#fff4cc'), 'Keep the background off the ordinary paragraph.'));
-});
-
-test("ID selector colors the title", () => {
-  expectDeclared('#sea-star-title', 'color', '#7a1fa2'); expectStyle('#sea-star-title', 'color', '#7a1fa2'); each('p', s => assert.notEqual(s.color, valueFor('color', '#7a1fa2'), 'Keep the purple color on the title only.'));
+test('ID rule changes the heading only', () => {
+expectDeclared('#sea-star-title','color','#7a1fa2'); expectStyle('#sea-star-title','color','#7a1fa2');
+each('p',s=>assert.notEqual(s.color,valueFor('color','#7a1fa2')));
 });

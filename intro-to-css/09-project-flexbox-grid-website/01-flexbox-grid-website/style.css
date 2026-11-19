@@ -8,7 +8,7 @@ body {
   margin: auto;
 }
 .schedule-head {
-  display: flex;
+  /* TODO: Step 1: Set .schedule-head to display: flex;. */
   justify-content: space-between;
   align-items: center;
 }

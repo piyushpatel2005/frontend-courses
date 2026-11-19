@@ -1,6 +1,10 @@
 const list = document.querySelector("#messages");
+function findRemoveButton(event) {
+  // TODO 1: Find the closest matching button from event.target, or return null.
+  return null;
+}
 list.addEventListener("click", function (event) {
-  const button = event.target.closest("button[data-remove]");
+  const button = findRemoveButton(event);
   if (!button || !event.currentTarget.contains(button)) return;
   button.closest("li").remove();
 });

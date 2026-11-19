@@ -11,7 +11,7 @@ form.addEventListener("submit", (event) => {
     return;
   }
   const item = document.createElement("li");
-  item.textContent = name;
+  // TODO 1: Put the trimmed name into the row as literal text.
   list.append(item);
   status.textContent = `Added ${name}.`;
   form.reset();

@@ -1,27 +1,23 @@
 ---
 title: "Contact Form Structure"
-slug: contact-form-structure
+slug: "contact-form-structure"
 order: 1
-language: html
-summary: Build the core fields and structure for an accessible contact form.
-seo_title: Build an HTML Contact Form
-seo_description: Create an HTML contact form with labeled required fields, a topic menu, and a submit button.
-seo_keywords:
-  - HTML contact form
-  - HTML forms
-  - required fields
-  - form labels
+language: "html"
+summary: "Build the core fields and structure for an accessible contact form."
+seo_title: "Contact Form Structure | Introduction to HTML"
+seo_description: "Create an HTML contact form with labeled required fields, a topic menu, and a submit button."
+seo_keywords: ["HTML contact form", "HTML forms", "required fields", "form labels"]
 validationRules: []
-hints:
-  - "Each input should have a matching label using for/id."
-  - "Use method=\"post\" for contact form submission."
+hints: ["Match each label’s `for` to its control’s unique `id`.", "Give submitted controls a `name`; use `required` for the name and email fields."]
+lesson_type: "coding"
+runtime: "srcdoc"
 ---
 
-You have practiced the controls separately. Apply them to the Riverlight Community Hall contact page for room bookings, volunteering, and accessibility requests.
+You have practiced the controls separately. Apply them to a sample community-hall contact page for room bookings, volunteering, and accessibility requests.
 
 The starter in `index.html` supplies the Contact Us heading. Add a labeled form below it. The example `/contact` path has no receiving service here; this preview does not deliver messages to the hall.
 
-## One idea: labels make a form usable before it is styled
+## Build each field with its label
 
 A label tells people and assistive technology what a control means. Connect it with matching `for` and `id` values; repeat that pattern for inputs, textareas, and selects. Placeholder text is only a hint inside a field: it can disappear as someone types and does not replace a label.
 
@@ -39,19 +35,15 @@ The browser can require an answer with `required`. Put the controls inside one `
 
 Edit `index.html`, Run to inspect each new field, then Submit to check your tasks. With Name empty, clicking Send Message should trigger the browser’s required-field prompt rather than send a request. Do not submit a completed form: `/contact` is only an example destination. If clicking a label does not focus its control, compare its `for` and `id` values.
 
-## Your Tasks
+## Exercise
 
-1. Add a `<form method="post">` below the heading.
-2. Add a text input with `name="name"` inside the form.
-3. Add an email input with `name="email"` inside the form.
-4. Add a Message `<textarea name="message">` inside the form.
-5. Mark the Name input `required`.
-6. Mark the Email input `required`.
-7. Add a Topic `<select name="topic">` with distinct values for room booking, volunteering, and accessibility.
-8. Add a submit button with visible action text inside the form.
-9. Connect a visible Name label to the text input with matching `for` and a unique `id`.
-10. Connect a visible Email label to the email input in the same way.
-11. Connect a visible Message label to the textarea in the same way.
-12. Connect a visible Topic label to the select in the same way.
+Edit `index.html` below the supplied heading. Use sample values only.
+
+1. Add a `<form method="post" action="/contact">` below the heading.
+2. Inside it, add a required text input with `name="name"` and a visible Name label connected through `for` and a unique `id`.
+3. Add a required email input with `name="email"` and a connected visible Email label.
+4. Add a `<textarea name="message">` with a connected visible Message label.
+5. Add a `<select name="topic">` with a connected visible Topic label and three options: Room booking (`booking`), Volunteering (`volunteering`), and Accessibility request (`accessibility`).
+6. Add a submit button with visible action text inside the form.
 
 The next lesson starts with this completed reference form. If you changed the wording, carry your version forward and keep its fields as you add reply preferences.

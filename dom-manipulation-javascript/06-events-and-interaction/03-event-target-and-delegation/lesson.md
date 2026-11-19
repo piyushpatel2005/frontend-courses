@@ -13,6 +13,8 @@ seo_keywords:
 - event target
 - currentTarget
 - event delegation
+hints:
+- 'Start with `event.target`, then call `closest("button[data-remove]")`.'
 ---
 
 A message board can add rows after the page loads. One listener on the stable list can handle Remove buttons in both old and new rows. This is called **event delegation**.
@@ -33,10 +35,14 @@ list.addEventListener("click", event => {
 });
 ```
 
-![The click travels from a nested label to its parent list listener.](event-delegation-path.svg)
+![A nested label click bubbles to the list](event-delegation-path.svg)
+
+Here `currentTarget` is read in the list's listener. The arrows show bubbling through ancestors, not the separate `closest()` lookup for the Remove button.
 
 The supplied Add message handler builds a row. `document.createTextNode("Fresh message ")` makes a plain text node to put before its button; assigning `button.type` sets the button type. `button.dataset.remove = ""` adds the `data-remove` marker used by the selector.
 
-## Try the preview
+## Your Tasks
 
-Run, add a message, and remove the new row. Remove also works when you click the original nested label. Clicking ordinary row text should leave the row alone. No new Remove listener is needed when a row is added.
+1. Complete `findRemoveButton(event)` in `script.js` to return the closest `button[data-remove]` starting from `event.target`, or `null` if there is none.
+
+The list listener, containment guard, and removal statement are supplied. Your task is to read the event's target and find the intended control, including when a nested label was clicked. Run, add a message, and remove the new row. Remove also works when you click the original nested label. Clicking ordinary row text should leave the row alone. No new Remove listener is needed when a row is added. The next exercise combines this lookup with the guard and removal.

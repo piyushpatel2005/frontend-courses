@@ -1,55 +1,41 @@
 ---
-title: "Map Filter Reduce"
-slug: map-filter-reduce
+title: "Compose an array pipeline"
+slug: "map-filter-reduce"
 order: 3
-language: javascript
-lesson_type: coding
-validationRules: []
-hints:
-  - "`map` transforms — returns a new array of the same length."
-  - "`filter` selects — returns a new array that is shorter or equal."
-  - "`reduce` returns its final accumulator; here that is a number, but an accumulator can also be an array or object."
-summary: "The reporting desk needs names, an average salary, and a readable employee report. Each array method calls your callback once for each item it visits."
-seo_title: map, filter, and reduce | Introduction to JavaScript
-seo_description: "The reporting desk needs names, an average salary, and a readable employee report. Each array method calls your callback once for each item it visits."
-seo_keywords: javascript, map, filter, and reduce, beginner javascript, programming practice
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Chain familiar array methods while tracking the value passed between stages and handling an empty selection."
+seo_title: "Compose an array pipeline | Introduction to JavaScript"
+seo_description: "Chain familiar array methods while tracking the value passed between stages and handling an empty selection."
+seo_keywords: "javascript, compose an array pipeline, coding practice"
+hints: ["Save the filtered salaries before reducing so you still have their `length`.", "Check `salaries.length === 0` before dividing."]
 ---
 
+Callbacks also connect the stages of an array pipeline. You already know `filter`, `map`, and `reduce`; the new concern is what each stage passes to the next.
 
-The reporting desk needs names, an average salary, and a readable employee report. Each array method calls your callback once for each item it visits.
+Read the example from top to bottom. `filter` keeps order objects with more than one unit. `map` turns those objects into line totals, `[24, 10]`. `reduce` adds numbers, not order objects. Its initial `0` also makes an empty selection total zero. Once the result is a number, you cannot continue calling array methods on it.
 
-`filter` passes an item to its callback and keeps that item when the callback returns a truthy value. `map` puts each callback return value into a new array. Neither method changes the original array by itself. `reduce` passes the running result first and the current item second; the callback must return the running result for the next call. The final `0` supplies its starting value.
-
-Read a chain from top to bottom. In the orders example, `filter` returns two order objects. `map` turns those objects into `[24, 10]`. `reduce` receives numbers, not order objects, and returns 34. Once the chain returns a number, array methods no longer apply to that result.
-
-For an average, first keep the matching records, sum their salaries, then divide by their count. The supplied employee data always contains engineers. `Math.round` rounds the resulting average. Use `toLocaleString("en-US")` for the comma-separated salary display required here; choosing a locale avoids machine-dependent formatting.
+![Values Through a Pipeline](order-transformation-pipeline.svg)
 
 
-![Orders become selected objects, line totals, and finally one number.](order-transformation-pipeline.svg)
-
-## Combining all three
+An average needs both a total and a count. Save the selected records or salaries before reducing them. An empty group has no average: return `null` before dividing, rather than dividing zero by zero. In this exercise, each employee has a `dept` string and a numeric `salary`. Match the department exactly, round the average with `Math.round`, and leave the records unchanged. Callbacks that assign to record properties would still mutate those objects even inside a new array.
 
 ```javascript run
 const orders = [
-    { product: "Book", price: 12, qty: 2 },
-    { product: "Pen",  price: 1,  qty: 10 },
-    { product: "Bag",  price: 35, qty: 1 }
+  { product: "Book", price: 12, qty: 2 },
+  { product: "Pen", price: 1, qty: 10 },
+  { product: "Bag", price: 35, qty: 1 }
 ];
-
 const total = orders
-    .filter(o => o.qty > 1)                   // keep multiple-quantity orders
-    .map(o => o.price * o.qty)                // calculate line total
-    .reduce((sum, lineTotal) => sum + lineTotal, 0); // sum up
-
+  .filter(order => order.qty > 1)
+  .map(order => order.price * order.qty)
+  .reduce((sum, lineTotal) => sum + lineTotal, 0);
 console.log(total);
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
 ## Your Tasks
 
-1. Set `engineers` to the employees whose `dept` is `"Engineering"`, using `filter`.
-2. Use `map` on `engineers` to set `engineeringNames` to their names.
-3. Set `avgEngineerSalary` to their salary sum divided by their count, rounded with `Math.round`; use `reduce` with an initial 0.
-4. Use `map` to build `salaryReport` for every employee as `Name: $salary`, formatting salaries with `toLocaleString("en-US")`.
-5. Log `Engineers: Alice,Carol,Eve | Avg salary: $107,667` using your computed names and average.
+1. Complete `averageSalary(employees, department)` using a selection-and-reduction pipeline. Return the rounded matching salary average, or `null` when none match. Do not modify the input records.

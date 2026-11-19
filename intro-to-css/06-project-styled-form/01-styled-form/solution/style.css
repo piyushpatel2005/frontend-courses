@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #eaf4e2;
+}
+.card {
+  max-width: 30rem;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 1rem;
+}
+label {
+  display: block;
+  margin-bottom: .5rem;
+}
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: .7rem;
+  border: 2px solid #8ab17d;
+  border-radius: .4rem;
+  margin-bottom: .75rem;
+}
+input:focus {
+  outline: 3px solid #9a3412;
+  outline-offset: 2px;
+}
+button {
+  display: block;
+  padding: .7rem;
+  border: 0;
+  border-radius: .4rem;
+  background: #2a6f4e;
+  color: white;
+}
+
+button:focus-visible { outline: 3px solid #1e40af; outline-offset: 2px; }

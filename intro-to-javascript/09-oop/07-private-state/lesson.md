@@ -3,7 +3,11 @@ title: "Private State"
 slug: private-state
 order: 7
 language: javascript
-lesson_type: interactive
+runtime: pyodide
+lesson_type: coding
+hints:
+  - "Inside the getter, return `this.#remaining`."
+  - "Read a getter as `counter.remaining`, without parentheses."
 summary: "A seat counter needs to reject reservations after its seats run out. Keeping `#available` private prevents outside code from bypassing that rule with a direct assignment."
 seo_title: "A private seat counter | Introduction to JavaScript"
 seo_description: "A seat counter needs to reject reservations after its seats run out. Keeping `#available` private prevents outside code from bypassing that rule with a direct assignment."
@@ -35,8 +39,17 @@ console.log(counter.available);
 ```
 
 
-![A public reserve call can update the private count; the available getter reads it without exposing assignment.](seat-counter-private-state.svg)
+![One Successful Reservation](seat-counter-private-state.svg)
+
 
 ## What to notice
 
-With two starting seats, both reservations would succeed and the final count would still be zero. Writing `counter.#available` outside the class would be a syntax error; do not put it in runnable code. Next, build a **stack** with a private array.
+With two starting seats, both reservations would succeed and the final count would still be zero. Writing `counter.#available` outside the class would be a syntax error; do not put it in runnable code.
+
+## Your Tasks
+
+In `script.js`, `TokenCounter` supplies a private field, constructor and consumption method. Finish the getter at TODO 1, then Run and Submit. Keep the probes so you can see the value change without changing the other instance. Output checks verify those values, not whether an implementation truly keeps them private.
+
+1. Replace the temporary return in `get remaining()` so reading `counter.remaining` returns that instance's current `#remaining` value.
+
+Next, build a stack with a private array.

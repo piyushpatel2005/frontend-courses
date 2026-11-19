@@ -7,10 +7,15 @@ window.mockFetch = async function mockFetch(url) {
   return new Response(JSON.stringify(seeds), { status: 200 });
 };
 
+function buildSeedURL(term) {
+  // TODO 1: Return /api/seeds with one encoded q parameter.
+  return "/api/seeds";
+}
+
 document.querySelector("#seed-form").addEventListener("submit", async event => {
   event.preventDefault();
   const term = document.querySelector("#seed-query").value.trim();
-  const url = `/api/seeds?${new URLSearchParams({ q: term })}`;
+  const url = buildSeedURL(term);
   document.querySelector("#seed-url").textContent = url;
   const response = await mockFetch(url);
   const seeds = await response.json();

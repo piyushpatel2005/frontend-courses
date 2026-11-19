@@ -64,7 +64,7 @@ const search = document.querySelector("#search");
 function requestURL() {
   const params = new URLSearchParams();
   const query = search.value.trim();
-  if (query) params.set("q", query);
+  // TODO 1: Set q to query only when query is nonempty.
   return params.size ? `${API_URL}?${params}` : API_URL;
 }
 form.addEventListener("submit", event => {

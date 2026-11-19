@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "Fossils 7"
+      "expected_output": "Fossils 7 true"
     }
   ]
 }

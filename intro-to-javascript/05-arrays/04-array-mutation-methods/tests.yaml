@@ -1,8 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "fern,ivy,orchid\norchid fern,ivy"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "orchid\n2\nivy"

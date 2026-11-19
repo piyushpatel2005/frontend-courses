@@ -1,27 +1,36 @@
 ---
-title: "Style the Coral Exhibit"
+title: Text color and background color
 slug: style-coral-exhibit
 order: 2
 language: css
-summary: Practice CSS rule syntax by styling a museum exhibit card.
-seo_title: "Write Your First CSS Rule | Introduction to CSS"
-seo_description: Practice CSS rule syntax by styling a museum exhibit card.
-seo_keywords: [CSS exercise, exercise-first-css-rule]
+runtime: srcdoc
 lesson_type: coding
-validationRules: []
+summary: Set separate text and background colors on a specimen card.
+seo_title: Text color and background color | Introduction to CSS
+seo_description: Set separate text and background colors on a specimen card.
+seo_keywords:
+- CSS
+- text color and background color
 hints:
-  - "A rule has the shape selector { property: value; }."
+- '`background-color` paints behind content; `color` changes letters.'
 ---
 
-The demo styled the museum introduction. This new card describes coral after dark. Its HTML and stylesheet link are supplied, but `style.css` has no rules yet.
+The first rule changed text. A background is separate: `background-color` paints behind an element, while `color` paints its letters. A background on `body` also fills the page canvas in this example.
 
-Write each selector followed by braces, then put its declaration inside. `background-color` paints behind an element; `color` changes its text. The values beginning with `#` are exact color codes.
+```css
+p {
+  color: navy;
+  background-color: ivory;
+}
+```
+
+Here the paragraph has dark text on a light background. A value beginning with `#`, such as `#1b4d8c`, is a hexadecimal color code. Copy the supplied codes exactly for this exercise; color formats get their own lesson later.
+
+The HTML already contains a heading and paragraph. The two empty rules in `style.css` are your edit sites. After the first change, the page should be pale while the heading keeps its default color.
 
 ## Your Tasks
 
-1. In `style.css`, add a `body` rule with `background-color: #f6f8fb;`.
-2. Add an `h1` rule with `color: #1b4d8c;`.
+1. In the supplied `body` rule, set `background-color: #f6f8fb;`.
+2. In the supplied `h1` rule, set `color: #1b4d8c;`.
 
-## Check your page
-
-Run after the first task: the page should turn pale while the heading stays dark. After the second, the heading should be blue too. Press **Submit** to check the tasks; you can submit after either step to see which change is complete. Leave the supplied HTML in place.
+Use **Run** to inspect your change, then **Submit** to check it.

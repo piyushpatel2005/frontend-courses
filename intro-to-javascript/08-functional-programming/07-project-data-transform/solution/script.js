@@ -1,26 +1,26 @@
-const inventory = [
-  { id: 1, name: "Laptop",     category: "Electronics", price: 999,  stock: 15 },
-  { id: 2, name: "Desk Chair", category: "Furniture",   price: 299,  stock: 8  },
-  { id: 3, name: "Headphones", category: "Electronics", price: 149,  stock: 0  },
-  { id: 4, name: "Bookshelf",  category: "Furniture",   price: 189,  stock: 12 },
-  { id: 5, name: "Webcam",     category: "Electronics", price: 79,   stock: 25 },
-  { id: 6, name: "Monitor",    category: "Electronics", price: 549,  stock: 6  }
-];
+function flatten(items) {
+  let result = [];
+  for (const item of items) {
+    if (Array.isArray(item)) result = result.concat(flatten(item));
+    else result.push(item);
+  }
+  return result;
+}
 
-const inStockItems = inventory.filter(item => item.stock > 0);
-const expensiveItems = inventory.filter(item => item.price >= 300).sort((a,b) => b.price-a.price).map(item => item.name);
-function totalValue(items) { return items.reduce((sum,item) => sum + item.price * item.stock, 0); }
-function byCategory(items) { return items.reduce((groups,item) => {
-  if (!groups[item.category]) groups[item.category] = [];
-  groups[item.category].push(item);
-  return groups;
-}, {}); }
-console.log(`${inStockItems.length} items in stock`);
-console.log(`Top products: ${expensiveItems.join(", ")}`);
-console.log(`Total value: $${totalValue(inventory).toLocaleString("en-US")}`);
-
-// Supplied checkpoints. Do not replace them with fixed answers.
-console.log(`CHECK stock: ${inStockItems.map(i => i.name).join(",")}`);
-console.log(`CHECK expensive: ${expensiveItems.join(",")}`);
-console.log(`CHECK value: ${totalValue(inventory)} | empty: ${totalValue([])}`);
-console.log(`CHECK categories: ${byCategory(inventory)?.Electronics?.map(i => i.name).join(",")} | ${byCategory(inventory)?.Furniture?.map(i => i.name).join(",")}`);
+// Supplied probe; leave this in place.
+try {
+  console.log("CHECK 1: " + ((() => {
+    const input = [1, [2, [3]], [], [0, false, null, "x"]];
+    const before = JSON.stringify(input);
+    const result = flatten(input);
+    const unchanged = JSON.stringify(input) === before;
+    const values = JSON.stringify(result) === '[1,2,3,0,false,null,"x"]';
+    if (!Array.isArray(result)) return false;
+    result.push(9);
+    return unchanged && values && JSON.stringify(input) === before
+      && JSON.stringify(flatten([[9], [], [8, [7]]])) === "[9,8,7]"
+      && JSON.stringify(flatten([[], [[]]])) === "[]";
+  })()));
+} catch (error) {
+  console.log("CHECK 1: pending");
+}

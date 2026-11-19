@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "History: 6"
+      "expected_output": "History 4\nHistory 9"
     }
   ]
 }

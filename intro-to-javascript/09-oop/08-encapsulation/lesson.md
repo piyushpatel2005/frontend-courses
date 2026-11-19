@@ -3,6 +3,7 @@ title: Encapsulation
 slug: encapsulation
 order: 8
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
@@ -63,7 +64,7 @@ temperature.celsius = 25;
 console.log(temperature.fahrenheit);
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`, then Run and Submit. Keep the supplied probes. Initialize the private array first: all later operations need it. Push, pop and peek checks use the completed `size` getter; pop, peek and empty-state checks also need `push`. The summary needs size, push and peek. The supplied `try`/`catch` displays an unfinished-operation error instead of hiding it. Output checks cannot prove the array is private.
 
 ## Your Tasks
 

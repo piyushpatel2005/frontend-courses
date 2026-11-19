@@ -3,7 +3,11 @@ title: "Equipment Checkout"
 slug: equipment-checkout
 order: 9
 language: javascript
-lesson_type: interactive
+runtime: pyodide
+lesson_type: coding
+hints:
+  - "Filter `this.items` using each item's public `available` getter."
+  - "Return the filtered array's `length`; the desk contains equipment but is not equipment itself."
 summary: "An equipment desk loans camera kits. The base `Equipment` class owns private loan state and the methods that change it. `CameraKit` adds a lens and a more specific description."
 seo_title: "Equipment desk checkout | Introduction to JavaScript"
 seo_description: "An equipment desk loans camera kits. The base `Equipment` class owns private loan state and the methods that change it. `CameraKit` adds a lens and a more specific description."
@@ -50,8 +54,19 @@ console.log(kit.describe());
 ```
 
 
-![A camera kit starts ready, becomes on loan after checkout, and becomes ready after return; duplicate checkout is refused.](equipment-loan-transitions.svg)
+![Successful State Changes](equipment-loan-transitions.svg)
+
+The arrows show successful calls on the same kit. A second checkout is refused and leaves it on loan.
+
 
 ## What to notice
 
-Without the return call, the last description would still say `on loan`. Next, build a different **library book** checkout model yourself.
+Without the return call, the last description would still say `on loan`.
+
+## Your Tasks
+
+Practice the composition alternative in `script.js`. An `EquipmentDesk` holds an array of equipment objects in `this.items`; it does not extend `Equipment`. Its getter can inspect each object's public `available` property without accessing private fields. Reuse the array filtering you learned earlier to select available items and count them.
+
+1. Complete `EquipmentDesk.availableCount` so it returns the number of currently available items, including zero for an empty desk.
+
+Run to observe checkout and return changing the count, then Submit. Keep the supplied probes. Output checks verify counts but cannot enforce composition or privacy. Next, build a library book checkout model.

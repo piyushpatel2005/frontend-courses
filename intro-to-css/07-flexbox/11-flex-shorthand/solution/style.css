@@ -1,0 +1,5 @@
+.row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.card { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; padding: 16px; background: #dbeafe; }
+.card {
+  flex: 1 1 9rem;
+}

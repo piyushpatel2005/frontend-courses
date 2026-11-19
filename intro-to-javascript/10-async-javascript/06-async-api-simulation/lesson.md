@@ -5,6 +5,9 @@ order: 6
 language: javascript
 runtime: srcdoc
 lesson_type: coding
+hints:
+  - 'Read `user.id` only after awaiting the user.'
+  - 'Use `Promise.all` for posts and notifications, and put all loading inside `try`.'
 summary: Combine offline user, post, and notification requests with Promise.all and a fallback.
 seo_title: 'Async API Simulation | Introduction to JavaScript'
 seo_description: Combine offline user, post, and notification requests with Promise.all and a fallback.
@@ -29,3 +32,10 @@ Keep the supplied `globalThis` assignments. Call fixtures through `globalThis.fe
 Edit `script.js`, **Run**, then **Submit**. The startup call is already supplied. Until you write the reporter the Console stays quiet, but Submit checks each loading milestone. A caught startup error while you are partway through does not mean your earlier tasks failed.
 
 The fallback deliberately discards partial results. The next pair changes that policy: one failed provider should not hide successful providers.
+
+## Hints
+
+- Store the awaited user before reading `user.id`. Tasks 2–4 build on that earlier work; the report is checked with a supplied dashboard independently.
+- Unpack the `Promise.all` result as `[posts, notifications]` in the same order as its input calls.
+- The `read` property is a boolean: `!notification.read` selects unread entries.
+- Put the `try` around all three lookups so the fallback also handles a rejected user lookup.

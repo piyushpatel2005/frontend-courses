@@ -4,8 +4,17 @@ image: cover.svg
 prerequisites:
   - course: intro-to-html
     note: "Understand elements, attributes, and HTML page structure before styling pages."
-title: CSS
-description: Style familiar HTML pages step by step, from your first CSS rule to readable layouts and responsive designs.
+title: Introduction to CSS
+description: Learn CSS by editing stylesheets, from selectors and typography to Flexbox, Grid, and responsive layouts.
+seo_title: "Introduction to CSS: Selectors, Layout, and Responsive Design"
+seo_description: "Practice CSS in focused coding lessons. Style HTML with colors, typography, the box model, Flexbox, Grid, media queries, and accessible interaction states."
+seo_keywords:
+  - CSS for beginners
+  - CSS selectors
+  - CSS box model
+  - Flexbox
+  - CSS Grid
+  - responsive web design
 language: css
 level: Beginner
 sort_order: 2
@@ -54,11 +63,11 @@ modules:
     sort_order: 14
 ---
 
-# CSS
+# Introduction to CSS
 
 CSS (Cascading Style Sheets) controls how an HTML page looks: its colors, text, spacing, and layout. You should already recognize basic HTML elements, classes, and links. The HTML course introduced simple color and text-size declarations; this course explains how they work and builds the layout skills that HTML did not cover. JavaScript comes afterward, followed by a vanilla-JavaScript DOM course.
 
-Most visual topics start with a working example. Focused lessons fill gaps where another demo would repeat the same idea. Read its stylesheet, change one value, and use the preview to see what that value does. The following exercise gives you a different page so you can try the technique yourself. The HTML is supplied; edit `style.css` unless a task specifically asks you to change the markup. Numbered TODO comments mark each edit site. Empty rules at the end are places to add your declarations; they extend or override the supplied rules above without removing the page’s setup.
+Start coding in the first lesson: add one declaration and inspect its effect. Each focused lesson introduces one new idea, then gives you a small edit in the supported HTML/CSS editor. Practice lessons combine ideas you have already used. The HTML is supplied; edit `style.css` unless a task specifically asks you to change `index.html`. Numbered TODO comments mark each edit site. Add declarations inside the marked rules, or replace a temporary value when instructed. Keep supplied layout rules in place even when their properties have not been taught yet; those rules make the current exercise visible without adding extra tasks.
 
 Start with individual elements and cards, then finish a two-step neighborhood-poster project using colors, type, borders, and a shadow. Next, use selectors and spacing in a menu and form. Flexbox and Grid introduce ways to arrange several elements together. Later projects add motion and adapt layouts to smaller screens. Each project includes its own starting files, so you do not need to copy your work from an earlier lesson.
 

@@ -1,8 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "string number boolean"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "Nori\n2\nfalse"

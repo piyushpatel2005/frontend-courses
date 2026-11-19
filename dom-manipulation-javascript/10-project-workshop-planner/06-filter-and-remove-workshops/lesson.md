@@ -12,6 +12,15 @@ seo_keywords:
   - JavaScript DOM workshop planner
   - task manage sessions
   - accessible itinerary
+hints:
+  - "Set `item.hidden` from the negated match against `item.dataset.title.toLowerCase()`."
+  - "Create a `button`, set `type`, `className`, and literal `textContent`, then append it to the row."
+  - "Remove one object with `sessions.splice(index, 1)`, then call `renderSessions()`."
+  - "Write the specified message to `status.textContent` inside the supplied empty guard."
+  - "Edit the count paragraph in `index.html`."
+  - "Increment `shown` for each row whose `hidden` is false, then display it after the loop."
+  - "The supplied `removed.title` retains the title after deletion."
+  - "Call `query.focus()` after rerendering."
 ---
 
 The earlier exercise already gave the workshop a working form and itinerary; this starter includes that completed state plus an unwired filter field and an empty count paragraph. The existing itinerary, form, and accessibility attributes are setup, not steps to redo. Finish the project without discarding the previous behavior.
@@ -31,7 +40,9 @@ Your count needs to stay correct after typing, adding, updating, and removing. K
 
 Filter only session titles, not their times, track labels, or Remove-button text. Trim surrounding spaces. After removing a row, return focus to the filter so keyboard users can continue. Duplicate titles remain separate entries; remove the clicked row by position.
 
-When `renderSessions()` starts calling your filter, select the query and count elements before the first render. You can move the existing `renderSessions()` call to the bottom of `script.js`, after those new `const` declarations. Keep just one initial call; otherwise a function may try to read a variable before it has been initialized.
+The starter already selects the query and count before its single initial `renderSessions()` call. Keep that order: a render must not read a `const` before initialization. The removal listener also captures the clicked session as `removed` before your edits, so feedback can use its title even after the array changes.
+
+Task 6 depends on task 1's visibility updates. The removal, announcement and focus checks (tasks 3, 7 and 8) need the buttons from task 2; checks never insert missing learner buttons. Feedback and focus are separate outcomes, but the finished interaction needs the deletion from task 3 too.
 
 ## Your Tasks
 
@@ -43,5 +54,6 @@ When `renderSessions()` starts calling your filter, select the query and count e
 6. Update the visible-row count on load, filtering, adding, updating, and removal, including zero.
 7. Announce the removed title in `#session-status`.
 8. After removal, focus `#session-query` so the keyboard user can continue.
+
 
 Add a session, filter for its title, remove it with the button, and clear the search. The other sessions should still be available. The workshop planner is complete.

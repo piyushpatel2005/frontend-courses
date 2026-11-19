@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Workshop request</title>
+  </head>
+  <body>
+    <form action="/workshop-request" method="post">
+      <label for="contact-email">Contact email</label>
+      <input name="contact-email" id="contact-email" type="email" />
+      <fieldset>
+        <legend>Preferred session</legend>
+      <label>
+        <input type="radio" name="response" value="morning" />
+        Morning
+      </label>
+      <label>
+        <input type="radio" name="response" value="afternoon" />
+        Afternoon
+      </label>
+      </fieldset>
+      <button type="submit">Request a place</button>
+    </form>
+  </body>
+</html>

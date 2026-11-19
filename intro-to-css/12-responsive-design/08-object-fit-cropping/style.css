@@ -1,0 +1,6 @@
+.image-card { max-width: 36rem; }
+.landscape { display: block; max-width: 100%; height: auto; }
+.thumbnail { display: block; width: 8rem; height: 8rem; }
+.thumbnail {
+  /* TODO: Step 1: Set object-fit here. */
+}

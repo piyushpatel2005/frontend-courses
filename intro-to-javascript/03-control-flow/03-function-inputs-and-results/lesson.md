@@ -3,6 +3,7 @@ title: "Function Inputs And Results"
 slug: function-inputs-and-results
 order: 3
 language: javascript
+runtime: pyodide
 lesson_type: coding
 summary: Write a small reusable calculation before adding branches to supplied functions.
 seo_title: Function inputs and results | Introduction to JavaScript
@@ -30,7 +31,7 @@ console.log(totalMinutes(2, 15));
 
 For the exercise, all quantities and fees are nonnegative numbers. Use the supplied function declaration rather than adding another function with the same name. The later Functions section explores scope, alternate function syntax, and remembered state.
 
-Edit `script.js`. Leave the supplied probes in place; Run after each change and Submit to check the ordered tasks.
+In `script.js`, put a `return` statement inside the supplied empty function body, then replace the temporary `0` in `orderCost`. Keep the probes unchanged. A function without a return value produces `undefined`, so the unfinished starter can run. Task 2 depends on task 1. Run after each change and Submit to check the results; output checks cannot enforce the function implementation.
 
 ## Your Tasks
 

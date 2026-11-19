@@ -1,2 +1,4 @@
 import formatHeading, { eventLabel } from "./labels.js";
-document.querySelector("#result").textContent = formatHeading(eventLabel);
+// Supplied preview display; leave unchanged.
+function display(text) { document.querySelector("#result").textContent = text; }
+display(formatHeading(eventLabel));

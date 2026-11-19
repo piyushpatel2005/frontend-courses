@@ -1,0 +1,8 @@
+{
+  "blocks": [
+    {
+      "index": 0,
+      "expected_output": "paper, pens, tape\n3 2"
+    }
+  ]
+}

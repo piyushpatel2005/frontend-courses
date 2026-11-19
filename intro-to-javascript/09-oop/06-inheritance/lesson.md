@@ -3,6 +3,7 @@ title: Inheritance
 slug: inheritance
 order: 6
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
@@ -18,7 +19,7 @@ seo_keywords: javascript, inheritance, beginner javascript, programming practice
 
 Give circles and rectangles a shared color property while letting each calculate its own area. The notice demo showed how a child constructor initializes the inherited part with `super`.
 
-Store dimensions on each instance, not in fixed output strings. Circle area is `Math.PI * radius ** 2`. To return a number rounded to two decimal places, multiply by 100, round with `Math.round`, then divide by 100. Rectangle area is width times height.
+Store dimensions on each instance, not in fixed output strings. Circle area is `Math.PI * radius ** 2`. `Math.PI` supplies π, and `radius ** 2` means `radius * radius`. To return a number rounded to two decimal places, multiply by 100, round with `Math.round`, then divide by 100. Rectangle area is width times height.
 
 The `Dog` example below has no constructor of its own; JavaScript supplies a derived constructor that forwards arguments to the parent. If you write your own derived constructor, as the exercise does, you must call `super` yourself before accessing `this`. The supplied `tryCreate` helper catches errors from unfinished constructors so the Shape task can be checked first. Its `?.` probes display missing values rather than stopping the script.
 
@@ -81,7 +82,7 @@ dog instanceof Animal;  // true — Dog IS an Animal
 dog instanceof Cat;     // false
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`, then Run and Submit. Keep the supplied probes. Each area needs its dimensions from the corresponding constructor; each description also needs its inherited color and area method. The final log combines both completed descriptions. Use `circle?.toString()` and `rect?.toString()` there so an unfinished constructor does not stop other checks. Output checks cannot establish that you used inheritance rather than reproducing the same text.
 
 ## Your Tasks
 
@@ -92,4 +93,4 @@ Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Su
 5. Initialize `Rectangle` by calling `super(color)` before storing `width` and `height`.
 6. Return width times height from `Rectangle.area()`.
 7. Return `Rectangle(W×H, color: C, area: A)` from its `toString()` using instance values.
-8. Log the two descriptions, joined by ` | ` and prefixed with `mission result: `.
+8. Log the two descriptions, joined by ` | ` and prefixed with `shape result: `.

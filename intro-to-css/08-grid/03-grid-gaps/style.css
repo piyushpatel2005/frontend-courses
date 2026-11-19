@@ -6,7 +6,7 @@
 .event-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  /* TODO: Step 1: Set .event-grid to gap: 1rem;. */
 }
 .card {
   padding: 1rem;

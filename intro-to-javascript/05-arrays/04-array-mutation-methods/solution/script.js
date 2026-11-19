@@ -1,29 +1,11 @@
-const queue = ["first", "second"];
-
-// Step 1
-
-queue.push("third");
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`After push: ${queue.join(",")}`);
-} catch (error) {
-  console.log("Step 1 pending");
+function removeLast(values) {
+  return values.pop();
 }
 
-// Step 2
-
-const removedItem = queue.pop();
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`After pop: ${queue.join(",")} | ${removedItem}`);
-} catch (error) {
-  console.log("Step 2 pending");
-}
-
-// Step 3
-
-console.log(`${queue.join(",")} | ${removedItem}`);
+// Supplied probes: leave these in place.
+const queue = ["first", "second", "third"];
+console.log(`Removed: ${removeLast(queue)} | Left: ${queue.join(",")}`);
+const single = [7];
+console.log(`Single: ${removeLast(single)} | Length: ${single.length}`);
+const empty = [];
+console.log(`Empty: ${removeLast(empty)} | Length: ${empty.length}`);

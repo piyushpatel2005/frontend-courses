@@ -23,7 +23,7 @@ list.addEventListener("click", (event) => {
   if (!button || !list.contains(button)) return;
   const index = Array.from(list.children).indexOf(button.closest("li"));
   if (index < 0) return;
-  holds.splice(index, 1);
+  // TODO 1: Remove exactly one hold at index from the source array.
   render();
   query.focus();
 });

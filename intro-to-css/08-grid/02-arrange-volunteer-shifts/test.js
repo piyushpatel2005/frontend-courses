@@ -24,10 +24,16 @@ function expectProperty(selector, property, value) {
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
-test('Make the workshop board a grid.', () => {
+async function waitForLayout() {
+  const deadline = performance.now() + 1500;
+  while (!(innerWidth > 0 && document.body.getBoundingClientRect().height > 0)) {
+    assert.equal(performance.now() < deadline, true, 'The preview must finish layout before checking tracks.');
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+}
+test('Create three equal fractional columns.', async () => {
+  await waitForLayout();
   expectProperty('.workshop-grid', 'display', 'grid');
-});
-test('Create three equal fractional columns.', () => {
   const grid = document.querySelector('.workshop-grid');
   assert.equal(declarations(grid, 'grid-template-columns').some(value => /^repeat\(\s*3\s*,\s*1fr\s*\)$/i.test(value)), true, 'Use repeat(3, 1fr) for the three tracks.');
   // Resize only the available space, never the learner's track declaration.

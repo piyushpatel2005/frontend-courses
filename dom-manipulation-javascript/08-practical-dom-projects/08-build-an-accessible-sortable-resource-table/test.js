@@ -8,6 +8,7 @@ test("header has a labelled native sort control and unsorted state", () => withP
   assert.equal(heading.getAttribute("aria-sort"), "none");
   const button = heading.querySelector("button");
   assert.exists(button, "Add a keyboard-accessible sort button");
+  assert.equal(button.id, "sort-resources", "Connect the supplied listener by its documented ID");
   assert.equal(button.type, "button");
   assert.equal((button.getAttribute("aria-label") || button.textContent).trim().length > 0, true);
 }));

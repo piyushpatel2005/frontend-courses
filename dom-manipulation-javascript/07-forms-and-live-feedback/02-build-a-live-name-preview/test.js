@@ -22,7 +22,7 @@ async function withRestoredState(check) {
 test("input updates the greeting repeatedly as safe text", () => withPreviewLayout(() => withRestoredState(async () => {
   const input = document.querySelector("#volunteer");
   const output = document.querySelector("#greeting");
-  input.value = "Ada";
+  input.value = "  Ada  ";
   input.dispatchEvent(new Event("input", { bubbles: true }));
   assert.equal(output.textContent.trim(), "Ada", "Show the current name");
   input.value = "<em>Bea</em>";
@@ -33,8 +33,10 @@ test("input updates the greeting repeatedly as safe text", () => withPreviewLayo
 test("clearing the field restores the fallback", () => withPreviewLayout(() => withRestoredState(async () => {
   const input = document.querySelector("#volunteer");
   const output = document.querySelector("#greeting");
-  input.value = "";
-  output.textContent = "Previously shown name"; // Do not depend on the preceding test.
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  assert.equal(output.textContent.trim(), "friend", "Restore friend when empty");
+  for (const blank of ["", "   "]) {
+    input.value = blank;
+    output.textContent = "Previously shown name"; // Do not depend on the preceding test.
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    assert.equal(output.textContent, "friend", "Restore friend when empty");
+  }
 })));

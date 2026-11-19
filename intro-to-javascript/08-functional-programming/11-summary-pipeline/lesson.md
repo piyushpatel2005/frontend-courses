@@ -1,31 +1,36 @@
 ---
-title: "Summary Pipeline"
-slug: summary-pipeline
+title: "Compose reusable transformation steps"
+slug: "summary-pipeline"
 order: 11
-language: javascript
-lesson_type: interactive
-summary: "A bike-share report counts minutes only for completed rides. Track the type of value after each step: an array of ride objects, then an array of minute values, then one number."
-seo_title: "Map Filter Reduce Bike Ride Demo | Introduction to JavaScript"
-seo_description: "A bike-share report counts minutes only for completed rides. Track the type of value after each step: an array of ride objects, then an array of minute values, then one number."
-seo_keywords: [javascript map filter reduce, array pipeline, ride summary]
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Pass a value through an ordered array of functions using each returned value as the next input."
+seo_title: "Compose reusable transformation steps | Introduction to JavaScript"
+seo_description: "Pass a value through an ordered array of functions using each returned value as the next input."
+seo_keywords: "javascript, compose reusable transformation steps, coding practice"
+hints: ["The accumulator is the current value; the current item is a function named `step`.", "Return `step(current)` from the reducer and pass `value` as its initial accumulator."]
 ---
 
+Earlier you wrapped one callback and applied it twice. You can also arrange different callbacks into a pipeline. Each step receives the previous step's return value.
 
-A bike-share report counts minutes only for completed rides. Track the type of value after each step: an array of ride objects, then an array of minute values, then one number.
+In the example, `trim` produces `"study"`, then `toUpperCase` produces `"STUDY"`. The functions are stored in an array without calling them yet. The `reduce` accumulator is the current value, and each array item is a function to call. Here the initial accumulator is a string, not a number or a map.
 
-The reduce callback receives the running total and the next duration. Returning their sum feeds the next call. Its initial `0` also makes an empty filtered array return zero rather than throwing.
+Every adjacent pair must agree on a value type. If one step returns a number, the next must accept a number. Reversing the steps can change the result, even when both orders are valid.
+
+Write a reusable `pipeSteps(value, steps)` function. It should call each step once, from left to right. With no steps, return the initial value unchanged. This is a synchronous pipeline: it does not wait for promises. The function does not promise to prevent side effects inside a callback; callers must supply nonmutating steps when they need that behavior.
 
 ```javascript run
-const rides = [
-  { status: "completed", seconds: 900 },
-  { status: "cancelled", seconds: 300 },
-  { status: "completed", seconds: 1200 }
+const steps = [
+  text => text.trim(),
+  text => text.toUpperCase()
 ];
-const minutes = rides
-  .filter((ride) => ride.status === "completed")
-  .map((ride) => ride.seconds / 60)
-  .reduce((total, duration) => total + duration, 0);
-console.log(`${minutes} completed minutes`);
+const result = steps.reduce((value, step) => step(value), " study ");
+console.log(result);
 ```
 
-Run the example and confirm `35 completed minutes`. If both completed rides were cancelled, the filtered array would be empty and the initial reduce value would produce zero. In the next exercise, you will summarize delivered parcels using a different unit and return a reusable result rather than just logging a total.
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+## Your Tasks
+
+1. Complete `pipeSteps(value, steps)` to pass `value` through every function in `steps`, once and in array order. Return the last result, or the original value for an empty pipeline.

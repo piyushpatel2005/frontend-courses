@@ -13,9 +13,11 @@ seo_keywords:
 - addEventListener click
 - named event handler
 - button interaction
+hints:
+- 'Pass `showStatus`, not `showStatus()`, as the second argument to `addEventListener`.'
 ---
 
-The trail status begins as Not checked. Unlike the node examples, this page should wait before changing anything: the visitor decides when to check.
+Earlier lessons supplied event connections while you changed their responses. Now you will write the connection. The trail status begins as Not checked and should wait until the visitor activates its button.
 
 `button.addEventListener("click", showStatus)` registers a function for a later event. Pass `showStatus`, without parentheses. Writing `showStatus()` would call it immediately and pass its return value instead.
 
@@ -30,10 +32,10 @@ document.querySelector("#check")
 
 The browser calls this function when it delivers a click. A native `<button type="button">` already supports mouse, touch, Enter, and Space. Do not add a second keyboard handler to imitate its click behavior: one activation could then run your response twice. The supplied status region announces updated text without moving focus.
 
-![Registration saves the function; a later activation runs it.](listener-registration-flow.svg)
+![Registration waits for a later activation](listener-registration-flow.svg)
 
-## Try the preview
+## Your Tasks
 
-Run and check that Not checked remains until activation. Click Check trail. Run again, focus the button with Tab, and try Enter or Space. Each route should show Trail is open.
+1. In `script.js`, register the supplied `showStatus` function for clicks on `#check`, without calling it during setup.
 
-Change the message in the handler and rerun to see that registration and response are separate. Restore it before the library exercise.
+Run and check that Not checked remains until activation. Click Check trail. Run again, focus the button with Tab, and try Enter or Space. Each route should show Trail is open. Clicking the heading should not change the status. Leave the supplied handler body unchanged for Submit; the next exercise asks you to write that response too.

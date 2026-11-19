@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "Dune Herbert"
+      "expected_output": "Dune Herbert\nDune Dune"
     }
   ]
 }

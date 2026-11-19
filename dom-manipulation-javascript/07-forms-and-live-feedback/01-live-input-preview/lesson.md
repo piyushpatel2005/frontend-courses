@@ -12,6 +12,8 @@ seo_keywords:
 - JavaScript input event
 - live input preview
 - input.value DOM
+hints:
+- 'Register `updateBadge` for the `"input"` event on `plot`; pass the function without calling it.'
 ---
 
 The garden plot badge should follow its field as the visitor edits it. The event lessons showed how to wait for an action; now the action is a text edit rather than a click.
@@ -26,8 +28,10 @@ plot.addEventListener("input", () => {
 
 `trim()` removes surrounding whitespace. If that leaves an empty string, `||` chooses the fallback. `textContent` keeps a label such as `<garden>` as literal text. The field's text is data, not HTML to insert.
 
-## Try the preview
+The starter puts that text update inside the supplied `updateBadge()` function. Only its event connection is missing. As with a click listener, pass the function itself so the browser can call it for later edits.
 
-Run the finished example. Type North bed, erase it, then paste Herbs. The badge should follow each edit and return to Untitled plot when empty. Try spaces alone as well.
+## Your Tasks
 
-Change the fallback string in `script.js`, run again, and clear the field to see it. Restore the original wording before the volunteer exercise. Use made-up labels; nothing is saved or sent anywhere.
+1. In `script.js`, register `updateBadge` for `input` events on `plot` without calling it during registration.
+
+Run after your edit. Type North bed, erase it, then paste Herbs. The badge should follow each edit and return to Untitled plot when empty. Try spaces alone and `<garden>` as well. No click or form submission should be needed. Submit checks repeated edits, including a cleared field. Use made-up labels; nothing is saved or sent anywhere.

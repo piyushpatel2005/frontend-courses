@@ -5,4 +5,7 @@ board.prepend(urgent);
 
 const reminder = document.createElement("li");
 reminder.textContent = "Bring water";
-board.insertBefore(reminder, document.querySelector("#sunday"));
+function placeBefore(parent, node, anchor) {
+  // TODO 1: Insert node in parent immediately before anchor.
+}
+placeBefore(board, reminder, document.querySelector("#sunday"));

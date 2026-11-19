@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "RIVER LOOP\ntrue\nriver loop"
+      "expected_output": "RIVER LOOP 2\nriver loop 2\nRiver Loop 2"
     }
   ]
 }

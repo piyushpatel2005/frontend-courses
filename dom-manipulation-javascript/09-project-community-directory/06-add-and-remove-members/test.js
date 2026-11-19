@@ -1,7 +1,9 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const list=document.querySelector("#members"),nodes=[...list.childNodes],cards=[...list.children],states=cards.map(c=>({hidden:c.hidden,classes:c.className}));
+  const inputs=[...document.querySelectorAll("input")],values=inputs.map(i=>i.value),fields=["#detail-name","#detail-skill","#result-count","#form-status"].map(s=>document.querySelector(s)),texts=fields.map(f=>f.textContent),empty=document.querySelector("#empty-state"),hidden=empty.hidden,focus=document.activeElement;
+  try {return await check();} finally {list.replaceChildren(...nodes);cards.forEach((c,i)=>{c.hidden=states[i].hidden;c.className=states[i].classes;});inputs.forEach((input,i)=>input.value=values[i]);fields.forEach((f,i)=>f.textContent=texts[i]);empty.hidden=hidden;focus?.focus();}
 }
 function submitMember(name, skill) {
   document.querySelector("#new-name").value = name;
@@ -36,6 +38,7 @@ function memberFixture(list) {
 test("submit prevents navigation", () => withPreviewLayout(async () => {
   await new Promise(resolve => requestAnimationFrame(resolve));
   assert.equal(submitMember("", "").defaultPrevented, true, "Prevent form navigation");
+  assert.equal(submitMember("Ada", "Painting").defaultPrevented, true, "Prevent valid submissions too");
 }));
 test("blank fields are rejected with new feedback", () => withPreviewLayout(() => withMembers(list => {
   const before = list.children.length;
@@ -88,16 +91,20 @@ test("addition reapplies search visibility and feedback", () => withPreviewLayou
   assert.match(document.querySelector("#result-count").textContent, /^1\b/);
   assert.equal(document.querySelector("#empty-state").hidden, true);
 })));
-test("addition is announced", () => withPreviewLayout(() => withMembers(() => {
+test("addition is announced", () => withPreviewLayout(() => withMembers(list => {
+  const before = list.children.length;
   document.querySelector("#form-status").textContent = "";
   submitMember("Niko Vale", "Mending");
+  assert.equal(list.children.length, before + 1, "Announce an actual addition");
   assert.includes(document.querySelector("#form-status").textContent, "Niko Vale");
 })));
 test("delegation removes original and future cards from nested clicks", () => withPreviewLayout(() => withMembers(list => {
   const original = list.firstElementChild;
+  const duplicate = memberFixture(list);
   const later = memberFixture(list);
   later.querySelector("strong").click();
   assert.equal(later.isConnected, false);
+  assert.equal(duplicate.isConnected, true, "Remove the clicked card, not the first matching name");
   original.querySelector("button.remove").click();
   assert.equal(original.isConnected, false);
 })));
@@ -105,6 +112,7 @@ test("removal is announced", () => withPreviewLayout(() => withMembers(list => {
   const card = memberFixture(list);
   document.querySelector("#form-status").textContent = "";
   card.querySelector("strong").click();
+  assert.equal(card.isConnected, false, "Announce an actual removal");
   assert.includes(document.querySelector("#form-status").textContent, "Zuri Moss");
 })));
 test("removal clears only stale selected details", () => withPreviewLayout(() => withMembers(list => {
@@ -114,6 +122,7 @@ test("removal clears only stale selected details", () => withPreviewLayout(() =>
   other.querySelector("strong").click();
   assert.equal(document.querySelector("#detail-name").textContent, selected.dataset.name, "Keep another member's selected details");
   selected.querySelector("button.remove").click();
+  assert.equal(selected.isConnected, false, "Clear details for the removed selection");
   assert.equal(document.querySelector("#detail-name").textContent, "Choose a member");
   assert.equal(document.querySelector("#detail-skill").textContent, "Their skill will appear here.");
 })));
@@ -129,5 +138,6 @@ test("removal restores keyboard focus to search", () => withPreviewLayout(() => 
   const card = memberFixture(list);
   card.querySelector("button.remove").focus();
   card.querySelector("strong").click();
+  assert.equal(card.isConnected, false, "Return focus after removing the card");
   assert.equal(document.activeElement, document.querySelector("#member-search"));
 })));

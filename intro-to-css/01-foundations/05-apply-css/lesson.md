@@ -1,33 +1,32 @@
 ---
-title: "Apply CSS"
+title: Link an external stylesheet
 slug: apply-css
 order: 5
-language: html
-summary: See inline, internal, and external CSS sources working together in one exhibit card.
-seo_title: "Apply CSS Three Sources | Introduction to CSS"
-seo_description: See inline, internal, and external CSS sources working together in one exhibit card.
-seo_keywords: [CSS demo, CSS preview, apply-css-demo]
+language: css
+runtime: srcdoc
 lesson_type: coding
+summary: Connect an HTML document to a reusable external CSS file.
+seo_title: Link an external stylesheet | Introduction to CSS
+seo_description: Connect an HTML document to a reusable external CSS file.
+seo_keywords:
+- CSS
+- link an external stylesheet
 hints:
-  - "This completed example is for reading and previewing before the exercise."
+- Put the `<link>` in `<head>`, not in `style.css`.
 ---
 
-The museum inherited a page with CSS in three places. Each source has a different job here so you can find it easily. All three use the same property-and-value syntax.
+So far, a supplied link has connected your two files. An **external stylesheet** is a separate CSS file that several HTML documents can share. Each document connects it with a `<link>` in `<head>`:
 
-## Inside an element
+```html
+<link rel="stylesheet" href="theme.css">
+```
 
-In `index.html`, the heading has `style="color: #7a1fa2;"`. This is **inline CSS**: declarations go directly in the element's `style` attribute. No selector or braces are needed because that element is already the target.
+`rel="stylesheet"` tells the browser what the resource is. `href` gives its path, resolved relative to the HTML document. Your file is named `style.css`, not `theme.css`.
 
-## In the document head
+The supplied CSS already colors the heading. This time your only edit is in `index.html`. The course preview injects the stylesheet tab automatically, so the heading appears styled even before you add the link. Submit checks the HTML connection needed when you open the page outside this preview.
 
-The `<style>` element in `<head>` contains `p { font-size: 18px; }`. This is **internal CSS**. It uses a selector and can style matching elements throughout this document. `font-size` sets the text size; `px` means CSS pixels.
+## Your Tasks
 
-## In a separate file
+1. In `index.html`, add `<link rel="stylesheet" href="style.css">` inside `<head>`.
 
-The `body` background rule lives in `style.css`. The head contains `<link rel="stylesheet" href="style.css">` to connect that **external stylesheet**. `rel` identifies a stylesheet and `href` names its location. Several HTML pages can link to the same CSS file.
-
-The course preview loads the stylesheet tab automatically, so removing the link here does not demonstrate a missing-link failure. A standalone HTML page still needs the connection.
-
-## Compare the sources
-
-Run: the heading is purple, the paragraph is 18px, and the page is pale blue. Change the internal `font-size` to `24px` and Run again. Only the paragraph should grow. Restore `18px` before the exercise.
+Use **Run** to inspect your change, then **Submit** to check it.

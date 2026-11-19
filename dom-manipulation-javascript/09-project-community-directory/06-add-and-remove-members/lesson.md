@@ -14,9 +14,14 @@ seo_keywords:
 - JavaScript DOM manipulation
 - community directory add remove task
 - browser DOM project
+hints:
+- 'Build a detached `li` with `dataset.name`, `dataset.skill`, safe text children, and `button.select`/`button.remove` controls.'
+- 'After `members.append(card)`, call the supplied `filterMembers()` to apply the active query.'
+- 'The supplied Remove callback already finds `card`; remove that exact node rather than searching by name.'
+- 'Check `card.classList.contains("selected")` before removal to decide whether its details must reset.'
 ---
 
-Finish the community directory by adding members through a labelled form and removing old or new cards. The starter is the completed selection-and-search step, with a form and Remove buttons in its HTML; those new controls have no handlers yet. The seed-swap demo showed the event flow using different elements.
+Finish the community directory by adding members through a labelled form and removing old or new cards. The starter is the completed selection-and-search step, with a form and Remove buttons in its HTML; their supplied listener shells have unfinished responses. The seed-swap demo showed the event flow using different elements.
 
 Create DOM nodes for submitted data. Put untrusted names and skills into `textContent`, not `innerHTML`. Listen for removals on the stable `#members` parent, not just its initial buttons. Re-run the existing filter after any addition or removal so the count and empty state remain truthful. Filtering already clears details when it hides the selected card; removing a selected card must also clear its stale detail view. The existing View handler will also work for new cards because it listens on the same parent.
 
@@ -59,10 +64,12 @@ This directory permits matching names, because two neighbors may share a name. E
 4. On valid submission, append the card returned by your helper to `#members`.
 5. Reapply the current search after an addition so the new card’s visibility, result count, and empty state agree.
 6. Announce the new member in `#form-status` after adding the card.
-7. Delegate Remove clicks on `#members` for both original and future cards, including clicks inside a button.
+7. Complete the supplied delegated Remove callback by removing its clicked `card`, for both original and future cards and clicks inside a button.
 8. Announce the removed member in `#form-status`.
 9. If the removed member was selected, restore the default name and skill details. Removing another member must keep the current details.
 10. After removal, refresh the result count and empty state for the current query.
 11. After removal, focus `#member-search` so keyboard users can continue.
 
-Try adding `<em>Ada</em>` with the skill “Painting.” Search for `painting`, view the new card, remove it, then clear the search. The markup remains literal, the detail resets, and the original cards return. Your directory now supports selection, search, additions, and removal.
+Tasks 4–6 need the card builder from task 3; tasks 5 and 6 also need task 4's insertion. Tasks 8–11 need task 7's removal, but each can be completed without the other removal follow-ups. The task 9 edit site comes before removal so it can inspect the selected class. Keep the supplied guards and callback connections instead of registering duplicate listeners.
+
+Try adding `<em>Ada</em>` with the skill “Painting.” Search for `painting`, view the new card, remove it, then clear the search. Add a duplicate name with a different skill and remove that exact card. The markup remains literal, the detail resets only for a removed selection, and the original cards return.

@@ -1,43 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 552 627.7" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">Child or Descendant?</title>
-<desc id="figure-desc">Main directly contains h2 and div.summary; p is nested inside the summary. Child selects one level; descendant selects any depth.</desc>
-<defs><marker id="arrow-tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
-<rect x="-16" y="-16" width="552" height="627.7" fill="#ffffff"/>
-<path d="M130 113 L100 112.5 L100 224.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-tip)"/>
-<path d="M350 113 L380 112.5 L380 224.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-tip)"/>
-<path d="M380 310.5 L380 389.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-tip)"/>
-<rect x="130" y="80" width="220" height="65" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-<rect x="0" y="225" width="200" height="85" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
-<rect x="280" y="225" width="200" height="85" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-<rect x="280" y="390" width="200" height="85" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<text x="240" y="40.88" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
-<tspan x="240">Child or Descendant?</tspan>
-</text>
-<text x="240" y="117.4" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="240">main.book-card</tspan>
-</text>
-<text x="100" y="259.9" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="100">h2</tspan>
-<tspan x="100" dy="23">Direct Child</tspan>
-</text>
-<text x="380" y="259.9" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="380">div.summary</tspan>
-<tspan x="380" dy="23">Direct Child</tspan>
-</text>
-<text x="380" y="424.9" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="380">p</tspan>
-<tspan x="380" dy="23">Nested Descendant</tspan>
-</text>
-<text x="0" y="371.53" fill="#1a1a2e" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="19" font-weight="600">
-<tspan x="0">.book-card &gt; h2</tspan>
-</text>
-<text x="100" y="405.66" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="100">One level down</tspan>
-</text>
-<text x="0" y="532.4" fill="#1a1a2e" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="20" font-weight="600">
-<tspan x="0">.book-card p</tspan>
-</text>
-<text x="240" y="570.66" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="240">Reaches the paragraph at any depth.</tspan>
-</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="415" viewBox="0 0 467 415" role="img" aria-labelledby="title desc">
+<title id="title">Child or Descendant?</title><desc id="desc">The book card directly contains h2 and a summary wrapper. The paragraph is a child of summary and a nested descendant of the book card. Other card content is omitted.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
+<rect width="467" height="415" fill="white"/>
+<text x="233.5" y="35" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1e293b" xml:space="preserve" style="white-space:pre">Child or Descendant?</text>
+<rect x="128" y="68" width="211" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="233.5" y="103" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">.book-card</text>
+<rect x="24" y="190" width="160" height="56" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+<text x="104" y="225" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">h2</text>
+<rect x="250" y="190" width="193" height="56" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="346.5" y="225" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">.summary</text>
+<polyline points="128,96 104,96 104,190" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="339,96 346.5,96 346.5,190" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="233.5" y="164" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Children</text>
+<rect x="276" y="292" width="141" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="346.5" y="325" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">p</text>
+<polyline points="346.5,246 346.5,292" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="130" y="282" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">.book-card &gt; h2</text>
+<text x="233.5" y="387" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Descendant: .book-card p</text>
 </svg>

@@ -9,6 +9,8 @@ summary: Read an asynchronous JSON response and render untrusted text without in
 seo_title: 'JavaScript fetch JSON and safe DOM text | Beginner'
 seo_description: Read an asynchronous JSON response and render untrusted text without interpreting HTML.
 seo_keywords: fetch JSON JavaScript, response.json, textContent
+hints:
+  - "`response.json()` returns a Promise. Use `const notice = await response.json()` to get its object before reading `notice.title`."
 ---
 
 Click Load notice to put a service-style title on the noticeboard. The title contains `<img>` characters on purpose: the page should print them, not create an image. This preview uses `mockFetch`, an explicitly named offline fixture. No request leaves the page.
@@ -32,9 +34,20 @@ async function showNotice() {
 
 The mock constructs a real browser `Response` from a fixed object using `JSON.stringify`. You do not need to write a Promise constructor yet; the fixture supplies that machinery. In the exercise, you will await the response and use the resulting array.
 
-![Two waits between a request and literal DOM text](fetch-response-dom-flow.svg)
+![Two awaited results before literal DOM text](fetch-response-dom-flow.svg)
 
-Run, click Load notice, then change the fixture's title and Run again. The new title should appear only after clicking the button. Restore the fixture before moving on.
+The final box shows the completed preview's literal title. The `<img>` characters do not create an image element.
+
+The workshop planner already has its data in memory. An API (application programming interface) supplies data through a request to an endpoint, a URL handled by a service. A response has metadata such as status plus a body containing the data. Here you practice reading that body before changing the DOM.
+
+Run the starter and click Load notice: the placeholder clears the message instead of showing the response title. The first wait and safe text assignment are supplied; replace the placeholder with the second wait.
+
+## Your Tasks
+
+1. In `script.js`, replace TODO 1 and the placeholder `notice` declaration inside `loadNotice()` with an awaited call to `response.json()`. Store the parsed object in `notice`; keep the supplied text assignment.
+
+
+After the edit, clicking Load notice displays `<img> Community meeting` as text. No image should be created. Run again to restore the initial message.
 
 ## The network version
 

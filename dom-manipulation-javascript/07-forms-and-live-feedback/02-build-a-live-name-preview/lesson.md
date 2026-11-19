@@ -12,6 +12,9 @@ seo_keywords:
 - JavaScript input event patterns
 - live name preview
 - textContent patterns
+hints:
+- 'Assign the supplied `name` to `greeting.textContent` in the nonblank branch.'
+- 'Assign `"friend"` in the blank branch; do not wait for another event.'
 ---
 
 The volunteer introduction has its label, field, and live greeting already. The supplied input listener reads and trims the current name, then separates nonblank and blank input into two branches.

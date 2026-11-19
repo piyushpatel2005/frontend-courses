@@ -3,6 +3,7 @@ title: "Adjust a Ticket Price"
 slug: adjust-ticket-price
 order: 8
 language: javascript
+runtime: pyodide
 lesson_type: coding
 summary: "Adjust a ticket price while keeping its original base unchanged."
 seo_title: Adjust a Ticket Price | JavaScript Coding Exercise
@@ -31,7 +32,10 @@ Run after the charge to see `charged: 29`. Then add the credit update below that
 
 Edit `script.js`, Run to inspect each checkpoint, then Submit to check the completed tasks. The supplied probes do not need rewriting.
 
-![The base stays 24 while a separate ticket-price binding changes to 29.](independent-number-bindings.svg)
+![The Base Stays Unchanged](independent-number-bindings.svg)
+
+This snapshot stops after the charge, before the later credit.
+
 
 ## Your Tasks
 
@@ -40,6 +44,6 @@ Edit `script.js`, Run to inspect each checkpoint, then Submit to check the compl
 3. Log the unchanged `basePrice` as `base: 24`.
 4. Log the adjusted `ticketPrice` as `ticket: 26`.
 
-## Variables and operators complete
+Replace the numbered TODO comments in `script.js`. Use a label and a second `console.log` argument for the last two tasks. The credit and final-price checkpoints depend on the earlier updates; the base-price log does not. Submit checks the output, not the assignment syntax.
 
-You can convert external price text, group charges correctly, and update a price without losing its fixed base. Take the section quiz before moving on to decisions.
+You can now calculate and update numeric values. Next, prepare values for display and handle missing data before moving on to decisions.

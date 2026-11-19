@@ -1,22 +1,16 @@
 ---
 title: "Applying Styles"
-slug: applying-styles
+slug: "applying-styles"
 order: 4
-language: html
-summary: Apply CSS with inline styles, internal style blocks, and external stylesheets.
-seo_title: "Apply CSS to HTML: Inline, Internal, and External Styles | Introduction to HTML"
+language: "html"
+summary: "Apply CSS with inline styles, internal style blocks, and external stylesheets."
+seo_title: "Applying Styles | Introduction to HTML"
 seo_description: "Learn the three ways to apply CSS to HTML: inline styles, internal style blocks, and external stylesheets."
-seo_keywords:
-  - CSS in HTML
-  - inline styles
-  - internal stylesheet
-  - external stylesheet
+seo_keywords: ["CSS in HTML", "inline styles", "internal stylesheet", "external stylesheet"]
 validationRules: []
-hints:
-  - "Inline styles go directly on an element: <p style=\"color: red;\">text</p>"
-  - "The <style> tag lives inside <head> and holds CSS for the whole page."
-  - "An external stylesheet is linked with: <link rel=\"stylesheet\" href=\"style.css\" />"
-  - "External stylesheets are preferred — they separate content from presentation and can be reused."
+hints: ["The `style` attribute affects one element; a `<style>` block belongs in `<head>`.", "Write the shared background rule in `style.css`, not the HTML tab."]
+lesson_type: "coding"
+runtime: "srcdoc"
 ---
 
 The walking-club photos had dimensions, but the rest of the browser’s appearance was its default. This short CSS introduction shows where styling can live. The next course will teach CSS in depth.
@@ -93,7 +87,7 @@ Preview after each change. The heading color should affect only the `<h1>`, the 
 
 Edit `index.html`, press **Run** to inspect your page, then **Submit** to check the tasks. You can submit after each step; later tasks may still be incomplete.
 
-## Your Tasks
+## Exercise
 
 The starter `index.html` already links to `style.css`. Use the HTML tab for steps 1–2 and the CSS tab for step 3:
 
@@ -101,4 +95,4 @@ The starter `index.html` already links to `style.css`. Use the HTML tab for step
 2. Add a `<style>` block in `<head>` that styles `p` — change the `font-size` to at least `16px`.
 3. In `style.css`, add a `body` rule with a visible `background-color` (not transparent or white).
 
-The book-exchange notice now shows why scope matters: a local override, a page rule, and a reusable stylesheet can work together.
+Detailed CSS selectors, layout, and the cascade belong in the next course. Here, focus on where each rule is written.

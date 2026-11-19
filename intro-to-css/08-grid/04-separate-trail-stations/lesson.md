@@ -1,19 +1,23 @@
 ---
-title: "Separate the Trail Station Cards"
+title: Separate the Trail Station Cards
 slug: separate-trail-stations
 order: 4
 language: css
-summary: "`gap` creates space between grid tracks without adding margins to each card."
-seo_title: "Grid Gaps | Introduction to CSS"
-seo_description: "Water, Rest stop, and Finish are already in a two-column grid. They touch because the starter has no gap. Use the event-card demo's spacing technique without changing the track definition or adding card margins."
-seo_keywords: [CSS, exercise-grid-gaps, layout, CSS exercise]
+summary: '`gap` creates space between grid tracks without adding margins to each card.'
+seo_title: Separate the Trail Station Cards | Introduction to CSS
+seo_description: '`gap` creates space between grid tracks without adding margins to
+  each card.'
+seo_keywords:
+- CSS
+- separate the trail station cards
 lesson_type: coding
 hints:
-  - "Use the demo as a reference, but write the rules yourself."
-  - "Run Preview before Submit to inspect the visible result."
+- '`gap: 1rem` sets both `row-gap` and `column-gap`.'
+- Run Preview before Submit to inspect the visible result.
+runtime: srcdoc
 ---
 
-Water, Rest stop, and Finish are already in a two-column grid. They touch because the starter has no gap. Use the event-card demo's spacing technique without changing the track definition or adding card margins.
+Water, Rest stop, and Finish are already in a two-column grid. They touch because the starter has no gap. Apply the preceding grid-gap technique without changing the track definition or adding card margins.
 
 ## Your Tasks
 

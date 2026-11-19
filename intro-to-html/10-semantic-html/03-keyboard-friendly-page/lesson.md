@@ -1,21 +1,14 @@
 ---
 title: "Keyboard Friendly Page"
-slug: keyboard-friendly-page
+slug: "keyboard-friendly-page"
 order: 3
-language: html
-lesson_type: coding
-runtime: srcdoc
-summary: Add a skip link, a focusable main destination, purposeful link text, and
-  an empty text alternative for a decorative flourish.
-seo_title: A keyboard-friendly page | Introduction to HTML
-seo_description: Add a skip link, a focusable main destination, purposeful link text,
-  and an empty text alternative for a decorative flourish.
-seo_keywords:
-- HTML keyboard accessibility
-- HTML skip link
-- decorative alt
-- link text
-- tabindex
+language: "html"
+lesson_type: "coding"
+runtime: "srcdoc"
+summary: "Add a skip link, a focusable main destination, purposeful link text, and an empty text alternative for a decorative flourish."
+seo_title: "Keyboard Friendly Page | Introduction to HTML"
+seo_description: "Add a skip link, a focusable main destination, purposeful link text, and an empty text alternative for a decorative flourish."
+seo_keywords: ["HTML keyboard accessibility", "HTML skip link", "decorative alt", "link text", "tabindex"]
 ---
 
 The garden answers already open with native `<details>` controls. A visitor should also be able to move through a page without a mouse. Reuse native links and headings, then give keyboard users a shortcut past repeated navigation.
@@ -42,13 +35,13 @@ A label such as “Read the walking route” tells visitors what to expect. “H
 
 The starter in `index.html` contains a walking-club page with navigation, a main region, and a route section. Its supplied line image is only a decorative flourish; the nearby heading already carries the meaning. Give that image `alt=""` so it does not add a useless announcement. This differs from the meaningful photos you described earlier: never hide information by marking it decorative.
 
-## Your Tasks
+## Exercise
 
 1. Before the page header, add a link labeled `Skip to main content` with `href="#main-content"`.
 2. Give the supplied `<main>` the unique `id="main-content"` and `tabindex="-1"`.
 3. Set the decorative flourish image’s `alt` attribute to an empty string, `alt=""`; keep its supplied source.
-4. Replace `Here` in the supplied route link with descriptive text that includes `route`.
+4. Replace `Here` in the supplied route link with descriptive text of at least two words that includes `route`.
 
 Run to inspect the reading order, then Submit to check the markup. Use Tab inside the preview to reach the first link and then the route link; you should see where focus is. The embedded preview can resolve fragment links against the enclosing course URL, so a correct `href` and target may not jump as a standalone page would. Do not follow a link out of the lesson to test it. On a standalone page, activate the skip link and check that focus reaches main before continuing with Tab.
 
-The next project brings these content and accessibility decisions together in a resume. CSS comes afterward and should preserve this usable source order.
+The next lessons add meaning to dates, highlighted phrases, and captioned images. Keep this useful reading order as you add content.

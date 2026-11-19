@@ -1,0 +1,8 @@
+{
+  "blocks": [
+    {
+      "index": 0,
+      "expected_output": "18\nundefined\n4, 18, 12, 25"
+    }
+  ]
+}

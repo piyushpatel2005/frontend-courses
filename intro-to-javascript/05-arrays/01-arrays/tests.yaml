@@ -1,8 +1,3 @@
-{
-  "blocks": [
-    {
-      "index": 0,
-      "expected_output": "Harbor\n3\nLibrary"
-    }
-  ]
-}
+blocks:
+  - index: 0
+    expected_output: "true\ntrue\nfalse\nfalse"

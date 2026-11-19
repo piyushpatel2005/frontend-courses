@@ -6,8 +6,10 @@ window.mockFetch = async function mockFetch(url) {
   });
 };
 
-document.querySelector("#load-notice").addEventListener("click", async () => {
+async function loadNotice() {
   const response = await mockFetch("/api/notice");
-  const notice = await response.json();
+  // TODO 1: Replace the placeholder by awaiting the JSON body.
+  const notice = { title: "" };
   document.querySelector("#notice").textContent = notice.title;
-});
+}
+document.querySelector("#load-notice").addEventListener("click", loadNotice);

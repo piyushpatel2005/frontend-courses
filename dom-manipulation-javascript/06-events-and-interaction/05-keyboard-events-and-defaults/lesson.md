@@ -13,6 +13,8 @@ seo_keywords:
 - keydown
 - preventDefault form
 - accessible keyboard behavior
+hints:
+- 'Call `event.preventDefault()` after the supplied non-Enter guard.'
 ---
 
 The trail finder searches locally. It must not navigate away when someone presses Enter or activates Search. This example demonstrates a field-specific shortcut; an ordinary form usually needs only its submit handler.
@@ -31,6 +33,8 @@ The field's `.value` is its current string, not its `textContent`. `.trim()` ret
 
 The form also has a `submit` listener. Its `preventDefault()` blocks navigation for Search-button activation. The field's Enter listener cancels implicit submission before calling the same display function, so that path should run only once.
 
-## Try the preview
+## Your Tasks
 
-Run, type Pine trail, and press Enter. Tab should still move focus to Search; pressing Space there should search through the form's submit path. Try a different term with the mouse. No real search or network request is made.
+1. In the field's `keydown` callback in `script.js`, cancel Enter's default action after the supplied guard. Leave other keys uncanceled.
+
+The key comparison, result function, and form listener are supplied. The unfinished starter can still show a result, but Enter can also trigger the form path. Your edit makes the field shortcut cancel that second action. Run, type Pine trail, and press Enter. Tab should still move focus to Search; pressing Space there should search through the form's submit path. Try a different term with the mouse. No real search or network request is made.

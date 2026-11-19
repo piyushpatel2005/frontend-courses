@@ -1,38 +1,42 @@
 ---
-title: "Array Search Slice"
+title: Copy an array range with slice
 slug: array-search-slice
 order: 5
 language: javascript
+runtime: pyodide
 lesson_type: coding
 validationRules: []
 hints:
-  - "Use slice(1, 4) to get the middle three values from a five-item array."
-  - "Use concat() to join the sliced array with [10, 11]."
-summary: "A schedule may need a short middle segment followed by extra entries. `slice(start, end)` copies a range: it includes the start index and stops before the end index."
-seo_title: Array Slice and Concat | Introduction to JavaScript
-seo_description: "A schedule may need a short middle segment followed by extra entries. `slice(start, end)` copies a range: it includes the start index and stops before the end index."
-seo_keywords: javascript, array slice, array concat, beginner javascript
+  - "`slice(1, 4)` includes indices `1`, `2`, and `3`."
+  - "Call `slice()` with no arguments to copy the whole array."
+summary: "Use slice to copy part or all of an array without changing its source."
+seo_title: "Copy array ranges with slice | Introduction to JavaScript"
+seo_description: "Practice JavaScript Array.slice with an exclusive end index and a whole-array copy that can be changed independently."
+seo_keywords: javascript, slice, array copy, exclusive end index
 ---
 
-
-A schedule may need a short middle segment followed by extra entries. `slice(start, end)` copies a range: it includes the start index and stops before the end index.
+`pop` changes the original array. When you want a selection without removing anything, use `slice(start, end)`. It returns a new array, including the start index but stopping before the end index.
 
 ```javascript run
-const temperatures = [12, 14, 15, 17, 16, 13, 11];
+const temperatures = [12, 14, 15, 17, 16, 13];
 const warmStretch = temperatures.slice(2, 5);
-const extended = warmStretch.concat([18, 19]);
-console.log(JSON.stringify(warmStretch));
-console.log(JSON.stringify(extended));
-console.log(JSON.stringify(temperatures));
+console.log(warmStretch.join(","));
+console.log(temperatures.join(","));
 ```
 
-Run the block. Indices 2, 3, and 4 give `[15,17,16]`; index 5 is excluded. `concat()` returns a new array with the additional values. Neither operation changes its source.
+Indices `2`, `3`, and `4` give `15,17,16`. Index `5` is excluded. The source still has every original item. The supplied `join(",")` calls format each array as comma-separated text.
 
-Calling `slice()` with no arguments copies the whole array. It is a **shallow copy**: it creates a new outer array, but any nested arrays remain shared. That distinction will matter when you work with pairs later. For these number lists, a copy gives you independent positions to replace.
+Calling `slice()` without arguments copies the whole array. This differs from `const copy = original`, which makes a second name for the same array. With `slice()`, popping an item from the copy does not remove it from the source.
+
+![Shared Array or New Array?](shared-array-copy.svg)
+
+This separate three-number example compares `alias = original` with `copy = original.slice()`. Both names at the top refer to one array; the lower array is a new allocation.
+
+This is a **shallow copy**: the outer array is new, but `slice` does not make independent copies of arrays stored inside it. You will inspect nested arrays later. Here every item is a number.
 
 ## Your Tasks
 
-1. Set `middleNumbers` to `baseNumbers.slice(1, 4)` to copy `[2,3,4]` without changing `baseNumbers`.
-2. Set `combinedNumbers` to `middleNumbers.concat([10, 11])`, preserving the middle array.
+1. Replace `middleNumbers`' empty array with a slice of `baseNumbers` containing indices `1` through `3` (`2,3,4`). Leave the source unchanged.
+2. Replace `copiedNumbers`' empty array with a full slice of `baseNumbers`. The supplied probe removes its last item and checks that `baseNumbers` still has all five values.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+Edit only the marked declarations in `script.js`. These tasks both use the supplied source and do not depend on each other's result. Run after each change, then Submit.

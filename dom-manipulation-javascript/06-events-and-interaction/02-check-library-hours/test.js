@@ -21,5 +21,8 @@ test("Button activation, not setup, updates the hours", () => withPreviewLayout(
     assert.equal(hours.textContent, "Hours not checked", "Listen on the button, not the whole page");
     document.querySelector("#hours-button").click();
     assert.equal(hours.textContent, "Open until 6 pm");
+    hours.textContent = "Check again";
+    document.querySelector("#hours-button").click();
+    assert.equal(hours.textContent, "Open until 6 pm", "Keep the listener for later activations");
   } finally { hours.textContent = saved; }
 }));

@@ -1,33 +1,41 @@
 ---
-title: "Select All Matches"
+title: "Select all matching elements"
 slug: select-all-matches
 order: 1
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Find all matching stalls and use a callback to label each one.
-seo_title: Find every match with querySelectorAll | Beginner JavaScript DOM
-seo_description: Find all matching stalls and use a callback to label each one.
+summary: "Use querySelectorAll to return a static NodeList of every matching element."
+seo_title: "Select all matches with querySelectorAll | JavaScript DOM"
+seo_description: "Read the length and entries of a NodeList returned by querySelectorAll, including an empty result and static membership."
 seo_keywords:
-- JavaScript DOM
-- querySelectorAll
-- NodeList
-- forEach
+  - querySelectorAll
+  - static NodeList
+  - DOM selection
+hints:
+  - "Return `document.querySelectorAll(selector)` from `findAll(selector)`."
 ---
 
-The market board has three stalls. `querySelector` would find only the first one; `querySelectorAll(".stall")` collects every matching element in document order.
+`querySelector()` returns one element or `null`. To select every matching element, use `document.querySelectorAll()` with a CSS selector string instead.
 
-Its result is a NodeList, a list of nodes rather than one element. A NodeList is not an Array: it has `forEach`, but not Array methods such as `map` or `filter`. Use `Array.from(stalls)` first when you need those methods. Use `forEach` to work on each match:
+Its result is a **NodeList**, an ordered collection of nodes. This method's list contains the matching elements in document order. You can read its `length` and use an index, much as you do with an array:
 
 ```javascript
-const stalls = document.querySelectorAll(".stall");
-stalls.forEach((stall) => {
-  stall.textContent += " — open";
-});
+const notes = document.querySelectorAll(".note");
+console.log(notes.length);
+console.log(notes[0]);
 ```
 
-`(stall) => { ... }` is an arrow function. Here it is a **callback**: a function you give to `forEach`, which calls it once for each element. On each call, the `stall` parameter receives the next element. The name is yours to choose; it is not another selector. `+=` reads the existing text and adds the suffix.
+If the page has three matching notes, the length is three and index `0` holds the first element. With no matches, the result is an empty NodeList, not `null`; its length is zero and index `0` is `undefined`.
 
-Run the preview and check all three labels. Add a fourth `.stall` paragraph in `index.html`, then Run again. It receives the label too. Remove your extra paragraph afterward.
+A NodeList is not an Array. It supports `forEach`, which you will use next, but does not provide array methods such as `map` or `filter` directly.
 
-This NodeList is **static**: its membership records matches at query time. It still refers to real elements, so changing their text changes the page. Elements added after the query do not join that earlier list. A query with no matches returns an empty NodeList; `forEach` then calls the callback zero times. Later in this section you will compare this with a live collection.
+## A list captured at query time
+
+The NodeList from `querySelectorAll()` is **static**: adding a matching element later does not add it to an earlier list. Running the query again produces a new list including the new match. The entries still refer to live elements, so changing a selected element changes the page.
+
+The supplied market page has three `.stall` paragraphs. Complete `findAll(selector)`, then Run to inspect the count for `.stall` and the empty result for `.missing`. No text changes yet; this task is about finding the collection.
+
+## Your task
+
+1. Return `document.querySelectorAll(selector)` from `findAll(selector)`, using its supplied selector rather than a fixed one.

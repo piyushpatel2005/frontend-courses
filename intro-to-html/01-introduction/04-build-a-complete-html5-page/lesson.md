@@ -1,38 +1,37 @@
 ---
 title: "Build a Complete HTML5 Page"
-slug: build-a-complete-html5-page
+slug: "build-a-complete-html5-page"
 order: 4
-language: html
-summary: Rebuild a complete HTML5 mission profile using the document structure from the preceding demo.
+language: "html"
+lesson_type: "coding"
+summary: "Add a document title, visible content, and a descriptive source comment."
 seo_title: "Build a Complete HTML5 Page | Introduction to HTML"
-seo_description: Practice a document title, body heading, paragraph, and source-only comment in a supplied HTML5 page.
-seo_keywords:
-  - HTML5 exercise
-  - HTML doctype
-  - HTML head
-  - HTML body
-  - HTML comment
-lesson_type: coding
-validationRules: []
-hints:
-  - "Keep `<!DOCTYPE html>` as the first line."
-  - "The `title` goes inside `<head>`; visible content belongs inside `<body>`."
-  - "A comment starts with `<!--` and ends with `-->`."
+seo_description: "Add a document title, visible content, and a descriptive source comment."
+seo_keywords: ["HTML", "build a complete html5 page", "HTML practice"]
+hints: ["Put `<title>` in `<head>` and visible elements in `<body>`.", "A source comment starts with `<!--` and ends with `-->`; write your own note rather than leaving a TODO marker."]
+runtime: "srcdoc"
 ---
 
-Give one Meridian crew member a profile. The previous lesson described the crew as a group; this page should name a person and explain their job.
+In the previous lesson, you saw the complete structure of an HTML5 page. In this lesson, you will edit small parts of the code to solidify your understanding.
 
-The doctype, English language attribute, character encoding, head, and body are supplied in `index.html`. Leave that frame in place. Your work is to fill the empty title and body, not to rebuild the supplied tags.
+A source comment starts with `<!--` and ends with `-->`. It explains code without appearing in the preview. Do not put private information in comments. Remember, this is only used for code understanding and browser will ignore your comments when the page is rendered.
 
-## Your Tasks
+```html
+<!-- Opening information -->
+<h1>Library hours</h1>
+```
 
-1. Give the existing `<title>` a non-empty document title.
-2. Add exactly one non-empty `<h1>` inside `<body>` with a crew member's name.
-3. Add a non-empty `<p>` inside `<body>` describing that crew member.
-4. Add a non-empty HTML comment immediately above the `<h1>`.
+Above code will only display the heading.
 
-## Check your page
+## Exercise
 
-Press **Run**. You should see the name and description, but not the comment. Read the title in the source; the embedded preview has no separate tab. Press **Submit** to check your changes.
+Edit `index.html` to complete the following tasks.
 
-You now know where page information and visible content belong. The next module gives that content a clearer outline.
+1. Give the existing `title` a non-empty document title. Again, title will not be visible in the preview.
+2. Add exactly one non-empty `<h1>` inside `<body>` with a heading of your choice. Make sure to include the accompanying closing tag.
+3. Add a non-empty `p` inside `<body>` with a paragraph of text.
+4. Add a non-empty descriptive HTML comment of your own immediately above the `<h1>` inside the body.
+
+## Check Your Page
+
+Press **Run**. You should see the heading and paragraph, but not the comment (comments are only visible in the source). Press **Submit** to check your changes.

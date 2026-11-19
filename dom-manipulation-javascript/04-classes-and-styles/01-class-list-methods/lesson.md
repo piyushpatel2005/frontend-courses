@@ -13,6 +13,8 @@ seo_keywords:
 - classList.add, remove, and contains
 - browser preview
 - classList methods
+hints:
+- 'Use `programme.classList.add("active")`; do not put a dot in the class name.'
 ---
 
 The programme card needs a highlight that can be switched on and off. Keep the styling in CSS and change only the relevant class from JavaScript.
@@ -34,4 +36,10 @@ The selector finds the button. `"click"` names the event. `() => { ... }` define
 
 The completed script has a second listener to clear the class and a status line that reports `contains("active")`. Its template string inserts that boolean as text. The supplied `aria-live="polite"` status lets assistive technology announce updates without interrupting the current announcement.
 
-Run, click Mark, then Clear. The highlight changes, the status changes from true to false, and the original `note` class remains. Change the programme's words in HTML and Run again; the same behavior still works. Restore them afterward. The following exercise supplies the empty callbacks so you can focus on class changes.
+The starter supplies both listeners, the status updates, and Clear. Mark calls `markProgramme()`, which is still empty. Work only inside that function in `script.js`; listener registration is not the task yet. Adding an existing class again has no extra effect, so repeated Mark clicks should keep one highlight and preserve `note`.
+
+## Your Tasks
+
+1. Complete `markProgramme()` so it adds `active` to the programme without removing any existing classes.
+
+Run, click Mark twice, Clear, then Mark again. The status should follow the class each time. Submit checks repeated calls with other classes present.

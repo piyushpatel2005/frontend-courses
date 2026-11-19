@@ -1,12 +1,12 @@
-// Native focus/layout checks need a rendered document, not only parsed markup.
-async function withPreviewLayout(check) {
-  await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
-}
-test("Shows the visitor caption exactly", () => withPreviewLayout(() => {
+test("Display each caption as literal text", () => {
   const caption = document.querySelector("#caption");
-  assert.exists(caption, "Keep the #caption paragraph");
-  assert.equal(caption.textContent, "A sketch of <clouds>", "Write visitorCaption into #caption");
-  assert.equal(caption.children.length, 0, "Do not parse visitor input into HTML elements");
-  assert.equal(caption.innerHTML, "A sketch of &lt;clouds&gt;", "Use textContent to escape the angle brackets");
-}));
+  const original = caption.textContent;
+  try {
+    assert.equal(original, "A sketch of <clouds>");
+    for (const text of ["<strong>Hello</strong>", "A & B", "  Space  ", "", "A sketch of <clouds>"]) {
+      showCaption(text);
+      assert.equal(caption.textContent, text);
+      assert.equal(caption.children.length, 0);
+    }
+  } finally { caption.textContent = original; }
+});

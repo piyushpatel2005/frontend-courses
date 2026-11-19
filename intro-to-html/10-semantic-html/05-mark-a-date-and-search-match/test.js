@@ -7,8 +7,17 @@ test("event date is machine-readable", () => {
 });
 test("only the searched word is highlighted", () => {
   const p = document.querySelector("main > p:nth-of-type(2)");
-  const mark = p?.querySelector("mark");
-  assert.exists(mark, "Highlight the searched word in the second paragraph with <mark>");
-  assert.equal(mark.textContent.trim().toLowerCase(), "books", "Highlight only the word books");
-  assert.equal(p.textContent.includes("Bring your favorite") && p.textContent.includes("to share"), true, "Keep the rest of the sentence readable");
+  const marks = p?.querySelectorAll("mark") || [];
+  assert.equal(marks.length, 1, "Use one mark around books in the result, not the query label");
+  const mark = marks[0];
+  const normalize = text => text.replace(/\s+/g, " ").trim();
+  assert.equal(normalize(mark.textContent), "books", "Highlight only the word books");
+  const before = document.createRange();
+  before.selectNodeContents(p);
+  before.setEndBefore(mark);
+  const after = document.createRange();
+  after.selectNodeContents(p);
+  after.setStartAfter(mark);
+  assert.equal(normalize(before.toString()), 'Result for “books”: Bring your favorite', "Leave the query label unchanged and mark books after Bring your favorite");
+  assert.equal(normalize(after.toString()), "to share.", "Keep the rest of the result sentence after the highlighted word");
 });

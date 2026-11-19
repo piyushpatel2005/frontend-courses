@@ -20,14 +20,8 @@ function searchWorkshop(value) {
   query.dispatchEvent(new Event("input", { bubbles: true }));
 }
 function removeControl(row) {
-  // A supplied fixture makes removal independent of the button-building task.
-  let button = row.querySelector("button.remove-session");
-  if (!button) {
-    button = document.createElement("button");
-    button.type = "button";
-    button.className = "remove-session";
-    row.append(button);
-  }
+  const button = row.querySelector("button.remove-session");
+  assert.exists(button, "Build the Remove button before testing its interaction");
   const nested = document.createElement("span");
   nested.textContent = "Remove fixture";
   button.append(nested);

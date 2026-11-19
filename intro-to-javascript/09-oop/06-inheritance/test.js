@@ -27,5 +27,5 @@ test("Rectangle description", () => {
 });
 
 test("Shape summary", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("mission result: Circle(radius: 5, color: red, area: 78.54) | Rectangle(4\u00d76, color: blue, area: 24)"), true, "Expected checkpoint: mission result: Circle(radius: 5, color: red, area: 78.54) | Rectangle(4\u00d76, color: blue, area: 24)");
+  assert.equal(OUTPUT.split(/\r?\n/).includes("shape result: Circle(radius: 5, color: red, area: 78.54) | Rectangle(4\u00d76, color: blue, area: 24)"), true, "Expected checkpoint: shape result: Circle(radius: 5, color: red, area: 78.54) | Rectangle(4\u00d76, color: blue, area: 24)");
 });

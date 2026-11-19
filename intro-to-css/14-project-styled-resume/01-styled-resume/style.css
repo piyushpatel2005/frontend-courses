@@ -6,7 +6,7 @@ body {
   color: #252422;
 }
 .maker-profile {
-  max-width: 38rem;
+  /* TODO: Step 1: Cap the profile width. */
   box-sizing: border-box;
   margin: auto;
   padding: clamp(1rem, 4vw, 3rem);

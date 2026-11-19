@@ -1,21 +1,26 @@
 ---
-title: "Object Behavior"
+title: "Object methods and their receiver"
 slug: object-behavior
 order: 1
 language: javascript
-lesson_type: interactive
-summary: "The previous section passed data into functions. An object can instead keep related state and operations together. This notebook has a page count and an `addPages` method that changes it."
-seo_title: "A notebook object | Introduction to JavaScript"
-seo_description: "The previous section passed data into functions. An object can instead keep related state and operations together. This notebook has a page count and an `addPages` method that changes it."
-seo_keywords: javascript, oop, object methods, this
+runtime: pyodide
+lesson_type: coding
+summary: "Use an object method and this to update the state of the object receiving a call."
+seo_title: "Object methods and their receiver | Introduction to JavaScript"
+seo_description: "Use an object method and this to update the state of the object receiving a call."
+seo_keywords: javascript, object methods, this, receiver, coding practice
+hints:
+  - "Use `this.litres` inside `addWater(amount)` rather than the outer `tank` variable."
+  - "Update the existing quantity with `+=`; do not replace it with the amount."
 ---
 
-
-The previous section passed data into functions. An object can instead keep related state and operations together. This notebook has a page count and an `addPages` method that changes it.
+The previous section passed data into functions. An object can instead keep related state and operations together. A function stored on an object is a **method**. Inside an object literal, write `methodName(parameters) { ... }` alongside its data properties, separating entries with commas.
 
 In `notebook.addPages(3)`, `notebook` is the receiver: the object before the dot. Inside this regular method, `this` refers to that receiver, so `this.pages` reads and updates its page count. The parameter `count` receives 3. Defining the method does not run it; the call does.
 
 Keep the receiver when calling a method. Taking the method out into a variable and calling it on its own does not preserve the notebook as `this`. An arrow function also does not get its own `this` from a method call; use the method syntax shown here.
+
+This method deliberately changes its receiver. That differs from the pure transformations in the previous section. The object can still be declared with `const`: its properties may change even though the variable keeps the same object.
 
 ```javascript run
 const notebook = {
@@ -28,6 +33,8 @@ notebook.addPages(3);
 console.log(`${notebook.label}: ${notebook.pages}`);
 ```
 
-## What to notice
+Edit the numbered TODO in `script.js`. Keep the supplied probe in place. Run to inspect its results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
-With an argument of 1, the second line would show 5 pages. Next, create a **car** with its own data and method.
+## Your Tasks
+
+1. Complete `tank.addWater(amount)` so each call adds `amount` to the receiver's `litres`. The supplied probe also calls the same method through another object.

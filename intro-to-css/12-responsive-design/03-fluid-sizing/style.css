@@ -1,14 +1,4 @@
+.page-shell { margin: 3rem auto; background: #e0f2fe; font-family: system-ui, sans-serif; }
 .page-shell {
-  width: min(90%, 46rem);
-  margin: 3rem auto;
-  font-family: system-ui, sans-serif;
-}
-.bulletin {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1rem;
-}
-.card {
-  padding: clamp(.75rem, 2vw, 1.5rem);
-  background: #e0f2fe;
+  /* TODO: Step 1: Set width here. */
 }

@@ -1,23 +1,27 @@
+// Supplied validation; leave this helper unchanged.
+function isValidRequest(requested, available) {
+  return Number.isInteger(requested) && requested > 0 && requested <= available;
+}
+
+// TODO 1: Complete reserveSeats(requested, available, callback) using the supplied validator. Report either the specified error and null, or null and the reservation object, exactly once.
 function reserveSeats(requested, available, callback) {
-  if (!Number.isInteger(requested) || requested <= 0 || requested > available) {
-
-// TODO: Step 2: Complete task 2 for new Error("Invalid seat request").
-    return;
-// TODO: Step 1: Complete task 1 for null.
-  }
-
 }
 
-
-// Supplied checkpoints. Do not replace them with fixed answers.
-function probeReservation(requested, available) {
-  const calls = [];
-  reserveSeats(requested, available, (error, result) => {
-    calls.push(`${error instanceof Error ? error.message : error},${result === null ? "null" : `${result?.reserved},${result?.remaining}`}`);
-  });
-  return `${calls.length}: ${calls.join(";")}`;
+// Supplied probe; leave this in place.
+try {
+  console.log("CHECK 1: " + ((() => {
+    const inputs = [[2,5], [5,5], [1,1], [0,5], [-1,5], [1.5,5], [6,5], ["2",5], [NaN,5], [Infinity,5], [1,0]];
+    return inputs.every(([requested, available]) => {
+      const calls = [];
+      reserveSeats(requested, available, (error, result) => calls.push([error, result]));
+      if (calls.length !== 1) return false;
+      const [error, result] = calls[0];
+      if (isValidRequest(requested, available)) {
+        return error === null && result.reserved === requested && result.remaining === available - requested;
+      }
+      return error instanceof Error && error.message === "Invalid seat request" && result === null;
+    });
+  })()));
+} catch (error) {
+  console.log("CHECK 1: pending");
 }
-console.log(`CHECK success: ${probeReservation(2,5)} | ${probeReservation(5,5)}`);
-console.log(`CHECK invalid: ${[0,-1,1.5,6].map(n => probeReservation(n,5)).join(" | ")}`);
-
-// TODO: Step 3: Complete task 3 for reserveSeats(2, 5, callback).

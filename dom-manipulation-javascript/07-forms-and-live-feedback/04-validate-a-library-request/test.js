@@ -35,7 +35,7 @@ test("Blank titles get a useful message", () => withPreviewLayout(() => withRest
   for (const blank of ["", "  "]) {
     status.textContent = "Previous request";
     submitTitle(blank);
-    assert.includes(status.textContent, "Enter a book title");
+    assert.equal(status.textContent, "Enter a book title before requesting a hold.");
   }
 })));
 test("Blank titles expose the invalid field and focus it", () => withPreviewLayout(() => withRestoredState(async () => {
@@ -60,5 +60,5 @@ test("A corrected title loses its invalid state", () => withPreviewLayout(() => 
   const book = document.querySelector("#book");
   book.setAttribute("aria-invalid", "true");
   submitTitle("River Atlas");
-  assert.notEqual(book.getAttribute("aria-invalid"), "true");
+  assert.equal(book.getAttribute("aria-invalid"), null, "Remove the attribute after correction");
 })));

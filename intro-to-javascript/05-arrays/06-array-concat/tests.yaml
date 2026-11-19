@@ -1,0 +1,3 @@
+blocks:
+  - index: 0
+    expected_output: "Harbor,Museum,Library\nHarbor,Museum\nLibrary"

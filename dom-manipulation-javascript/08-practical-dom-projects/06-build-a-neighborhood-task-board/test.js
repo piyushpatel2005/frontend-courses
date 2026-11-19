@@ -1,7 +1,9 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const input=document.querySelector("#task-name"), status=document.querySelector("#task-status"), list=document.querySelector("#tasks");
+  const value=input.value,text=status.textContent,nodes=[...list.childNodes],focus=document.activeElement;
+  try { return await check(); } finally {list.replaceChildren(...nodes);input.value=value;status.textContent=text;focus?.focus();}
 }
 test("blank submit reports the missing title without adding a task", () => withPreviewLayout(async () => {
   await new Promise(resolve => requestAnimationFrame(resolve));
@@ -64,10 +66,12 @@ test("removal announces the clicked task", () => withPreviewLayout(() => withTas
   const status = document.querySelector("#task-status");
   status.textContent = "";
   item.querySelector("strong").click();
+  assert.equal(item.isConnected, false, "Remove the row before announcing its removal");
   assert.includes(status.textContent, "Temporary fixture");
 })));
 test("removal returns focus to the task field", () => withPreviewLayout(() => withTask(item => {
   item.querySelector("button").focus();
   item.querySelector("strong").click();
+  assert.equal(item.isConnected, false, "Remove the row before returning focus");
   assert.equal(document.activeElement, document.querySelector("#task-name"));
 })));

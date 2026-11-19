@@ -1,7 +1,10 @@
 // Native focus/layout checks need a rendered document, not only parsed markup.
 async function withPreviewLayout(check) {
   await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
+  const list = document.querySelector("#alert-list"), nodes = [...list.childNodes];
+  const status = document.querySelector("#alert-status"), message = status.textContent;
+  try { return await check(); }
+  finally { list.replaceChildren(...nodes); status.textContent = message; }
 }
 const $ = selector => document.querySelector(selector);
 const response = data => new Response(JSON.stringify(data), {status: 200});
@@ -40,6 +43,10 @@ test("a network rejection clears old alerts and reports failure", () => withPrev
   window.mockFetch=async()=>{throw new TypeError("Offline test");};
   try {
     $("#alert-list").innerHTML="<li>Old</li>";
+    window.showAlertFailure();
+    assert.equal($("#alert-list").children.length,0, "The failure helper itself clears rows");
+    assert.text($("#alert-status"),"Could not load alerts.");
+    $("#alert-status").textContent = "Before rejection";
     await window.loadAlerts();
     assert.equal($("#alert-list").children.length,0);
     assert.text($("#alert-status"),"Could not load alerts.");

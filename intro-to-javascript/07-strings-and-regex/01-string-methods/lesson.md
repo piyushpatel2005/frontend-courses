@@ -1,41 +1,33 @@
 ---
-title: String Methods
+title: "Change string case"
 slug: string-methods
 order: 1
 language: javascript
+runtime: pyodide
 lesson_type: coding
-validationRules: []
+summary: "Return uppercase or lowercase text without changing the original string."
+seo_title: "Change string case | Introduction to JavaScript"
+seo_description: "Return uppercase or lowercase text without changing the original string."
+seo_keywords: "javascript, change string case, coding practice"
 hints:
-  - "Use toUpperCase() to create the uppercase version."
-  - "Use includes() to check whether the original string contains world."
-summary: "Transform string case and test whether the original text contains a word."
-seo_title: String Methods | Introduction to JavaScript
-seo_description: "Use JavaScript toUpperCase and includes without changing the original string, and read slice boundaries."
-seo_keywords: javascript, string methods, beginner javascript, programming practice
+  - "Return `[text.toUpperCase(), text.toLowerCase()]`."
 ---
 
+Modules let you organize code across files. This section returns to small single-file helpers and examines the text those helpers process.
 
-Prepare an uppercase caption and check whether the original text contains a particular word. String methods return results without changing the original string.
+A string method returns a result; it does not edit the original string. `toUpperCase()` returns uppercase text and `toLowerCase()` returns lowercase text. Both methods take no arguments. Store or return their result when you need it.
+
+The example prints the new text and then the unchanged original. These methods follow Unicode case mappings; not every character has a case, and a conversion need not preserve the original length. The exercise uses ordinary Latin letters, spaces and digits.
 
 ```javascript run
-const trailName = "river loop";
-console.log(trailName.toUpperCase());
-console.log(trailName.includes("loop"));
-console.log(trailName);
+const trail = "River Loop 2";
+console.log(trail.toUpperCase());
+console.log(trail.toLowerCase());
+console.log(trail);
 ```
 
-`toUpperCase()` returns new text. `includes()` returns a boolean and is case-sensitive: `"river loop".includes("Loop")` is false. Store each result if you want to use it again.
-
-## Read positions with slice
-
-![STARLINE positions zero through seven, with slice(1, 5) selecting TARL and excluding position five.](string-slice-positions.svg)
-
-Positions start at `0`. `slice(start, end)` includes the position at `start` and stops before `end`. `"STARLINE".slice(1, 5)` returns `"TARL"`; the original string is unchanged. Indexing, such as `text[0]`, reads one position. These examples use ordinary Latin letters; some emoji and other Unicode characters occupy more than one JavaScript string position.
-
-Edit `script.js`. Replace the placeholder values but keep the two supplied checks. Run to inspect both results, then Submit.
+Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
 
 ## Your Tasks
 
-1. Set `upperPhrase` from `phrase` with `toUpperCase()`.
-2. Set `hasWorld` from `phrase` with `includes("world")`.
-3. Log `HELLO WORLD | true` on a separate line using the computed values.
+1. Complete `caseVersions(text)` to return `[uppercaseText, lowercaseText]` using the two case-conversion methods.

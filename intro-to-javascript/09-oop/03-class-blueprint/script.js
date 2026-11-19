@@ -1,10 +1,10 @@
 class WorkshopPass {
   constructor(holder, entries) {
-    // Give each new pass its own holder and entry count.
+    // TODO 1: Store holder and entries on this instance.
   }
 
   useEntry() {
-    // Decrease this pass's entries, but never below zero.
+    // TODO 2: Decrease this pass's entries, but never below zero.
   }
 
   describe() {
@@ -19,4 +19,6 @@ mina.useEntry();
 mina.useEntry();
 mina.useEntry();
 console.log("after use:", mina.describe(), "|", teo.describe());
-console.log("shared method:", mina.useEntry === teo.useEntry);
+// TODO 3: Compare both instance methods with the prototype function.
+const sharedMethod = false;
+console.log("shared method:", sharedMethod);

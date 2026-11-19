@@ -1,16 +1,14 @@
-// Native focus/layout checks need a rendered document, not only parsed markup.
-async function withPreviewLayout(check) {
-  await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
-}
-test("The external head script uses defer", () => withPreviewLayout(() => {
-  const headScript = document.head.querySelector("#page-script");
-  assert.exists(headScript, "Keep the script.js reference in the document head");
-  assert.equal(headScript.hasAttribute("defer"), true,
-    "Add defer to the external script tag in the head");
-}));
-
-test("The script marks the parsed body ready", () => withPreviewLayout(() => {
-  assert.equal(document.body.dataset.ready, "yes",
-    'Set document.body.dataset.ready to "yes" in script.js');
-}));
+test("Write each supplied ready state", () => {
+  const original = document.body.getAttribute("data-ready");
+  try {
+    for (const value of ["yes", "no", "yes", "no"]) {
+      document.body.removeAttribute("data-ready");
+      setReady(value);
+      assert.equal(document.body.dataset.ready, value);
+      assert.equal(document.body.matches('[data-ready="yes"]'), value === "yes");
+    }
+  } finally {
+    if (original === null) document.body.removeAttribute("data-ready");
+    else document.body.setAttribute("data-ready", original);
+  }
+});

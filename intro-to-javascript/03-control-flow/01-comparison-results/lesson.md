@@ -3,6 +3,7 @@ title: "Comparison Results"
 slug: comparison-results
 order: 1
 language: javascript
+runtime: pyodide
 lesson_type: coding
 summary: Compare values without coercion before choosing a branch.
 seo_title: Comparisons and strict equality | Introduction to JavaScript
@@ -36,7 +37,7 @@ Strict equality keeps a text ID distinct from a numeric ID. The older `==` opera
 
 The supplied values describe a workshop and a scanned count. Check the exact capacity boundary before writing branches.
 
-Edit `script.js`. Leave the supplied probes in place; Run after each change and Submit to check the ordered tasks.
+Edit the temporary boolean values in `script.js`, not the supplied inputs. Leave the supplied probes in place; they use template interpolation from the previous module. Run after each change and Submit to check the ordered tasks. Each comparison is independent. The checks inspect Console output, not the comparison operators in your source.
 
 ## Your Tasks
 

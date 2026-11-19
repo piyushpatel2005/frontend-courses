@@ -1,38 +1,37 @@
 ---
-title: "Copying And Optional Properties"
+title: Copy an object with spread
 slug: copying-and-optional-properties
 order: 4
 language: javascript
 lesson_type: coding
-summary: Copy an object and read optional nested data without treating zero as missing.
-seo_title: Object copies and optional properties | Introduction to JavaScript
-seo_description: Copy an object and read optional nested data without treating zero as missing.
-seo_keywords: [javascript, copying and optional properties, beginner programming]
+runtime: pyodide
+summary: "Create a shallow object copy with spread and override a property without changing the source."
+seo_title: Copy an object with spread | Introduction to JavaScript
+seo_description: "Create a shallow object copy with spread and override a property without changing the source."
+seo_keywords: javascript, object spread, shallow copy, object identity
 hints:
-  - Complete one numbered change and inspect its supplied checkpoint before moving on.
+  - "Spread `source` into a new object before writing `label: label`."
+  - "Later properties replace earlier ones, so put the new `label` after `...source`."
 ---
 
-
-You can read and update a record. Before editing one for a new purpose, decide whether the old record should change too. Assignment shares the same object; object spread creates a new outer object.
+Updating a property changes the original object. To prepare a revised record while keeping the original, create a new object and copy its properties. Object spread uses `...` inside an object literal.
 
 ```javascript run
 const original = { title: "Atlas", details: { shelf: "A2" } };
 const revised = { ...original, title: "Field Atlas" };
 console.log(original.title, revised.title);
+console.log(original === revised);
 console.log(original.details === revised.details);
-console.log(original.publisher?.city ?? "City unknown");
 ```
 
-In `{ ...original, title: "Field Atlas" }`, spread copies the original's own enumerable properties, then the later `title` replaces that property in the new object. The old title stays unchanged. This is a **shallow** copy: the nested `details` object is still shared. To change its shelf independently, also copy it, for example `{ ...original, details: { ...original.details, shelf: "B3" } }`.
+`...original` copies its own enumerable properties into the new object. These include the ordinary properties created by the object literals in this lesson. The later `title` replaces the copied title in the new object. Reversing the order to `{ title: "Field Atlas", ...original }` would let the original title win.
 
-`record.contact?.city` stops and produces `undefined` when `contact` is `null` or `undefined`. It does not create the missing contact, validate its shape, or hide other errors. Follow it with `??` when you need a display default. `?.` also supports optional calls, such as `record.notify?.()`; it skips a missing function, but a present non-function still throws.
+Assignment alone, `const revised = original`, would share the original object instead of copying it. Spread creates a new outer object, but nested values remain shared. The example's `details` object belongs to both records: changing `revised.details.shelf` would also change what `original.details.shelf` reads. This is a **shallow copy**, not a recursive copy.
 
-Your source record has a real zero count and no contact. Preserve that zero while supplying a missing-city label.
+For this task, only change a top-level string. Leave nested properties alone.
 
-Edit `script.js`. Leave the supplied probes in place; Run after each change and Submit to check the ordered tasks.
+## Your task
 
-## Your Tasks
+1. Complete `withLabel(source, label)` using object spread. Return a new object containing the source properties, but with its `label` set to the supplied value. Preserve the source, including its original label and any other properties.
 
-1. Set `revised` to `{ ...source, label: "Evening" }`, leaving the source label unchanged.
-2. Set `city` using `source.contact?.city ?? "Unknown"`.
-3. Set `count` using `source.remaining ?? 5` so zero stays zero.
+Replace the temporary return in `script.js`. The supplied probes check properties immediately after the call, then change the returned label to confirm that it is separate. Keep them in place, Run, then Submit. Output tests do not prove that spread was used.

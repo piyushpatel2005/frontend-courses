@@ -28,6 +28,7 @@ test("Mute removes the working Bell listener", () => withPreviewLayout(() => fre
   root.querySelector("#mute").click();
   bell.click(); bell.click();
   assert.equal(root.querySelector("#bell-count").textContent, "Bells: 1");
+  assert.equal(bell.disabled, false, "Remove the listener rather than disabling the button");
 })));
 test("Standard reaches the panel once", () => withPreviewLayout(() => freshWorkshop(root => {
   root.querySelector("#standard").click();

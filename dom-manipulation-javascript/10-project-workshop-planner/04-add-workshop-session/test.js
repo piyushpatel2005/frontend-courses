@@ -8,6 +8,8 @@ function withSessions(check) {
   try { check(); }
   finally {
     window.workshopSessions.splice(0, window.workshopSessions.length, ...saved);
+    document.querySelector("#session-form").reset();
+    document.querySelector("#session-status").textContent = "";
     renderSessions();
   }
 }

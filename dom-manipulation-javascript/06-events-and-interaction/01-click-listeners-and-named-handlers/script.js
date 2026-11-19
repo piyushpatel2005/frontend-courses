@@ -1,4 +1,4 @@
 function showStatus() {
   document.querySelector("#status").textContent = "Trail is open";
 }
-document.querySelector("#check").addEventListener("click", showStatus);
+// TODO 1: Register showStatus for clicks on #check without calling it now.

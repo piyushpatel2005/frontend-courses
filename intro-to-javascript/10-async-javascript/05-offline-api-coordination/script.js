@@ -15,11 +15,12 @@ async function getSeats(eventId) {
 async function getRehearsalSummary() {
   try {
     const event = await getEvent();
-    const [acts, seats] = await Promise.all([getActs(event.id), getSeats(event.id)]);
+    // TODO: Step 1 - await both independent lookups together.
+    const [acts, seats] = [[], []];
     return { title: event.title, actCount: acts.length, seatCount: seats.length };
   } catch {
     return { title: "Unavailable", actCount: 0, seatCount: 0 };
   }
 }
-getRehearsalSummary().then(data =>
+globalThis.initialSummary = getRehearsalSummary().then(data =>
   console.log(`${data.title} | acts: ${data.actCount} | seats: ${data.seatCount}`));

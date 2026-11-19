@@ -38,7 +38,15 @@ function atLayoutWidths(element, check) {
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
-test('Make the first card span both columns.', () => {
+async function waitForLayout() {
+  const deadline = performance.now() + 1500;
+  while (!(innerWidth > 0 && document.body.getBoundingClientRect().height > 0)) {
+    assert.equal(performance.now() < deadline, true, 'The preview must finish layout before checking placement.');
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+}
+test('Make the first card span both columns.', async () => {
+  await waitForLayout();
   const grid = document.querySelector('.feature-grid'), first = grid.firstElementChild;
   const style = getComputedStyle(first);
   assert.equal(declarations(first, 'grid-column-start').includes('1') && declarations(first, 'grid-column-end').includes('-1'), true, 'Place the first card from column line 1 to -1.');

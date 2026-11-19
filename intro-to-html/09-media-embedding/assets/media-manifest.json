@@ -1,0 +1,30 @@
+{
+  "moving-square.mp4": {
+    "bytes": 12628,
+    "sha256": "9daeb7355679fed8824523be3177a352a0d988f5dc46dd350a651c5a08ad7006"
+  },
+  "moving-square.webm": {
+    "bytes": 10122,
+    "sha256": "b6f45cadb9a1592afc15c7b24026446fbfe8a97e066617903f87873c1670ac90"
+  },
+  "tones.mp3": {
+    "bytes": 12537,
+    "sha256": "60fc5797344de020ddfcbb22093c6f56772f4544b5b47ed09cfbf5356051ac1f"
+  },
+  "tones.ogg": {
+    "bytes": 5588,
+    "sha256": "5f496c3f71cd547ad7873d6c53b3eded2884f3494587be3e50ffa9e020611ef2"
+  },
+  "tones.wav": {
+    "bytes": 128078,
+    "sha256": "2f472214bb99d9ecbb8230b4f3cae5bfcea41666ac95c67b05d4b4156d3de9d5"
+  },
+  "../03-video-captions-poster/moving-square-poster.png": {
+    "bytes": 686,
+    "sha256": "dc5e8be63e00286d0c67dd5b433554852ae128a77ae4e9189aa9e3afa5e4ad96"
+  },
+  "moving-square-en.vtt": {
+    "bytes": 166,
+    "sha256": "bf15e7d6bff919c5fdbf62379986c4ddda6b9df74d6ca30230660522a126e255"
+  }
+}

@@ -1,41 +1,41 @@
 ---
-title: Type Checking
+title: "Inspect a Value with typeof"
 slug: type-checking
 order: 4
 language: javascript
 lesson_type: coding
+runtime: pyodide
 validationRules: []
 hints:
-  - "Use typeof for primitive values like strings."
-  - "Use Array.isArray() when you specifically want to detect an array."
-summary: "Use typeof and Array.isArray to distinguish a primitive value from a list."
-seo_title: Type Checking | Introduction to JavaScript
-seo_description: "Use typeof and Array.isArray to distinguish a primitive value from a list."
-seo_keywords: javascript, type checking, beginner javascript, programming practice
+  - 'Put `typeof` before the supplied variable name: `typeof message`.'
+  - 'Do not quote the whole expression: `"typeof message"` is just text.'
+summary: "Use typeof to read a value's type as a string."
+seo_title: "Check JavaScript Value Types with typeof"
+seo_description: "Use the typeof operator to distinguish strings, numbers, and booleans and store a type label."
+seo_keywords: javascript, typeof, type checking, strings, numbers
 ---
 
+The previous starter printed type labels for you. Now you will produce a label yourself with `typeof`.
 
-An incoming value might be a single label or an entire list. Check what it is before treating it as either.
-
-`typeof` reports `"object"` for an array, so it cannot distinguish an array from other objects. An array is an ordered list written with square brackets, such as `[1, 2, 3]`. Use `typeof` for primitive values and `Array.isArray()` when you need to recognize a list; the Arrays module will explore lists in depth.
-
-`typeof` is an operator: write it before a value without quoting the value's name. `Array.isArray(...)` is a built-in function: put the value you want to inspect between its parentheses. It returns a boolean, not the word `"array"`.
-
-Read the two example outputs as separate answers: the status is a string, and the route is an array. The exercise checks different values using those same two tools.
-
-## Example
+An **operator** performs an operation on a value. Write `typeof` before the value or variable you want to inspect. The result is a string naming its type.
 
 ```javascript run
-const status = "queued";
-const route = ["map", "compass"];
-console.log(typeof status);
-console.log(Array.isArray(route));
+const quantity = 6;
+const quantityType = typeof quantity;
+console.log(quantityType);
+console.log(typeof "6");
 ```
 
-Edit `script.js`, Run to inspect each checkpoint, then Submit to check the completed tasks. The supplied probes do not need rewriting.
+The first log reads the type of the number stored in `quantity`. The second checks quoted digits, which are text. Change `quantity` to `false`, predict its type label, and Run again.
 
-## Your Task
+An **expression** is code that produces a value. `typeof quantity` is an expression, and its result can be stored after `=` just like a literal string. Do not quote the expression itself: `"typeof quantity"` would store those words without inspecting anything.
 
-1. Set `messageType` to `typeof "hello"`; the provided probe will log `messageType: string`.
-2. Set `isList` with `Array.isArray([1, 2, 3])`; the provided probe will log `isList: true`.
-3. Log `string | true` on a separate line using the two results.
+For the types you have used so far, `typeof` produces `"string"`, `"number"`, or `"boolean"`. Later you will meet values for which it gives a less specific answer; it is not a complete description of every kind of data.
+
+## Your task
+
+`message` is supplied in `script.js`. Replace the empty placeholder assigned to `messageType`, and keep the log unchanged.
+
+1. Set `messageType` to `typeof message` so the Console prints `string`.
+
+After passing, try changing the supplied message to a number and Run. The type label should change without editing your expression. Restore the original message before Submit.

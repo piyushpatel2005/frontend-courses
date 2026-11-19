@@ -1,12 +1,19 @@
-// Native focus/layout checks need a rendered document, not only parsed markup.
-async function withPreviewLayout(check) {
-  await new Promise(resolve => requestAnimationFrame(resolve));
-  return await check();
-}
-test("Every trail stop gets its marked label", () => withPreviewLayout(() => {
-  const stops = [...document.querySelectorAll(".stop")];
-  assert.equal(stops.length, 3, "Keep all three trail stops");
-  assert.equal(stops.map((stop) => stop.textContent.trim()).join("|"),
-    "Old mill — marked|Stone crossing — marked|Lookout — marked",
-    "Append — marked to every stop, not only the first");
-}));
+test("Append a suffix to every supplied stop", () => {
+  const visible = document.querySelectorAll(".stop");
+  assert.equal(visible[0].textContent, "Old mill — marked");
+  assert.equal(visible[1].textContent, "Stone crossing — marked");
+  assert.equal(visible[2].textContent, "Lookout — marked");
+  for (const count of [0, 1, 4]) {
+    const fixture = document.createElement("div");
+    for (let i = 0; i < count; i += 1) {
+      const p = document.createElement("p");
+      p.textContent = `Place ${i}`;
+      fixture.append(p);
+    }
+    const stops = fixture.querySelectorAll("p");
+    markStops(stops);
+    stops.forEach((stop, i) => assert.equal(stop.textContent, `Place ${i} — marked`));
+    markStops(stops);
+    stops.forEach((stop, i) => assert.equal(stop.textContent, `Place ${i} — marked — marked`));
+  }
+});

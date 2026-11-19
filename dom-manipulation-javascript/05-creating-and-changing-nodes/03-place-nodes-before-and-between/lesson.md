@@ -12,6 +12,8 @@ seo_keywords:
 - DOM prepend
 - insertBefore example
 - node placement
+hints:
+- 'Call `parent.insertBefore(node, anchor)`; the parent owns the insertion method.'
 ---
 
 The trail board needs an urgent notice first and a reminder before Sunday's walk. You already know how to create a labeled element; now choose where it belongs.
@@ -29,10 +31,12 @@ board.insertBefore(
 
 Like `append`, these methods move an existing node rather than copying it. They also preserve the surrounding items.
 
-![The parent inserts a new item before an existing child.](node-placement-map.svg)
+![Final child order after insertBefore](node-placement-map.svg)
 
-## Try the preview
+In this completed preview, the supplied `prepend` puts the urgent notice first. The reminder is inserted before the existing `#sunday` child.
 
-Run the finished script. Read the list from top to bottom: Bridge inspection today, Saturday walk, Bring water, Sunday walk.
+## Your Tasks
 
-Change the reminder's reference from `#sunday` to `#saturday`, then run again. Only the reminder's position should change. Restore the reference before ordering the workshop agenda.
+1. Complete `placeBefore(parent, node, anchor)` in `script.js` so it inserts the supplied node before the anchor. When the anchor is `null`, insert at the end.
+
+The urgent item's `prepend` call and both labeled nodes are supplied. Your function chooses the reminder's position; do not create a replacement node inside it. Run after your edit: the order should be Bridge inspection today, Saturday walk, Bring water, Sunday walk. Change the call's anchor to `#saturday`, then to `null`, and observe the new positions. Restore `#sunday` before Submit.

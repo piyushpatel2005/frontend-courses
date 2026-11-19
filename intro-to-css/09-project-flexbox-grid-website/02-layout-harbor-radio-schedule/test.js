@@ -57,7 +57,15 @@ test("Set .schedule-head display to flex in its normal rule.", () => {
   applied('.schedule-head','display','flex');
 });
 
-test("Set .show-grid grid-template-columns to repeat(3, 1fr) in its normal rule.", () => {
+async function waitForLayout() {
+ const deadline=performance.now()+1500;
+ while(!(innerWidth>0&&document.body.getBoundingClientRect().height>0)){
+  assert.equal(performance.now()<deadline,true,'The preview must finish layout before checking columns.');
+  await new Promise(resolve=>setTimeout(resolve,20));
+ }
+}
+test("Set .show-grid grid-template-columns to repeat(3, 1fr) in its normal rule.", async () => {
+  await waitForLayout();
   assert.equal(normalizedValue("grid-template-columns", declaration(".show-grid", "grid-template-columns", null)), normalizedValue("grid-template-columns", "repeat(3, 1fr)"), "Set .show-grid grid-template-columns to repeat(3, 1fr) in its normal rule.");
 
   withWidth(document.querySelector('.show-grid'),()=>{const g=document.querySelector('.show-grid'),a=[...g.children].map(e=>e.getBoundingClientRect());assert.equal(a.every(x=>Math.abs(x.width-a[0].width)<1.5&&Math.abs(x.top-a[0].top)<1.5),true,'Use equal columns in a row.');assert.equal(Math.abs(a[2].right-g.getBoundingClientRect().right)<1.5,true,'Fill the grid width.');});

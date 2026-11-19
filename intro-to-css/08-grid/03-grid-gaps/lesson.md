@@ -1,20 +1,26 @@
 ---
-title: "Grid Gaps"
+title: Gaps between grid tracks
 slug: grid-gaps
 order: 3
 language: css
-summary: "`gap` creates space between grid tracks without adding margins to each card."
-seo_title: "Grid Gaps | Introduction to CSS"
-seo_description: "The `.event-grid` already has two equal columns. Its third card starts the next row. This lets you see both kinds of track spacing at once."
-seo_keywords: [CSS, grid-gaps-demo, layout, beginner CSS]
+runtime: srcdoc
 lesson_type: coding
+summary: Separate rows and columns without adding space around the outside.
+seo_title: Gaps between grid tracks | Introduction to CSS
+seo_description: Separate rows and columns without adding space around the outside.
+seo_keywords:
+- CSS
+- gaps between grid tracks
 hints:
-  - "Open style.css and change one declaration at a time."
-  - "Run Preview after each change; restore the value before the exercise."
+- Edit the numbered `TODO` in `style.css`; keep the supplied setup.
 ---
 
 The `.event-grid` already has two equal columns. Its third card starts the next row. This lets you see both kinds of track spacing at once.
 
 `gap: 1rem` sets both `row-gap` and `column-gap` to 1rem. It leaves space between the rows and between the columns. It does not add space around the outside of the grid or inside the cards; use container padding or card padding for those jobs.
 
-Run Preview. Change the gap to `2rem` in `style.css`, then compare the horizontal and vertical spaces. The grid stays the same overall width, so a wider column gap leaves less width for the columns. The cards do not need individual margins. Restore `1rem` before the exercise.
+## Your Tasks
+
+1. Set `.event-grid` to `gap: 1rem;`.
+
+Use **Run** to inspect your change, then **Submit** to check it.

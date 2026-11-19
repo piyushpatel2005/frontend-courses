@@ -14,6 +14,10 @@ seo_keywords:
 - JavaScript DOM manipulation
 - community directory cards task
 - browser DOM project
+hints:
+- 'Keep `data-name`, `data-skill`, visible labels, and `button.select` together in the new `li`.'
+- 'Read `card.dataset.name` and `card.dataset.skill` into the two detail elements with `textContent`.'
+- 'Clear `selected` on all cards before adding it to `card`.'
 ---
 
 The first directory stage will show three static member cards and a detail panel. The prior tool-shelf demo showed the click-to-detail pattern with *different* data; now make it work for this directory.

@@ -11,8 +11,10 @@ seo_description: Choose a workshop message from its current data attribute.
 seo_keywords:
 - JavaScript DOM
 - dataset and conditional content
-- browser preview
-- JavaScript DOM
+- conditional DOM messages
+hints:
+  - "Assign `\"This session is full.\"` to `sessionMessage.textContent` in the `else` branch."
+  - "Assign `\"Places are available.\"` to `sessionMessage.textContent` in the `open` branch."
 ---
 
 A workshop card stores availability in `data-session-state`. Complete the supplied `updateSessionMessage()` function so its message follows that value.

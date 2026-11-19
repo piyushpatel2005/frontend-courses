@@ -14,28 +14,33 @@ seo_title: "Connect a label module | Introduction to JavaScript"
 seo_description: "Export a named label and import it into a browser entry file."
 seo_keywords: [javascript modules, named exports, relative imports]
 hints:
-  - "Check the relative path from the importing file, including its .js extension."
+  - "Use `export const eventLabel = \"Garden meetup\";`."
+  - "Use `import { eventLabel } from \"./labels.js\";`."
 ---
 
-A community board needs a reusable label for its next gathering. The File Explorer shows separate files: the browser starts at `src/main.js`, which can pull values from another file.
+So far each exercise has kept its working JavaScript in one file. A module lets one file expose values for another file to use. The File Explorer shows the files; the preview starts with `src/main.js`.
 
-![The entry file imports a named value from the local labels file, then writes it into the page.](module-import-flow.svg)
+`export const eventLabel = "..."` creates a named export. `import { eventLabel } from "./labels.js"` brings that name into the importing file. The braces list named exports; they are not object destructuring here. The imported name must match. `./labels.js` is relative to `src/main.js`, not to `index.html`; keep the `.js` extension.
 
-An `export` makes a value available to other modules. An `import` names the value to bring in; `./labels.js` is relative to **main.js**, not to the HTML file. The `.js` extension makes the path explicit. Here is the pattern:
+For comparison, another pair of files could share a location:
 
 ```javascript
-// labels.js
+// places.js
 export const place = "Library";
 // main.js
-import { place } from "./labels.js";
+import { place } from "./places.js";
+console.log(place);
 ```
 
-Open `src/labels.js` in the File Explorer, then `src/main.js`. Run the page after each change. The line below the heading should become **Next: Garden meetup**. If it stays at “Waiting for a label,” check both the export name and import path.
+The starter already exports an empty placeholder so it can compile before you finish. Replace its value, then connect the import in the entry file. The supplied display function writes a string into the page; it is preview scaffolding, not a DOM task. DOM APIs are taught in the later course. Leave that function unchanged.
+
+Run after each change. The first task checks the export independently; the displayed result in task 2 depends on task 1. Submit checks both. Output checks cannot prove the import technique: follow the requested module pattern rather than hardcoding its final text.
+
+![Export, Import, Display](module-import-flow.svg)
+
+The diagram shows the completed exercise connection. The relative path is resolved from `main.js`; displaying the label is supplied scaffolding.
 
 ## Your Tasks
 
-1. Export a named constant `eventLabel` with the text `Garden meetup` from `src/labels.js`.
-2. Import `eventLabel` from `./labels.js` in `src/main.js` and display `Next: Garden meetup` in the `#result` paragraph.
-
-That label can now travel between files without copying its text.
-
+1. In `src/labels.js`, replace the exported `eventLabel` placeholder with `"Garden meetup"`.
+2. In `src/main.js`, import `eventLabel` from `./labels.js` and pass `Next: ${eventLabel}` as a template literal to the supplied `display()` function. This depends on task 1.

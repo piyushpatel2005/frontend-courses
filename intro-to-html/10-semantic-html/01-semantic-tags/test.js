@@ -17,10 +17,6 @@ test("main contains a headed garden update", () => {
   const article = document.querySelector("body > main > article");
   assert.equal(Boolean(text(article?.querySelector(":scope > h2")) && text(article?.querySelector(":scope > p"))), true, "Add a headed article with update text directly inside main");
 });
-test("article pairs a readable date with datetime", () => {
-  const time = document.querySelector('main > article time[datetime="2026-08-15"]');
-  assert.equal(text(time), "August 15, 2026", "Use the requested matching visible date and datetime inside the article");
-});
 test("main has a headed related-links aside", () => {
   assert.equal(document.querySelectorAll("aside").length, 1, "Add one aside");
   const aside = document.querySelector("body > main > aside"), article = document.querySelector("body > main > article");

@@ -19,7 +19,7 @@ window.mockFetch = function mockFetch(url, options = {}) {
 
 let districtController;
 async function lookUpDistrict(name) {
-  districtController?.abort();
+  // TODO 1: Abort the previous controller if it exists.
   districtController = new AbortController();
   const signal = districtController.signal;
   document.querySelector("#district-status").textContent = "Loading district…";

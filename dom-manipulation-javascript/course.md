@@ -82,17 +82,17 @@ You only need a desktop browser to begin. The opening lessons show how to open i
 
 Start with the Console orientation. Type the short commands on your own blank practice tab, not on a page containing personal information. Read what changed, then reload to start again. Do not paste unfamiliar code into developer tools or disable a browser's paste warning.
 
-After that, each topic pairs a working demo with an exercise:
+After that, work through the coding lessons in order:
 
-- In a demo, read the relevant parts of `index.html`, `style.css`, and `script.js`. Run the preview and try the suggested small change.
-- In the following exercise, use the same idea with different data. Complete one numbered task, Run to inspect the result, then Submit to check it.
+- A focused guide explains one mechanism and gives you a small edit in a supplied page. Read what already works and which numbered TODO is yours.
+- The following exercise applies that idea with different data or continues a project. Complete one numbered task, Run to inspect the result, then Submit to check it. Each task has a matching result; later tasks sometimes depend on earlier helpers, as the instructions explain.
 - Use the browser Console to investigate values and errors. The course's Console panel displays messages from its preview; it is not the browser's command prompt. When using developer tools with a lesson preview, check which document you are inspecting.
-- Keep earlier working behavior when a project continues into its next exercise. The instructions identify separate demo examples and fresh starts.
+- Keep earlier working behavior when a project continues into its next exercise. Each lesson opens a fresh preview with its own starter; completed project behavior is supplied in the next stage, not copied automatically from your editor. Separate guide examples use different data.
 - Finish each section with its quiz before moving on.
 
 Selectors come before content updates and node creation. A small supplied click-handler example supports the first class toggles; the Events section then explains listeners, bubbling, and keyboard behavior before the form lessons. Projects combine those skills. Finally, the Fetch lessons introduce loading, errors, and outdated results before the dashboard project.
 
-The Fetch exercises use clearly labeled offline services for repeatable practice. You will learn the request/response pattern without depending on a live API or sending form data to a remote service.
+The Fetch exercises use clearly labeled offline fixtures for repeatable practice. Their named fetch-shaped functions return native browser `Response` objects without contacting a live API. The lessons distinguish this from native `fetch`, explain the request and JSON-body waits, then introduce HTTP checks, loading and empty states, query encoding, cancellation, and stale-result guards. Connecting a deployed page to a real service also requires checking that service's data format and cross-origin permissions.
 
 ## Sections
 

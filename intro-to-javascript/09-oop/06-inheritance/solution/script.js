@@ -15,7 +15,7 @@ class Rectangle extends Shape {
 function tryCreate(make) { try { return make(); } catch { return null; } }
 const circle = tryCreate(() => new Circle(5,"red"));
 const rect = tryCreate(() => new Rectangle(4,6,"blue"));
-console.log(`mission result: ${circle.toString()} | ${rect.toString()}`);
+console.log(`shape result: ${circle?.toString()} | ${rect?.toString()}`);
 
 // Supplied checkpoints. Do not replace them with fixed answers.
 console.log(`CHECK color: ${new Shape().color}`);

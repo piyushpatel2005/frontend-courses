@@ -1,56 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 552 905" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">Flex Axes Follow Direction</title>
-<desc id="figure-desc">For the left-to-right English row the main axis is horizontal and cross axis vertical; a column changes the main axis to vertical and cross axis horizontal. Item order stays Map, Snacks, First aid.</desc>
-<defs><marker id="arrow-tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
-<rect x="-16" y="-16" width="552" height="905" fill="#ffffff"/>
-<rect x="0" y="170" width="150" height="85" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-<rect x="165" y="170" width="150" height="85" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-<rect x="330" y="170" width="150" height="85" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-<rect x="155" y="465" width="325" height="85" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-<rect x="155" y="585" width="325" height="85" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-<rect x="155" y="705" width="325" height="85" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-<text x="240" y="40.88" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
-<tspan x="240">Flex Axes Follow Direction</tspan>
-</text>
-<text x="0" y="95.01" fill="#1a1a2e" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="23" font-weight="700">
-<tspan x="0">flex-direction: row</tspan>
-</text>
-<text x="240" y="141.14" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="240">Main axis →</tspan>
-</text>
-<text x="75" y="217.89" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="75">Map</tspan>
-</text>
-<text x="240" y="217.89" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="240">Snacks</tspan>
-</text>
-<text x="405" y="217.89" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="405">First aid</tspan>
-</text>
-<text x="240" y="301.14" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="240">Cross axis ↓</tspan>
-</text>
-<text x="0" y="380.01" fill="#1a1a2e" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="23" font-weight="700">
-<tspan x="0">flex-direction: column</tspan>
-</text>
-<text x="300" y="429.14" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="300">Cross axis →</tspan>
-</text>
-<text x="60" y="594.14" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="60">Main</tspan>
-<tspan x="60" dy="25.3">axis</tspan>
-<tspan x="60" dy="25.3">↓</tspan>
-</text>
-<text x="317.5" y="512.89" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="317.5">Map</tspan>
-</text>
-<text x="317.5" y="632.89" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="317.5">Snacks</tspan>
-</text>
-<text x="317.5" y="752.89" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
-<tspan x="317.5">First aid</tspan>
-</text>
-<text x="240" y="847.4" fill="#1a1a2e" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="240">Same source order. Different axes.</tspan>
-</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="565" viewBox="0 0 467 565" role="img" aria-labelledby="title desc">
+<title id="title">Flex Axes Follow Direction</title><desc id="desc">In left-to-right horizontal writing, row has a horizontal main axis and vertical cross axis; column has a vertical main axis and horizontal cross axis. Item source order is unchanged.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
+<rect width="467" height="565" fill="white"/>
+<text x="233.5" y="35" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1e293b" xml:space="preserve" style="white-space:pre">Flex Axes Follow Direction</text>
+<text x="233.5" y="79" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">flex-direction: row</text>
+<text x="233.5" y="116" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Main →</text>
+<rect x="24" y="136" width="131" height="65" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="89.5" y="177" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Map</text>
+<rect x="168" y="136" width="131" height="65" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="233.5" y="177" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Snacks</text>
+<rect x="312" y="136" width="131" height="65" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="377.5" y="177" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">First aid</text>
+<text x="233.5" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Cross ↓</text>
+<text x="233.5" y="292" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">flex-direction: column</text>
+<text x="289" y="328" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Cross Axis →</text>
+<rect x="188" y="350" width="230" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="303" y="385" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Map</text>
+<rect x="188" y="420" width="230" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="303" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Snacks</text>
+<rect x="188" y="490" width="230" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="303" y="525" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">First aid</text>
+<text x="93" y="426" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Main Axis</text>
+<polyline points="93,445 93,521" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 </svg>

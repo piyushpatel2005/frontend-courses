@@ -5,7 +5,7 @@
 }
 .tool-row {
   display: flex;
-  justify-content: space-between;
+  /* TODO: Step 1: Set .tool-row to justify-content: space-between;. */
   padding: 1rem;
   border: 2px dashed #62a8d8;
 }

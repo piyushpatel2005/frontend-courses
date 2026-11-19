@@ -9,7 +9,7 @@ window.mockFetch = async function mockFetch(url) {
   throw new Error("Unknown mock scenario");
 };
 
-document.querySelector("#check-records").addEventListener("click", async () => {
+async function loadRecords() {
   const status = document.querySelector("#record-status");
   const list = document.querySelector("#record-list");
   status.textContent = "Loading records…";
@@ -17,7 +17,7 @@ document.querySelector("#check-records").addEventListener("click", async () => {
   try {
     const mode = document.querySelector("#scenario").value;
     const response = await mockFetch(`/api/records?mode=${encodeURIComponent(mode)}`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    // TODO 1: Throw an HTTP status error when this response is not OK.
     const records = await response.json();
     status.textContent = records.length ? "Records loaded." : "No records found.";
     for (const title of records) {
@@ -28,4 +28,5 @@ document.querySelector("#check-records").addEventListener("click", async () => {
   } catch (error) {
     status.textContent = `Could not load records: ${error.message}`;
   }
-});
+}
+document.querySelector("#check-records").addEventListener("click", loadRecords);

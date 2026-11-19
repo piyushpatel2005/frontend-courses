@@ -1,25 +1,24 @@
 ---
-title: "Finish the Seed Request Form"
+title: Finish the Seed Request Form
 slug: finish-seed-request-form
 order: 2
 language: css
-summary: Style a clear seed-request form for the Community Garden tool shed.
-seo_title: Community garden request card | Intro to CSS
-seo_description: Learn form controls and focus feedback by building a small, visible CSS interface.
+summary: Review input spacing and visible keyboard focus on a labeled form.
+seo_title: Finish the Seed Request Form | Introduction to CSS
+seo_description: Review input spacing and visible keyboard focus on a labeled form.
 seo_keywords:
-  - CSS
-  - form controls and focus feedback
-  - HTML
-  - beginner CSS
+- CSS
+- finish the seed request form
 lesson_type: coding
 hints:
-  - Keep the stylesheet linked from the document head.
-  - Change one declaration at a time, then use Run Preview to inspect the result.
+- Keep the stylesheet linked from the document head.
+- Change one declaration at a time, then use Run Preview to inspect the result.
+runtime: srcdoc
 ---
 
-The garden's seed-request form already has a visible label, stacked controls, and an email field that fits the card. Add the two missing details in `style.css`; leave the HTML unchanged.
+The supplied seed-request form already has a visible label, stacked controls, and an email field that fits the card. Add the two missing details in `style.css`; leave the HTML unchanged.
 
-The demo used a bottom margin to separate the input from the button. It also used `:focus` to show where typing will go. These are independent changes, so you can check the spacing before adding the outline.
+The preceding form used a bottom margin to separate the input from the button. It also used `:focus` to show where typing will go. These are independent changes, so you can check the spacing before adding the outline.
 
 ## Your Tasks
 

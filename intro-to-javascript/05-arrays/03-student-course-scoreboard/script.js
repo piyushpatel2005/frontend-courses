@@ -1,44 +1,21 @@
-// Step 1
+const scores = [84, 91, 76];
 
-// Complete this step here.
-
-// Supplied probe: leave this in place.
-
-// TODO: Step 1: Create scores containing 84, 91, and 76.
-try {
-  console.log(`Scores: ${JSON.stringify(scores)}`);
-} catch (error) {
-  console.log("Step 1 pending");
+// Supplied from the previous lesson.
+function courseAverage(values) {
+  if (values.length === 0) return null;
+  let total = 0;
+  for (const value of values) total += value;
+  return total / values.length;
 }
 
-// Step 2
-
-// TODO: Step 2: Complete task 2 for courseAverage(values).
-function courseAverage(values) {}
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Averages: ${courseAverage([84,91,76])},${courseAverage([2,4])},${courseAverage([7])}`);
-} catch (error) {
-  console.log("Step 2 pending");
+function topScore(values) {
+  // TODO: Step 1: Return the largest value in this nonempty array.
+  return undefined;
 }
 
-// Step 3
-
-// TODO: Step 3: Implement topScore(values) for a nonempty array.
-function topScore(values) {}
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Tops: ${topScore([3,8,4])},${topScore([-5,-2,-9])},${topScore([7])}`);
-} catch (error) {
-  console.log("Step 3 pending");
-}
-
-// Step 4
-
-// Complete this step here.
-
-// TODO: Step 4: Log Average: 83.66666666666667 | Top: 91 using both helpers with scores.
+// Supplied probes: leave these calls in place.
+console.log(`Average: ${courseAverage(scores)} | Top: ${topScore(scores)}`);
+console.log(`Middle: ${topScore([3, 8, 4])}`);
+console.log(`Negative: ${topScore([-5, -2, -9])}`);
+console.log(`Single: ${topScore([7])}`);
+console.log(`Repeated: ${topScore([4, 4])}`);

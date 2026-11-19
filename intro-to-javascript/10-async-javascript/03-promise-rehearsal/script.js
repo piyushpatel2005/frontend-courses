@@ -7,11 +7,10 @@ function waitForCue(ms, cue) {
     }, ms);
   });
 }
-async function readCue() {
-  const cue = await waitForCue(5, "sound check");
-  return cue.toUpperCase();
+async function readCue(cueText) {
+  // TODO: Step 1 - await the cue, then return its uppercase text.
 }
-readCue()
+readCue("sound check")
   .then(cue => console.log(`Rehearsal: ${cue}`))
   .catch(error => console.log(`Rehearsal failed: ${error.message}`));
 console.log("Rehearsal requested");

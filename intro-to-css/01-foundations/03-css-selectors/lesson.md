@@ -1,31 +1,37 @@
 ---
-title: "CSS Selectors"
+title: Class selectors
 slug: css-selectors
 order: 3
 language: css
-summary: See element, class, and ID selectors target different parts of a museum specimen card.
-seo_title: "CSS Selectors Target Exhibit Details | Introduction to CSS"
-seo_description: See element, class, and ID selectors target different parts of a museum specimen card.
-seo_keywords: [CSS demo, CSS preview, css-selectors-demo]
+runtime: srcdoc
 lesson_type: coding
+summary: Target one group of elements with a reusable CSS class selector.
+seo_title: Class selectors | Introduction to CSS
+seo_description: Target one group of elements with a reusable CSS class selector.
+seo_keywords:
+- CSS
+- class selectors
 hints:
-  - "This completed example is for reading and previewing before the exercise."
+- Start the rule with `.note`, then add braces and the declaration.
 ---
 
-The Moon Jelly card has two paragraphs, but only one is a care note. A selector lets you choose how widely a rule applies. Look at the tags and attributes in `index.html` before opening `style.css`.
+An element selector such as `p` matches every paragraph. Use a **class selector** when only some paragraphs need the same appearance.
 
-```css
-p { line-height: 1.6; }
-.note { background-color: #fff4cc; }
-#specimen-title { color: #7a1fa2; }
+```html
+<p class="note">Keep this label.</p>
+<p>Ordinary text.</p>
 ```
 
-`p` is an element selector: it matches both paragraphs. `line-height` sets the height of each text line. A unitless `1.6` makes it 1.6 times the element's font size, separating the lines in the longer paragraph.
+```css
+.note { color: navy; }
+```
 
-`.note` is a class selector. The dot means “match elements whose class list includes the name note”; the HTML uses `class="note"`, without a dot. Classes can be reused. Here the class rule paints only the care note yellow. Its supplied `padding` adds space around the words inside that background.
+The dot belongs to the CSS selector, not the HTML class name. `.note` matches any element whose class list contains `note`. Several elements can share a class, and an element can have several space-separated class names.
 
-`#specimen-title` is an ID selector. It matches `id="specimen-title"` on the heading. Use an ID for one unique element in a document. The `#` here belongs to a selector; the `#` in the color value introduces a hex color code.
+Your supplied page has two paragraphs with `class="note"` and one without it. Write the whole class rule at the TODO. Both notes should change; the ordinary paragraph should not.
 
-## Try the selection
+## Your Tasks
 
-Run the page. Both paragraphs have the line-height rule, but only the care note is yellow. Change `.note` to `p` in the background rule and Run again: both paragraphs gain that background. Restore `.note` before the Sea Star exercise.
+1. Add a `.note` rule in `style.css` that sets `background-color: #fff4cc;`.
+
+Use **Run** to inspect your change, then **Submit** to check it.

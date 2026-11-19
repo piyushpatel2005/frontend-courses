@@ -1,40 +1,39 @@
 ---
-title: "Your First Code"
+title: "Your First Named Value"
 slug: your-first-code
 order: 2
 language: javascript
 lesson_type: coding
+runtime: pyodide
 validationRules: []
 hints:
-  - "Use a string for firstMessage and arithmetic for divisionResult."
-  - "Put both values into one output line with a separator."
-summary: "Print a named message and a division result in the Console."
-seo_title: Your First JavaScript Code | Introduction to JavaScript
-seo_description: "Print a named message and a division result in the Console."
-seo_keywords: javascript, your first javascript code, beginner javascript, programming practice
+  - 'Replace the empty string after `const firstMessage =` with `"Ada"`.'
+  - 'Keep `console.log(firstMessage)` unchanged: it reads the named value.'
+summary: "Give a string a name with const and print its value."
+seo_title: "Name a JavaScript Value with const"
+seo_description: "Declare a named string with const and learn the difference between printing a name and reading its value."
+seo_keywords: javascript, const, variables, string values
 ---
 
-
-Your first standalone script prints a name and a division result in the Console. There is no page to edit.
-
-Unlike the first lesson's page output, this and the following lessons run just `script.js`. Click Run and look in the Console. `console.log()` prints a line; a quoted value such as `"Ada"` is text, while `100 / 4` computes a number. A backtick-delimited string can insert both values with `${firstMessage}` and `${divisionResult}`.
-
-The quotes around a string are part of the code, not its displayed message. A variable name without quotes reads the value stored under that name. Compare `console.log("trailMarker")`, which prints the name itself, with the example below, which prints its value.
-
-The starter already includes two checkpoint logs. Leave those in place and change the values above them. Your last task adds a new log. A comma between log arguments inserts a space; the `|` separator in the requested line must come from your string.
-
-## Example
+You can print text directly. Giving that text a name lets you refer to it elsewhere without typing the message again.
 
 ```javascript run
-const trailMarker = "Checkpoint Cedar";
-const distancePerGroup = 48 / 6;
-console.log(trailMarker, distancePerGroup);
+const label = "Opening hours";
+console.log(label);
 ```
 
-Submit checks the printed results in these script-only lessons. It cannot prove which calculation produced them, so build each result from the requested variables rather than typing the expected answer as a literal.
+`const` declares a **variable**, a name associated with a value. Here the name is `label`. The `=` supplies its initial value, the string `"Opening hours"`. JavaScript reaches this declaration first, then reads `label` in the next statement.
 
-## Your Task
+The name is not quoted when you read its value. `console.log(label)` prints the stored text; `console.log("label")` prints the word `label`. Try that change in the example, then restore it.
 
-1. Set `firstMessage` to `"Ada"`; the provided probe will log `message: Ada`.
-2. Calculate `divisionResult` as `100 / 4`; the provided probe will log `division: 25`.
-3. Log `Ada | 25` on its own line using both values.
+Use names that describe their values. Names cannot contain spaces, so `firstMessage` joins two words with a capital letter at the start of the second word. JavaScript distinguishes uppercase and lowercase letters: `firstMessage` and `firstmessage` are different names.
+
+A `const` declaration needs an initial value, and you cannot later assign a different value to that same name. You can still edit the source and Run again: each run starts a new program. You will learn how to update a value while a program runs in the variables module.
+
+## Your task
+
+The starter declares `firstMessage` and already prints it. Replace its empty string; leave the supplied print statement in place.
+
+1. In `script.js`, set `firstMessage` to the string `"Ada"` so the supplied statement prints `Ada`.
+
+Submit checks output, not which statements produced it. Practice the declaration rather than replacing the supplied print statement with a hardcoded answer.

@@ -1,18 +1,21 @@
 ---
-title: Pack a Supply List
-slug: pack-a-supply-list
+title: "Pack a Supply List"
+slug: "pack-a-supply-list"
 order: 2
-language: html
-lesson_type: coding
-summary: Build a bulleted list for items without a fixed sequence.
-seo_title: Pack a Supply List | Introduction to HTML
-seo_description: Build a bulleted list for items without a fixed sequence.
-seo_keywords: [HTML unordered list, ul element, li element]
+language: "html"
+lesson_type: "coding"
+summary: "Build a bulleted list for items without a fixed sequence."
+seo_title: "Pack a Supply List | Introduction to HTML"
+seo_description: "Build a bulleted list for items without a fixed sequence."
+seo_keywords: ["HTML unordered list", "ul element", "li element"]
+runtime: "srcdoc"
 ---
 
-The preceding garden example used bullets because packing order did not matter. Add a short supply list under the starter paragraph.
+You added an item to an existing list. Now create the list container as well as its items. Add a short supply list under the starter paragraph.
 
-## Your Tasks
+For example, `<ul><li>Paper</li><li>Pens</li></ul>` holds two items. Your list needs three items of your choice.
+
+## Exercise
 
 1. Add one `<ul>` below the paragraph containing three non-empty `<li>` supply items.
 

@@ -1,41 +1,34 @@
 ---
-title: "Reserve Workshop Seats"
-slug: reserve-workshop-seats
+title: "Validate a seat request"
+slug: "reserve-workshop-seats"
 order: 10
-language: javascript
-lesson_type: coding
-summary: "Use the route demo's error/result contract for workshop seats. A request must be a positive whole number and must not exceed the available seats. `Number.isInteger` distinguishes whole numbers from fractions."
-seo_title: "Seat Reservation Callback Exercise | Introduction to JavaScript"
-seo_description: "Use the route demo's error/result contract for workshop seats. A request must be a positive whole number and must not exceed the available seats. `Number.isInteger` distinguishes whole numbers from fractions."
-seo_keywords: [javascript callbacks exercise, error handling, seat reservation]
-hints:
-  - "Reject non-integers, zero, negative numbers, and requests over the available seats."
-  - "Invoke callback(error, null) on failure and callback(null, result) on success."
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Apply an error-first callback contract to whole-number seat requests and available capacity."
+seo_title: "Validate a seat request | Introduction to JavaScript"
+seo_description: "Apply an error-first callback contract to whole-number seat requests and available capacity."
+seo_keywords: "javascript, validate a seat request, coding practice"
+hints: ["Use `isValidRequest(requested, available)` to choose the callback arguments.", "Return after the error callback so the success callback cannot also run."]
 ---
 
+The item lookup used a missing key to decide between success and failure. A seat request instead has a validation rule: the requested count must be a positive whole number and no greater than the available count.
 
-Use the route demo's error/result contract for workshop seats. A request must be a positive whole number and must not exceed the available seats. `Number.isInteger` distinguishes whole numbers from fractions.
+`Number.isInteger(value)` returns `true` only for a Number value with no fractional part. It does not convert strings: `"2"` is not accepted. It also rejects `NaN` and infinities. The supplied `isValidRequest` helper combines that check with the positive and capacity comparisons. Assume `available` is a nonnegative integer.
 
-`reserveSeats(requested, available, callback)` calls back exactly once, synchronously. Success supplies `null` and `{ reserved: requested, remaining: available - requested }`. Failure supplies `new Error("Invalid seat request")` and `null`. Returning that object from `reserveSeats` is not a substitute: the caller is waiting for a callback invocation.
+Use the error-first contract you just practiced. A valid request reports `null` and `{ reserved: requested, remaining: available - requested }`. An invalid request reports `new Error("Invalid seat request")` and `null`. Make exactly one synchronous call in either case.
 
-The validation condition and early return are supplied; you complete the two callback paths. The supplied probes count calls and try several invalid requests. Keep them while you work; they provide feedback without requiring a new logging change for each branch.
-
-## Worked example
-
-A separate callback receives either an error or a value, once:
+Reserving every available seat is valid and leaves zero. This exercise reports a calculation; it does not keep a shared seat balance between calls. Keep validation separate from reporting, and do not return a result object in place of calling the callback.
 
 ```javascript run
-function checkBadge(id, callback) {
-  if (!id) return callback(new Error("Missing badge"), null);
-  callback(null, { badge: id });
-}
-checkBadge("B7", (error, result) => console.log(error, result.badge));
+console.log(Number.isInteger(2));
+console.log(Number.isInteger(2.5));
+console.log(Number.isInteger("2"));
+console.log(Number.isInteger(Infinity));
 ```
 
-Edit `script.js`, then use **Run** to inspect the supplied checkpoints. Use **Submit** to check your tasks in order. Keep the supplied probes; change only the requested definitions and final logs.
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
 ## Your Tasks
 
-1. Complete the supplied valid-request branch: call back once with `null` and an object containing `reserved` and `remaining`.
-2. Complete the supplied invalid-request branch: call back once with `new Error("Invalid seat request")` and `null`.
-3. Call `reserveSeats(2, 5, callback)` with a callback that logs `Reserved 2 seats; 3 remain` on success.
+1. Complete `reserveSeats(requested, available, callback)` using the supplied validator. Report either the specified error and `null`, or `null` and the reservation object, exactly once.

@@ -12,7 +12,10 @@ seo_keywords:
 - JavaScript DOM
 - element.style, CSS classes, and hidden
 - browser preview
-- JavaScript DOM
+- notice appearance and visibility
+hints:
+- 'Use `communityNotice.style.borderColor` for the single inline color.'
+- 'Use `classList.add("highlight")` for the reusable CSS rules and booleans for `hidden`.'
 ---
 
 Style the plant-swap notice and let visitors dismiss or restore it. The four button callbacks are supplied in `script.js`; fill in one at a time.

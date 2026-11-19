@@ -20,7 +20,7 @@ main {
 .packet {
   width: 100%;
   margin: 24px 0;
-  padding: 20px;
+  /* TODO: Step 1: Add the packet padding. */
   border: 4px solid #3c6e47;
   background: #fff8df;
 }

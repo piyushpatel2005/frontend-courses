@@ -1,35 +1,39 @@
 ---
-title: "Inventory Category Report"
-slug: inventory-category-report
+title: "Group records with an accumulator"
+slug: "inventory-category-report"
 order: 8
-language: javascript
-lesson_type: coding
-summary: Extend the completed inventory project with category counts while preserving its earlier behavior.
-seo_title: Inventory Category Report | Introduction to JavaScript
-seo_description: Reuse completed inventory helpers to produce a category count report without resetting earlier project work.
-seo_keywords: [javascript, cumulative project, object entries, category report]
-hints:
-  - Object.entries(byCategory(items)) supplies each category and its record array.
+language: "javascript"
+runtime: "pyodide"
+lesson_type: "coding"
+summary: "Use reduce with a Map accumulator to group inventory records without changing the input."
+seo_title: "Group records with an accumulator | Introduction to JavaScript"
+seo_description: "Use reduce with a Map accumulator to group inventory records without changing the input."
+seo_keywords: "javascript, group records with an accumulator, coding practice"
+hints: ["Create a group only when `groups.has(item.category)` is false.", "Return `groups` after adding the record to its array."]
 ---
 
+The nested-array exercise needed recursion because its input had branches. A flat inventory needs only one pass. This time, let `reduce` accumulate a collection rather than a number.
 
-Your inventory project already selects stock, orders expensive products, totals value, and groups records by category. This starter retains that completed state. Add a category summary rather than rebuilding the earlier helpers.
+The example builds a `Map` of category counts. The callback receives the same map on every step and must return it for the next step. The initial `new Map()` belongs to this call, so updating it does not change the input records. An empty input returns that empty map.
 
-The grouping helper returns an object whose keys are categories and whose values are arrays of records. `Object.entries()` gives you one `[category, records]` pair at a time. Read `records.length` to count each group; do not add the stock quantities, which answer a different question.
+For your exercise, store an array of records at each key instead of a count. If a category has no group yet, add an empty array with `set`. Then push the current record into the array returned by `get`. Return the map from the callback.
+
+Use the record's `category` string as the exact key. A `Map` keeps first-seen category order and supports keys such as `"constructor"` without colliding with inherited object properties. Every record belongs in a group, including out-of-stock items. Preserve order within each group.
+
+The map and group arrays should be new, but the records inside them are the original objects. This is grouping, not deep copying. You must not alter those records. The supplied `categoryLabels` helper turns groups into a report; your task is only to create the groups.
 
 ```javascript run
-const clubs = { art: ["Ari", "Bea"], music: ["Chen"] };
-const labels = Object.entries(clubs).map(
-  ([club, members]) => `${club}: ${members.length}`
-);
-console.log(labels.join(" | "));
+const items = [{ category: "Art" }, { category: "Music" }, { category: "Art" }];
+const counts = items.reduce((result, item) => {
+  result.set(item.category, (result.get(item.category) ?? 0) + 1);
+  return result;
+}, new Map());
+console.log(counts.get("Art"));
+console.log(counts.get("Music"));
 ```
 
-For your inventory, preserve the category's first-seen order. Each label is `Category: COUNT`. Empty input gives an empty array, and the reporter should still log the prefix `Category totals: ` followed by no labels.
-
-Keep the previous project's code and checkpoint logs. If you carried over personalized product names, keep them too: these new checks use their own records instead of depending on a fixed catalog. Edit only the two marked functions. Run to see the earlier report alongside the new category line; Submit checks the two additions.
+Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
 
 ## Your Tasks
 
-1. Complete `categoryLabels(items)` by calling `byCategory(items)`, then mapping its entries to `Category: COUNT` strings without changing the input.
-2. Complete `reportCategories(items)` to log `Category totals: ` followed by those labels joined with `" | "`. The startup calls are supplied, including an empty input.
+1. Complete `byCategory(items)` using `reduce` with a `Map` accumulator. Map each category to a new array of its original records, preserving first-seen categories and record order without modifying the input.

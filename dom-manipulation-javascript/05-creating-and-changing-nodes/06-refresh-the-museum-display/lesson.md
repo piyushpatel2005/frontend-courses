@@ -13,14 +13,25 @@ seo_keywords:
 - replaceWith patterns
 - safe DOM clear
 hints:
-- replaceChildren() with no arguments empties a parent without deleting it.
+- '`replaceChildren()` with no arguments empties a parent without deleting it.'
+- 'Create a new `li`, set `textContent`, then pass it to the old hours element’s `replaceWith` method.'
 ---
 
-The museum display contains last month's tour, an incorrect opening time, and a draft list. Fix each without rebuilding the entire display.
+The museum display contains last month's tour, an incorrect opening time, and a draft list. Removing the tour and clearing drafts reuse the detachment operations from the previous lesson. The new operation is replacing one entry while keeping its position.
 
-Edit `script.js`. The provided IDs tell you which elements to change. `remove` acts on the unwanted element, `replaceWith` acts on the old hours, and `replaceChildren` acts on the parent whose children should disappear.
+`oldElement.replaceWith(newElement)` detaches the old element and inserts the new one where it was. Call the method on the element being replaced, not on its parent. Build the replacement first with `createElement` and `textContent`, which you already used to add list items.
 
-The replacement hours need a new `li` with safe text, just as the community notice demo created a new market notice. Replacing that one element should leave Sculpture walk untouched.
+For example, correcting a market announcement would use:
+
+```javascript
+const current = document.createElement("li");
+current.textContent = "Market on Friday";
+document.querySelector("#outdated").replaceWith(current);
+```
+
+Afterward the new item occupies the old item's position and the neighboring notices are unchanged. The old `#outdated` element is detached; the new element does not inherit its ID. Changing only the old element's `textContent` would keep the old node instead of replacing it.
+
+Edit `script.js`. For the museum's hours, prepare a new text-only `li` and replace `#old-hours`. Keep Sculpture walk immediately after the replacement. Tasks 1 and 3 review removal at one-node and all-children scope; task 2 practices replacement.
 
 ## Your Tasks
 

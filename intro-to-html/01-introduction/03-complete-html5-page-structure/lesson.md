@@ -1,69 +1,50 @@
 ---
 title: "Complete HTML5 Page Structure"
-slug: complete-html5-page-structure
+slug: "complete-html5-page-structure"
 order: 3
-language: html
-summary: Inspect a complete working HTML5 document with doctype, html, head, title, body, and a source-only comment.
-seo_title: "Complete HTML5 Page Structure in Action | Introduction to HTML"
-seo_description: Read an HTML5 document frame, then practise adding a title, body content, and a source-only comment.
-seo_keywords:
-  - HTML5 document structure
-  - HTML doctype
-  - HTML head
-  - HTML body
-  - HTML comment
-lesson_type: coding
+language: "html"
+lesson_type: "coding"
+summary: "Read the document frame and set its language and title."
+seo_title: "Complete HTML5 Page Structure | Introduction to HTML"
+seo_description: "Read the document frame and set its language and title."
+seo_keywords: ["HTML", "complete html5 page structure", "HTML practice"]
+runtime: "srcdoc"
+hints: ["Put `lang=\"en\"` on `<html>` and the title text inside `<title>`."]
 ---
 
-You have written content inside a body. This finished crew profile shows what surrounds that content. Run `index.html`, then compare the preview with the code. Here is the full document, one part at a time.
+So far, you have edited content inside a supplied body. A complete document also has a place for information about the page. 
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>Meridian Crew Profile</title>
+    <title>Reading notes</title>
   </head>
   <body>
-    <!-- Profile heading for the survey team -->
-    <h1>Meridian crew</h1>
-    <p>The crew is surveying the north tower.</p>
+    <h1>Books to read</h1>
+    <p>Notes about the reading list.</p>
   </body>
 </html>
 ```
 
-## Doctype Declaration
 
-`<!DOCTYPE html>` asks the browser to use modern HTML rendering. This doctype declaration belongs before the `<html>` element, which contains the document. Its `lang="en"` is an **attribute**: extra information written in an opening tag as a name and quoted value. Here it declares English as the main language.
+Let's understand the full HTML5 document structure.
+In abov code, the doctype on the first line requests modern HTML rendering. This is also called doctype declaration and in this case we are using HTML5 doctype declaration. Following this, you can see the `html` element surrounds the complete web document. It consists of two main parts: `head` for page information, and `body` for visible text content.
 
-`<html>` is the opening tag and `</html>` is its closing tag. The element between them can contain other elements, forming a nested structure.
+![HTML overall document structure](html-document-structure.svg)
 
-![HTML elements and tags](html-element-and-tags.svg)
+These nested boxes describe the document frame above, not the page’s visual layout. Both regions are already present in the starter code.
 
-The `<head>` holds page information rather than visible paragraphs. `<meta charset="UTF-8">` declares the document's text encoding so characters display correctly. `<title>` names the document; it appears in a normal browser tab, though this embedded preview has no separate tab title.
+An **attribute** adds information to an opening tag. It has a name and usually a quoted value. For example, `lang="en"` declares English as the document's main language. The supplied `meta` element declares UTF-8 character encoding. Don't worry too much about these details as it will become second nature by the end of the course.
 
-The `<body>` holds the visible page content. Indenting child elements makes the nesting easier to read; indentation is not a layout tool. Spaces between words can affect text, but adding indentation before a tag will not move that element across the page.
+The `title` names the document, while `h1` is a heading in the visible page. On a standalone web page, the browser can show the title in its tab. This platform preview does not show the title. One important point about this structure is that modern IDEs like VS Code will automatically populate this structure for you, so you don't need to remember them explicitly.
 
-## Keep pairs inside their parent
+## Exercise
 
-When writing your first pages, it's easy to forget the closing tag. An inner element must close before its outer element closes as you can see below.
+Edit `index.html`. The doctype, head, body, charset, and visible content are supplied.
 
-```html
-<body>
-  <h1>Meridian crew</h1>
-</body>
-```
+1. Add `lang="en"` to the existing `<html>` opening tag.
+2. Set the empty `title` text to `Opening hours` inside the `head` of the page.
 
-In this example, we have `<h1>` tag closed inside `body` element before closing the `body` tag which is parent to `h1` element.
-
-Write attributes in the opening tag, separated by spaces, for example `<html lang="en">`. The closing tag is just `</html>`, without attributes. Quote attribute values so a value containing spaces stays together. Ordinary source line breaks collapse into text spacing; they do not create extra paragraphs.
-
-Some elements have no content or closing tag. These are **void elements**, including the `<meta>` above and the images and inputs you will meet later. Both `<meta charset="UTF-8">` and `<meta charset="UTF-8" />` occur in HTML; the trailing slash is optional and does not create a closing tag.
-
-## A note that stays in the source
-
-An HTML comment begins with `<!--` and ends with `-->`. The browser does not display it, but anyone who can read the page source can see it. Use comments to explain the code, not to store private information.
-
-In the editor, change the comment's words and run again. The preview should not change. Restore it, then change the `<h1>` text and run again. Restore the heading when finished. This lesson doesn't have any tests.
-
-Next, let's apply the same kind of document structure to one crew member's profile.
+When you Run this code, you will not see any visible changes. Just click **Submit** to verify the changes.

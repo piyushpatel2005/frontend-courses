@@ -1,0 +1,5 @@
+.supplies { display: grid; gap: 1rem; }
+article { overflow-wrap: anywhere; background: #dbeafe; padding: 1rem; }
+.supplies {
+  /* TODO: Step 1: Set grid-template-columns here. */
+}

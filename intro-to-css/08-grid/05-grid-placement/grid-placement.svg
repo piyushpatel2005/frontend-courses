@@ -1,39 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 832 522" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">Place an Item Between Lines</title>
-<desc id="figure-desc">Two grid tracks have three numbered vertical lines; grid-column: 1 / -1 spans from the first to the last line. The remaining items occupy separate cells on the next row.</desc>
-<defs><marker id="arrow-tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
-<rect x="-16" y="-16" width="832" height="522" fill="#ffffff"/>
-<rect x="100" y="175" width="600" height="105" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
-<rect x="100" y="315" width="285" height="87" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<rect x="415" y="315" width="285" height="87" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<path d="M90 153 L90 420" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
-<path d="M400 153 L400 420" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
-<path d="M710 153 L710 420" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
-<text x="170.71" y="41.62" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">
-<tspan x="170.71">Two tracks have three column lines</tspan>
-</text>
-<text x="274.12" y="84.14" fill="#1a1a2e" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="22" font-weight="700">
-<tspan x="274.12">grid-column: 1 / -1</tspan>
-</text>
-<text x="83.64" y="136.4" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="83.64">1</tspan>
-</text>
-<text x="393.64" y="136.4" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="393.64">2</tspan>
-</text>
-<text x="678.93" y="136.4" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="678.93">3 = -1</tspan>
-</text>
-<text x="212.07" y="224.53" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600">
-<tspan x="212.07">Map spans both tracks (line 1 → line -1)</tspan>
-</text>
-<text x="206.69" y="357.4" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="206.69">Snacks</tspan>
-</text>
-<text x="517.52" y="357.4" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="517.52">First aid</tspan>
-</text>
-<text x="170.42" y="454.79" fill="#475569" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="170.42">The middle line divides the tracks; the Map crosses it.</tspan>
-</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="345" viewBox="0 0 467 345" role="img" aria-labelledby="title desc">
+<title id="title">Span Between Grid Lines</title><desc id="desc">Two column tracks have three lines. Map spans from line 1 to the last explicit line, 3 or -1. Snacks and First aid occupy the following row. Guides stop before item content.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
+<rect width="467" height="345" fill="white"/>
+<text x="233.5" y="35" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1e293b" xml:space="preserve" style="white-space:pre">Span Between Grid Lines</text>
+<text x="233.5" y="78" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">grid-column: 1 / -1</text>
+<text x="24" y="121" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">1</text>
+<polyline points="24,132 24,146" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="233.5" y="121" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">2</text>
+<polyline points="233.5,132 233.5,146" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="412" y="121" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">3 = -1</text>
+<polyline points="443,132 443,146" fill="none" stroke="#64748b" stroke-width="2"/>
+<rect x="24" y="150" width="419" height="65" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+<text x="233.5" y="191" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Map</text>
+<rect x="24" y="240" width="196" height="65" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="122" y="281" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Snacks</text>
+<rect x="247" y="240" width="196" height="65" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="345" y="281" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">First aid</text>
+<polyline points="233.5,222 233.5,317" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5"/>
 </svg>

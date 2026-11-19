@@ -1,68 +1,41 @@
 ---
-title: For Loops
+title: "Repeating with a for loop"
 slug: for-loops
 order: 10
 language: javascript
+runtime: pyodide
 lesson_type: coding
-validationRules: []
+summary: "Trace a loop counter and accumulate a total across repeated steps."
+seo_title: "JavaScript for loop basics | Introduction to JavaScript"
+seo_description: "Read the setup, condition and update in a for loop and return a sum after the loop finishes."
+seo_keywords: javascript, for loop, counter, accumulator
 hints:
-  - "A standard for loop: `for (let i = 0; i < arr.length; i++)`."
-  - "Use `for...of` to iterate values directly: `for (const item of arr)`."
-  - "Accumulate a sum by adding each element to a total variable."
-summary: "Sum and reverse lists with loops, including the empty-list case."
-seo_title: For Loops | Introduction to JavaScript
-seo_description: "Sum and reverse lists with loops, including the empty-list case."
-seo_keywords: javascript, for loops, beginner javascript, programming practice
+  - "Start `total` before the loop and return it after the loop."
+  - "`i += 1` advances the counter by one after each iteration."
 ---
 
-
-A loop can visit each value in a list, adding to a total or collecting a new order.
-
-Loops let you repeat a block of code. An array such as `[2, 4, 6]` is an ordered list; you will study arrays in depth later, but here you only need to visit its values. `numbers.length` counts entries, `numbers[i]` reads one entry (starting at index 0), and `result.push(value)` adds an entry to a new array. An empty array is written `[]`. A `const` result array can still receive entries with `push`: const prevents assigning a different array to the name, not changing the contents of this one.
-
-## Traditional `for` loop
+A loop repeats code without making a separate copy for each value. A `for` loop puts its counter setup, condition, and update in one header, separated by semicolons.
 
 ```javascript run
-for (let i = 0; i < 5; i++) {
-    console.log(i); // five separate lines: 0 through 4
+for (let i = 1; i <= 3; i += 1) {
+  console.log(i);
 }
 ```
 
-Iterating an array:
+`let i = 1` runs once. Before each pass, JavaScript checks `i <= 3`. If it is true, the body runs; then `i += 1` updates the counter. When the condition becomes false, execution continues after the loop. One pass through the body is an **iteration**. A false initial condition means zero iterations.
 
-```javascript run
-const fruits = ["apple", "banana", "cherry"];
-for (let i = 0; i < fruits.length; i++) {
-    console.log(fruits[i]);
-}
-```
+You may also see `i++` for adding one or `i--` for subtracting one. In this course, use them as standalone updates, not as part of another calculation.
 
-## `for...of` — iterate values
+To build a running total, declare it before the loop and add each counter value inside the body. Returning inside the loop ends the entire function on its first pass. Return after the loop to include every value. Make sure the update moves toward a false condition, or the loop may never finish.
 
-Cleaner syntax when you only need the value, not the index:
+![Add the Counter Values](loop-running-total.svg)
 
-```javascript
-for (const fruit of fruits) {
-    console.log(fruit);
-}
-```
+This is the completed loop structure for `sumTo`; with `limit` set to 4, the total reaches 10. The return is outside the repeat path.
 
-The `fruits` list here is the same list from the preceding example. If you copy this block into a new script, declare `fruits` first.
+## Your Task
 
-For the reverse task, start at `arr.length - 1` (the last index), step backward with `i--`, and push each visited value into a new array. An empty array gives a sum of 0 because the loop runs zero times. Object-key iteration comes in the Objects module; it is not needed here.
+The supplied `sumTo(limit)` function receives a nonnegative whole number.
 
-A traditional `for` header has three parts: set up the counter once; check the condition before each pass; update the counter after each pass. `i++` adds 1 and `i--` subtracts 1. For a three-entry list, the valid indexes are 0, 1, and 2, so the forward condition uses `< length`, not `<= length`.
+1. Replace the TODO and temporary return in `script.js`. Start a total at `0`, use a `for` loop to add the integers from `1` through `limit`, and return the total after the loop. Keep the probes; they should print `sums: 0,1,10` for limits 0, 1, and 4.
 
-Keep the running total outside the loop body but inside the function. That gives each call a fresh total while allowing successive iterations to add to it. Return after the loop; returning inside it would stop at the first entry.
-
-The starter prints lists by inserting them into template strings, which shows their values separated by commas. Brackets around the empty-list probe make an empty result visible as `[]`. It safely prints `[undefined]` while the function is unfinished. You do not need to write or change the supplied probes.
-
-Edit `script.js`, Run to inspect the supplied probes, and Submit to check the tasks.
-
-![A running total carries 0, 2, 6, then 12 across iterations over an illustrative list.](loop-running-total.svg)
-
-## Your Tasks
-
-1. Implement `sumArray(numbers)` with a `for` loop. Return the total, including 0 for an empty list; the supplied `Sums` line should show `2,15,10,0`.
-2. Implement `reverseArray(arr)` with a backward `for` loop and a new result array. The supplied `Reversals` line should show `3,2,1 | c,b,a | []`.
-3. Log `Sum: 15` on its own line by calling `sumArray([1,2,3,4,5])`.
+Run to inspect the zero-iteration and repeated cases, then Submit. Output checks verify results, not the use of a loop. The next lesson introduces lists before you loop over their values.

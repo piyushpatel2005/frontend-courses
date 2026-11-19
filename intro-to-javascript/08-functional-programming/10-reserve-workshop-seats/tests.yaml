@@ -2,7 +2,7 @@
   "blocks": [
     {
       "index": 0,
-      "expected_output": "null B7"
+      "expected_output": "true\nfalse\nfalse\nfalse"
     }
   ]
 }

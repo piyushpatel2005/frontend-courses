@@ -21,6 +21,11 @@ test("Updates only the bike status and tolerates missing targets", () => withPre
     updateBikeStatus();
     bike.remove();
     updateBikeStatus();
+    parent.insertBefore(bike, next);
+    statusParent.insertBefore(status, statusNext);
+    status.textContent = "Waiting again";
+    updateBikeStatus();
+    assert.equal(status.textContent, "Mechanics ready");
   } finally {
     parent.insertBefore(bike, next);
     statusParent.insertBefore(status, statusNext);

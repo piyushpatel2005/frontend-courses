@@ -1,34 +1,35 @@
 ---
-title: "Background Layer"
+title: Linear background gradients
 slug: background-layer
 order: 3
 language: css
-summary: See how a CSS linear gradient layers color over a night-market hero panel.
-seo_title: CSS Background Gradient | Visual Style
-seo_description: Inspect a CSS linear-gradient and background color working together in a night-market hero panel.
-seo_keywords:
-  - CSS backgrounds
-  - linear gradient
-  - background image
-  - CSS demo
+runtime: srcdoc
 lesson_type: coding
+summary: Generate a smooth background-image from two colors and a direction.
+seo_title: Linear background gradients | Introduction to CSS
+seo_description: Generate a smooth background-image from two colors and a direction.
+seo_keywords:
+- CSS
+- linear background gradients
 hints:
-  - "`background-image` can hold a gradient without an image file."
+- Use `background-image` inside `.hero`; end the declaration with `;`.
 ---
 
-A gradient blends colors across a surface. CSS can generate that image directly, so the market welcome panel does not need an image file.
+A solid background uses one color. A **gradient** blends colors across a surface, and CSS can generate it without an image file.
 
 ```css
-.hero {
-  background-color: #7c3aed;
-  background-image: linear-gradient(135deg, #7c3aed, #ec4899);
+.panel {
+  background-color: navy;
+  background-image: linear-gradient(90deg, navy, purple);
 }
 ```
 
-`background-image` places the gradient above the solid `background-color`. In `linear-gradient(...)`, the first value sets its direction: `135deg` runs diagonally toward the lower right. The comma-separated colors are the start and end of the blend. The opaque gradient covers the solid color; removing the image declaration reveals the violet fallback.
+`background-image` paints above `background-color`. The opaque gradient covers the solid fallback; removing the image reveals that fallback. In `linear-gradient()`, the angle sets the direction and the remaining comma-separated values are color stops. `90deg` blends left to right; `135deg` points toward the lower right.
 
-The dark backing behind the text is supplied so the small white text remains readable over the pink area. Sizing and centering are also supplied; focus on the background declarations.
+Your panel's sizing, spacing, and dark text backing are supplied. Add only the background image. Notice that the text remains readable where the gradient is lightest.
 
-## Compare the layers
+## Your Tasks
 
-Run. Change `135deg` to `90deg` and Run again: the blend now runs left to right. Restore `135deg`. Temporarily remove `background-image`, Run to see the solid violet layer, then undo that removal before moving on.
+1. In `style.css`, set `background-image: linear-gradient(135deg, #7c3aed, #ec4899);` in the `.hero` rule.
+
+Use **Run** to inspect your change, then **Submit** to check it.

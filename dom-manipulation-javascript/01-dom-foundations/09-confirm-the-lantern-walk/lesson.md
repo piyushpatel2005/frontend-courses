@@ -1,31 +1,40 @@
 ---
-title: "Confirm the Lantern Walk"
+title: "Change an element's text"
 slug: confirm-the-lantern-walk
 order: 9
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Use getElementById and querySelector to update two different parts of an
-  event page.
-seo_title: "Confirm the Lantern Walk | JavaScript DOM"
-seo_description: Use getElementById and querySelector to update two different parts
-  of an event page. Practice in a live JavaScript DOM preview.
+summary: "Replace the text of selected elements without changing neighboring elements."
+seo_title: "Update element text with textContent | JavaScript DOM"
+seo_description: "Use textContent to replace visible text on an event page, keeping selection supplied and each update independently testable."
 seo_keywords:
-- JavaScript DOM
-- getElementById
-- querySelector
-- DOM textContent
+  - textContent
+  - JavaScript text update
+  - DOM element text
+hints:
+  - "Assign `message` to `status.textContent` inside `updateStatus(message)`."
+  - "Assign `message` to `firstDetail.textContent` inside `updateMeeting(message)`."
 ---
 
-The lantern-walk page has a status paragraph and two detail paragraphs. Update the status and the meeting place without changing the reminder about bringing a lantern.
+Selecting an element gives you a reference. To change the words it displays, assign a string to its `textContent` property:
 
-Open `index.html` to locate `id="walk-status"` and both elements with `class="detail"`. You only need to edit `script.js`.
+```javascript
+const notice = document.querySelector(".notice");
+notice.textContent = "Doors open at noon";
+```
 
-The garden demo used `getElementById("garden-status")` for one named element and `querySelector(".tip")` for the first class match. Apply those methods to this page's different names. Remember that `getElementById` takes an id without `#`, while the class selector passed to `querySelector` starts with a dot.
+This example assumes `.notice` exists. The assignment replaces everything inside that element with plain text. It does not change neighboring elements or print a Console message. If the string contains `<strong>`, those characters display as text rather than creating an HTML element. Later lessons compare safe text with HTML parsing.
 
-Run after completing the first change: you should see **Walk confirmed** while the meeting place is still pending. Complete the second change and Run again. Submit checks each update separately.
+## Update the event page
 
-## Your Tasks
+The supplied selection lines find the status paragraph and the first `.detail`. The second detail is the reminder **Bring a small lantern.** Leave it unchanged.
 
-1. Select `#walk-status` with `document.getElementById` and change its text to `Walk confirmed`.
-2. Select the first `.detail` with `document.querySelector` and change its text to `Meet at the bridge`, leaving the second detail unchanged.
+Each supplied function takes a `message` parameter. Write its assignment using that parameter, not a fixed string, so the caller can change the message again later. The two calls at the bottom supply the initial messages for Run. You can complete either function without the other.
+
+Run after the first task to see **Walk confirmed**, then after the second to see **Meet at the bridge** too. Submit also calls each function with different messages to check repeated updates.
+
+## Your tasks
+
+1. In `updateStatus(message)`, replace the status element's text with `message` using `textContent`.
+2. In `updateMeeting(message)`, replace the first detail's text with `message` using `textContent`, leaving the second detail unchanged.

@@ -13,6 +13,8 @@ seo_keywords:
 - createElement
 - append child
 - textContent safe text
+hints:
+- 'Create an `li` with `document.createElement`, set its `textContent`, then `return` it.'
 ---
 
 The garden supply board already lists Gloves. Add Watering cans without rewriting the list's HTML. You will use the selectors and safe text updates from the previous section.
@@ -27,10 +29,12 @@ document.querySelector("#supplies").append(item);
 
 `append` does not copy a node. If you append the same node elsewhere, it moves from its old parent to the new one.
 
-![A detached element becomes visible only when appended to its list.](detached-node-insertion.svg)
+![One prepared node before and after insertion](detached-node-insertion.svg)
 
-## Try the preview
+The second snapshot is the completed preview. It contains the same prepared node, inserted by the supplied call after your helper returns it.
 
-Run the finished example. Watering cans should follow Gloves. In `script.js`, temporarily comment out the last line and run again: creating and labeling the item is not enough to display it. Restore the line.
+## Your Tasks
 
-Next, try `"<b>Watering cans</b>"` as the label. The brackets should remain visible rather than becoming bold markup. Restore the original label before the reading-list exercise.
+1. Complete `makeSupply(label)` in `script.js` so it returns a new detached `li` with `label` as its literal text. Replace `return null` with your preparation code and return the element.
+
+The insertion at the bottom is supplied. It calls your function and appends the returned element; its null guard keeps the unfinished starter safe. Your function should not insert the node itself. Run after completing it: Watering cans should follow Gloves. Temporarily use `"<b>Watering cans</b>"` as the supplied call's argument; the brackets should remain visible. Restore the original argument before Submit.

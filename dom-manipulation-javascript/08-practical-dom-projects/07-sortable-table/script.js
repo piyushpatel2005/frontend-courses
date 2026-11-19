@@ -9,6 +9,6 @@ button.addEventListener("click", () => {
     const second = b.cells[0].textContent.trim();
     return direction === "ascending" ? first.localeCompare(second) : second.localeCompare(first);
   });
-  body.replaceChildren(...rows);
+  // TODO 1: Insert the sorted rows back into body without copying them.
   heading.setAttribute("aria-sort", direction);
 });

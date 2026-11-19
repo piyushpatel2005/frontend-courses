@@ -10,5 +10,5 @@ routeQuery.addEventListener("input", () => {
     if (!route.hidden) shown += 1;
   });
   routeCount.textContent = `${shown} ${shown === 1 ? "route" : "routes"} shown`;
-  noRoutes.hidden = shown !== 0;
+  // TODO 1: Show the empty message only when shown is zero.
 });

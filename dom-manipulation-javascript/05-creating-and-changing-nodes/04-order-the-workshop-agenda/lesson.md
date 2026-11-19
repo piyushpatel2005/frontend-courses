@@ -13,7 +13,7 @@ seo_keywords:
 - insertBefore patterns
 - agenda DOM order
 hints:
-- insertBefore(newItem, closingItem) is called on the parent list.
+- '`insertBefore(newItem, closingItem)` is called on the parent list.'
 ---
 
 The workshop agenda has Break and Closing already. Add Welcome at the beginning and Questions immediately before Closing. The existing list is setup, not something you need to recreate.

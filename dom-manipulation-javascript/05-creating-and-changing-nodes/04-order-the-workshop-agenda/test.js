@@ -8,6 +8,8 @@ test("Welcome is the first agenda item", () => withPreviewLayout(() => {
   assert.exists(agenda, "Keep the agenda list");
   assert.equal(agenda.firstElementChild.tagName, "LI", "Welcome should be an li");
   assert.equal(agenda.firstElementChild.textContent, "Welcome", "Put Welcome at the start");
+  assert.equal(agenda.firstElementChild.nextElementSibling?.textContent, "Break", "Insert a new item rather than renaming Break");
+  assert.equal(agenda.querySelector("#closing")?.textContent, "Closing", "Preserve Closing");
 }));
 test("Questions is immediately before Closing", () => withPreviewLayout(() => {
   const closing = document.querySelector("#closing");

@@ -1,35 +1,50 @@
 ---
-title: "Travel Through The Tree"
+title: "Move between parents and children"
 slug: travel-through-the-tree
 order: 3
 language: javascript
 runtime: srcdoc
 lesson_type: coding
-summary: Find a book heading and its card by following parent and child relationships.
-seo_title: Move from a child to its relatives | Beginner JavaScript DOM
-seo_description: Find a book heading and its card by following parent and child relationships.
+summary: "Follow direct parent and element-child relationships in the DOM tree."
+seo_title: "DOM parentElement and children | JavaScript DOM"
+seo_description: "Reach an element's immediate parent and its first direct element child, without mistaking whitespace text for an element."
 seo_keywords:
-- JavaScript DOM
-- parentElement
-- children
-- closest
+  - parentElement
+  - children
+  - HTMLCollection
+hints:
+  - "Return `element.parentElement` from `getParent(element)`."
+  - "Return `element.children[0]` from `getFirstElementChild(element)`."
 ---
 
-The Staff pick label belongs to a book card. Start at that label and use its position in the DOM to find the card and its heading.
+A selector finds a match by name or pattern. Once you have an element, its position in the tree gives you another route to nearby elements.
 
-`parentElement` gives the immediate parent element. `children` is a collection of direct element children; it skips text nodes such as whitespace between tags. Its first element is at index `0`. `closest("article")` checks the starting element, then each ancestor, stopping at the first match. It returns `null` if no element on that route matches.
+`parentElement` returns the immediate parent element, or `null` when there is none. `children` is an **HTMLCollection** of direct element children. It has `length` and indexed entries, but is not an Array and does not provide `forEach`. Index `0` is the first element child; it is `undefined` when the collection is empty.
 
-![From the featured span, parentElement and closest reach the article; the article's first child is its heading](traversal-map.svg)
+For this markup:
 
-```javascript
-const label = document.querySelector(".featured");
-const card = label.parentElement;
-const firstChild = card.children[0];
-const article = label.closest("article");
-firstChild.textContent += " ★";
-article.dataset.picked = "yes";
+```html
+<section>
+  <h2>Opening times</h2>
+  <p class="note">Weekdays only</p>
+</section>
 ```
 
-The last line is a small preview of data attributes: assigning `dataset.picked` writes `data-picked="yes"` on the article. The supplied CSS uses that attribute to draw a green border. You will study `dataset` in the next section; here it makes the selected ancestor visible.
+The paragraph's `parentElement` is the section. The section's `children[0]` is the heading. Unlike `firstChild`, which you met earlier, `children` skips text nodes such as whitespace between tags.
 
-Run and find the star and green border on River atlas. In this markup, both upward routes reach the article. If the span were inside a wrapper, `parentElement` would stop at the wrapper, but `closest("article")` would continue up to the card. That extra layer appears in the next exercise. These example elements exist; when a query or upward search can fail, check for `null` before using the result.
+```javascript
+const note = document.querySelector(".note");
+const section = note.parentElement;
+const heading = section.children[0];
+```
+
+An HTMLCollection is live: its entries follow changes to those children. The later collection lesson examines that behavior. Here you only read the current relationship.
+
+## Follow the book card
+
+The supplied page places `.featured` directly inside the first article. Its heading is the article's first element child. Two small functions return these relationships; supplied reporting prints the parent element and the first child in the Console. Neither function needs the other to earn credit.
+
+## Your tasks
+
+1. In `getParent(element)`, return the supplied element's immediate `parentElement`.
+2. In `getFirstElementChild(element)`, return index `0` from the supplied element's `children` collection.

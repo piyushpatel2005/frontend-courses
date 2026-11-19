@@ -12,6 +12,9 @@ seo_keywords:
 - accessible menu patterns
 - aria-expanded JavaScript
 - disclosure button
+hints:
+- 'In the opening branch, set `aria-expanded` to `"true"` and `menu.hidden` to `false`.'
+- 'In the closing branch, reverse both values.'
 ---
 
 Give a community center guide a compact menu. The links should become visible only while its button announces the menu is expanded.
@@ -46,4 +49,4 @@ The supplied `aria-controls="guide-menu"` already connects the button and panel.
 1. Clicking `#menu-toggle` opens the menu and sets `aria-expanded` to `true`.
 2. Clicking the expanded button closes the menu and restores `aria-expanded="false"`.
 
-Click twice and inspect both the visible panel and the button’s `aria-expanded` value after each click. A mouse-visible menu with a stale aria value is not finished.
+Click twice and inspect both the visible panel and the button’s `aria-expanded` value after each click. A mouse-visible menu with a stale aria value is not finished. Submit sets up each branch's starting state separately, so closing can earn credit before opening is complete.

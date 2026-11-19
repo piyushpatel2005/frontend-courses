@@ -1,0 +1,7 @@
+main { position: relative; }
+.first,.second { position: absolute; width: 180px; height: 80px; padding: 16px; }
+.first { top: 0; left: 0; background: #dbeafe; }
+.second { top: 24px; left: 48px; z-index: 1; background: #fef3c7; }
+.first {
+  /* TODO: Step 1: Set z-index here. */
+}

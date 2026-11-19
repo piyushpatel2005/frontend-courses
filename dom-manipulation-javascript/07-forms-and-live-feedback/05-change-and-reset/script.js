@@ -5,4 +5,6 @@ function renderPickup() {
   pickupSummary.textContent = windowChoice.value;
 }
 windowChoice.addEventListener("change", renderPickup);
-pickupForm.addEventListener("reset", () => setTimeout(renderPickup, 0));
+pickupForm.addEventListener("reset", () => {
+  // TODO 1: Schedule renderPickup after the native reset.
+});

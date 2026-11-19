@@ -1,16 +1,18 @@
 ---
-title: "Cross Axis"
+title: Cross-axis alignment
 slug: cross-axis
 order: 5
 language: css
-summary: "`align-items` aligns items across the cross axis."
-seo_title: "Cross-Axis Alignment | Introduction to CSS"
-seo_description: "See align-items center line up short and tall trip-briefing cards."
-seo_keywords: [CSS, cross-axis-demo, layout, beginner CSS]
+runtime: srcdoc
 lesson_type: coding
+summary: Align differently sized flex items by their cross-axis centers.
+seo_title: Cross-axis alignment | Introduction to CSS
+seo_description: Align differently sized flex items by their cross-axis centers.
+seo_keywords:
+- CSS
+- cross-axis alignment
 hints:
-  - "Open style.css and change one declaration at a time."
-  - "Run Preview after each change; restore the value before the exercise."
+- Edit the numbered `TODO` in `style.css`; keep the supplied setup.
 ---
 
 The weather card has extra top and bottom padding, so it is taller than its neighbors. In `style.css`, `.card:nth-child(2)` selects that second card; `padding-block` sets its top and bottom padding in this page's writing direction.
@@ -21,4 +23,8 @@ The supplied `overflow-wrap: anywhere` lets long words break when the preview is
 
 The pale green row has `min-height: 10rem`, leaving room above and below the cards. Without extra room, a change in alignment can be hard to see. The default alignment would stretch auto-height cards across the line instead.
 
-Run Preview. Change `align-items` to `flex-start`: the top edges now line up. Try `flex-end` to line up the bottom edges, then restore `center`. If you later use `flex-direction: column`, remember that `align-items` will work horizontally instead.
+## Your Tasks
+
+1. Set `.briefing-row` to `align-items: center;`.
+
+Use **Run** to inspect your change, then **Submit** to check it.

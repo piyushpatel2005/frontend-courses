@@ -1,0 +1,5 @@
+.email:focus { outline-offset: 2px; }
+button:focus-visible { outline: 3px solid navy; }
+.email:focus {
+  outline: 3px solid #67e8f9;
+}

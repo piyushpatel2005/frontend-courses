@@ -3,7 +3,7 @@ body {
   font-family: system-ui, sans-serif;
 }
 .table-wrap {
-  overflow-x: auto;
+  /* TODO: Step 1: Set .table-wrap to overflow-x: auto;. */
 }
 table {
   width: 100%;

@@ -15,13 +15,15 @@ seo_keywords:
 - hasAttribute disabled
 - boolean attribute
 hints:
-- Read the checkbox's current .checked value rather than its checked HTML attribute.
-- Assign a boolean to button.disabled, then inspect button.hasAttribute("disabled").
+- "Read the checkbox's current `checked` property rather than its `checked` HTML attribute."
+- "Assign a boolean to `joinShift.disabled`, then inspect `joinShift.hasAttribute(\"disabled\")`."
 ---
 
 A kitchen volunteer must confirm that they have read the shift details before signing up. Build the message and button state in `updateShift()`.
 
-The starter supplies the selectors, the function, a `change` listener, and an initial call. Leave those connections in place; put your updates inside the function. As in the tour demo, the browser calls it after the checkbox changes, and the last call sets up the initial page. You are practicing boolean properties here, not writing event wiring.
+The starter supplies the selectors, the function, a `change` listener, and an initial call. Leave those connections in place; put your updates inside the function. As in the tour lesson, the browser calls it after the checkbox changes, and the last call sets up the initial page. You are practicing boolean properties here, not writing event wiring.
+
+This is a short review combining selection, boolean state, and plain-text feedback. Tasks 1 and 2 can earn credit independently. Task 3 completes the combined interaction and depends on both: it must preserve the unchecked message and use the button state established by task 2.
 
 First add the initial message. Next assign `joinShift.disabled` from the opposite of `agreement.checked`. Keep the unchecked message inside `if (!agreement.checked)`, so it returns after unchecking. After setting the button property, use `if (!joinShift.hasAttribute("disabled"))` to write the ready message only when enabled.
 

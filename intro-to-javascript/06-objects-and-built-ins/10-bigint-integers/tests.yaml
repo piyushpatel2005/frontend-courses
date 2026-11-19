@@ -1,0 +1,8 @@
+{
+  "blocks": [
+    {
+      "index": 0,
+      "expected_output": "bigint\n9007199254740996"
+    }
+  ]
+}

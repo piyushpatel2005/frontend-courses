@@ -1,49 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 832 622" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">The Seed Packet Box Model</title>
-<desc id="figure-desc">Margin 24px above and below but 0 horizontally; 4px border and 20px padding surround the content. A 420px border-box contains 372px content, 40px padding, and 8px border.</desc>
-<defs><marker id="arrow-tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
-<rect x="-16" y="-16" width="832" height="622" fill="#ffffff"/>
-<rect x="90" y="95" width="620" height="350" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
-<rect x="90" y="145" width="620" height="250" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<rect x="116" y="193" width="568" height="166" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-<rect x="155" y="260" width="490" height="70" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-<path d="M75 95 L75 145" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M69 95 L81 95" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M69 145 L81 145" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90 372 L116 372" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90 365 L90 379" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M116 365 L116 379" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M116 345 L155 345" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M116 338 L116 352" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M155 338 L155 352" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90 477 L710 477" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90 467 L90 487" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M710 467 L710 487" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="202.8" y="38.62" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">
-<tspan x="202.8">Trace the seed packet’s layers</tspan>
-</text>
-<text x="242.64" y="65.92" fill="#475569" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">
-<tspan x="242.64">Schematic spacing · not drawn to scale</tspan>
-</text>
-<text x="312.45" y="120.66" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="312.45">24px margin above</tspan>
-</text>
-<text x="286.99" y="171.66" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="286.99">4px border on every side</tspan>
-</text>
-<text x="274.42" y="220.66" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="274.42">20px padding on every side</tspan>
-</text>
-<text x="270.21" y="297.4" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
-<tspan x="270.21">Content: seed packet text</tspan>
-</text>
-<text x="265.4" y="420.79" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">
-<tspan x="265.4">24px margin below · 0 left/right</tspan>
-</text>
-<text x="176.49" y="509.53" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600">
-<tspan x="176.49">420px border-box width (margin stays outside)</tspan>
-</text>
-<text x="196.69" y="556.66" fill="#1a1a2e" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">
-<tspan x="196.69">372px content + 40px padding + 8px border</tspan>
-</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="430" viewBox="0 0 467 430" role="img" aria-labelledby="title desc">
+<title id="title">The Box Model</title><desc id="desc">Schematic, not to scale. Vertical margins are 24px and horizontal margins zero. The 420px border-box comprises 372px content, 40px horizontal padding and 8px border.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#64748b"/></marker></defs>
+<rect width="467" height="430" fill="white"/>
+<text x="233.5" y="35" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1e293b" xml:space="preserve" style="white-space:pre">The Box Model</text>
+<text x="233.5" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Schematic · Not to Scale</text>
+<rect x="24" y="95" width="419" height="240" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+<text x="233.5" y="123" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Margin · 24px Above</text>
+<rect x="24" y="140" width="419" height="150" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="233.5" y="169" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Border · 4px Each Side</text>
+<rect x="48" y="184" width="371" height="89" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="233.5" y="211" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Padding · 20px Each Side</text>
+<rect x="73" y="226" width="321" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="233.5" y="251" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Content · 372px Wide</text>
+<text x="233.5" y="321" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">24px Below · 0 Left / Right</text>
+<text x="233.5" y="374" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">Content + Padding + Border</text>
+<text x="233.5" y="410" text-anchor="middle" font-family="monospace" font-size="22" font-weight="400" fill="#1e293b" xml:space="preserve" style="white-space:pre">372 + 40 + 8 = 420px</text>
 </svg>

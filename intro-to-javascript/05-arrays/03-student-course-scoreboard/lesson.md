@@ -1,21 +1,20 @@
 ---
-title: "Student Course Scoreboard"
+title: Find the highest score
 slug: student-course-scoreboard
 order: 3
 language: javascript
+runtime: pyodide
 lesson_type: coding
-summary: "Turn a course's scores into an average and a highest score. Your helpers should use the array passed to them, not always read the outer `scores` array."
-seo_title: "Challenge: Student Course Scoreboard | Introduction to JavaScript"
-seo_description: "Turn a course's scores into an average and a highest score. Your helpers should use the array passed to them, not always read the outer `scores` array."
-seo_keywords: javascript, coding challenge, programming practice
+summary: "Find a list's maximum by remembering the largest value seen so far."
+seo_title: "Find an array maximum with a loop | Introduction to JavaScript"
+seo_description: "Build a JavaScript maximum helper that handles negative numbers, repeated values, and one-item arrays."
+seo_keywords: javascript, array maximum, loop, highest score
 hints:
-  - Start the maximum at the first array value, not at zero.
+  - "Initialize `top` with `values[0]`, not `0`."
+  - "Replace `top` only when the current value is greater."
 ---
 
-
-Turn a course's scores into an average and a highest score. Your helpers should use the array passed to them, not always read the outer `scores` array.
-
-For a different collection, this loop keeps the longest route seen so far:
+The average uses every score in a total. To find the highest score, keep just the largest value seen so far.
 
 ```javascript run
 const miles = [2, 6, 4];
@@ -26,17 +25,12 @@ for (const mile of miles) {
 console.log(longest);
 ```
 
-Starting from the first value makes the pattern work even for all-negative numbers. Starting from zero would invent a maximum that might not be in the list.
+`longest` starts at `2`. The loop leaves it at `2`, replaces it with `6`, then leaves it at `6` because `4` is smaller. Starting from the first item matters: a list of negative values must return one of those values, not an invented maximum of zero.
 
-For the average, start a total at zero, add each value with `for...of`, then divide by `values.length`. Both helpers receive nonempty numeric arrays in this lesson, so there is always a first value and a nonzero length. Leave empty-list policy for a program that needs one.
-
-Run the route example, then build your score helpers. The probes include shorter lists and negative values to catch assumptions about the demonstration's data.
+The editor includes the average helper from the previous lesson and a score list. They are setup, not tasks to repeat. Your new helper receives a nonempty array of numbers, so `values[0]` always exists. It must use that parameter rather than the outer `scores` list.
 
 ## Your Tasks
 
-1. Create `scores` containing `84`, `91`, and `76`.
-2. Implement `courseAverage(values)` for a nonempty array: total every value, then divide by the array length.
-3. Implement `topScore(values)` for a nonempty array. Start with its first value and keep the largest value seen.
-4. Log `Average: 83.66666666666667 | Top: 91` using both helpers with `scores`.
+1. Complete `topScore(values)` in `script.js`. Start from the first value, loop over the array, and return the largest value found.
 
-Edit `script.js`, then Run after each step. The supplied probes show the values being checked; leave them in place. Submit checks the numbered tasks in order. You do not need to write extra checkpoint logs.
+Leave the supplied average helper and probes in place. Run to see the combined report plus negative, repeated, and single-value cases. Submit checks this maximum calculation as one outcome.

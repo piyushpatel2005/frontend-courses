@@ -1,12 +1,17 @@
-const live = document.getElementsByClassName("sighting");
+function findLive(className) {
+  // TODO: Step 1: Return the live collection for className.
+  return [];
+}
+
+const live = findLive("sighting");
 const staticList = document.querySelectorAll(".sighting");
-const original = Array.from(live);
-original.forEach((entry) => {
+staticList.forEach((entry) => {
   entry.textContent += " — checked";
 });
+// Supplied insertion; node creation is practiced in its own module.
 const next = document.createElement("li");
 next.className = "sighting";
 next.textContent = "Heron — new";
-document.getElementById("sightings").appendChild(next);
-document.getElementById("live-count").textContent = live.length;
-document.getElementById("static-count").textContent = staticList.length;
+document.querySelector("#sightings").appendChild(next);
+document.querySelector("#live-count").textContent = live.length;
+document.querySelector("#static-count").textContent = staticList.length;

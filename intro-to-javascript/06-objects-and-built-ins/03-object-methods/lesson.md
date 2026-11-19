@@ -1,45 +1,36 @@
 ---
-title: "Object Methods"
+title: Destructure object properties
 slug: object-methods
 order: 3
 language: javascript
 lesson_type: coding
-validationRules: []
+runtime: pyodide
+summary: "Read named object properties into local variables with object destructuring and aliases."
+seo_title: Destructure object properties | Introduction to JavaScript
+seo_description: "Read named object properties into local variables with object destructuring and aliases."
+seo_keywords: javascript, object destructuring, aliases, properties
 hints:
-  - "Destructure the two name properties from student."
-  - "Add the scores, divide by their count, and round the result to one decimal."
-summary: "Read a student record with destructuring and calculate a rounded average."
-seo_title: Object Methods and Destructuring | Introduction to JavaScript
-seo_description: "Read JavaScript object properties with destructuring and build reusable full-name and average-score helpers."
-seo_keywords: javascript, object methods and destructuring, beginner javascript, programming practice
+  - "Inside `fullName`, use `const { firstName, lastName } = record`."
+  - "For an alias, `const { course: subject } = record` creates the local variable `subject`."
 ---
 
-
-Jordan's record stores a name and several scores. Read the name into local variables, then write helpers that can also handle another student's record.
-
-## Read properties into variables
+Array destructuring selects positions. Object destructuring selects property names. It is useful when a function reads several facts from the same record.
 
 ```javascript run
-const book = { title: "Dune", author: "Herbert" };
+const book = { author: "Herbert", title: "Dune" };
 const { title, author } = book;
+const { title: bookTitle } = book;
 console.log(title, author);
+console.log(bookTitle, book.title);
 ```
 
-The braces on the left are **destructuring**: read the named properties from `book` and create variables with those names. `const { title: bookTitle } = book` reads the same property but names the new variable `bookTitle`. It does not rename the property in the object.
+The braces on the left of `=` form a destructuring pattern, not a new object. JavaScript reads the named properties from `book` and creates local variables. Their order in the pattern does not need to match the object's property order.
 
-A function can read properties through its parameter. If its parameter is named `s`, use `s.firstName`, not the outer `student.firstName`; that lets the function work with other records.
+In `{ title: bookTitle }`, `title` is the property to read and `bookTitle` is the new local variable. This does not rename or change the property on `book`. Destructuring a missing property gives `undefined`, just as dot notation does. Reassigning a destructured primitive variable would not write back into the original object.
 
-## Calculate an average
+## Your tasks
 
-Add the scores with a loop or the array method `reduce()`, then divide by the array's length. For a nonempty array, `values.reduce((total, value) => total + value, 0)` starts at zero and adds each value. To round a number `n` to one decimal place, use `Math.round(n * 10) / 10`. `Math.round()` returns the nearest integer; multiplying first moves the tenths digit into the rounding position.
+1. Complete `fullName(record)` by destructuring `firstName` and `lastName` inside the function and returning them separated by one space.
+2. Complete `courseName(record)` by destructuring `course` into a local variable named `subject`, then returning `subject`.
 
-`Object.entries(record)` is another built-in method. It returns an array of `[key, value]` pairs, useful when you need to visit every property. You will use it in the shift audit later in this section.
-
-Edit `script.js`. The name check also tries Ari Chen, and the average check tries a different score list. Run after each change, then Submit. Scores in this exercise are always nonempty numeric arrays.
-
-## Your Tasks
-
-1. Destructure `firstName` and `lastName` from `student`.
-2. Complete `fullName(s)` to return the given record's first and last names separated by a space.
-3. Complete `averageScore(s)` to return the mean of its scores, rounded to one decimal place.
-4. Log `Jordan Lee — avg: 87.8` on a separate line using both helpers and `student`.
+Both helpers receive records with the required string properties. Replace the temporary returns in `script.js`; do not read a particular outer record instead of the function argument. Keep the probes, Run, then Submit. Each helper is tested independently. Output checks confirm the result but cannot distinguish destructuring from direct property access.

@@ -13,6 +13,9 @@ seo_keywords:
   - JavaScript DOM practice
 ---
 
+Welcome to the world of the DOM, where a page can respond to the code you write.
+You will become a developer who turns HTML and CSS into working browser interactions, using plain JavaScript.
+
 Before editing a course file, try JavaScript in your own browser. Its developer tools (DevTools) include a Console where you type a command and see its result. You do not need the course editor for these first three lessons.
 
 ## Make a practice tab

@@ -21,6 +21,7 @@ function filterMembers() {
   let visible = 0;
   members.querySelectorAll("li").forEach((card) => {
     // TODO: Step 2: complete the corresponding task here.
+    const matches = false;
     // TODO: Step 5: complete the corresponding task here.
     if (matches) visible += 1;
   });

@@ -7,7 +7,7 @@ function getGrade(score) {
 }
 
 // Supplied probes: each line checks one grade range.
-console.log(`A range: ${getGrade(90)},${getGrade(95)}`);
+console.log(`A range: ${getGrade(90)},${getGrade(100)}`);
 console.log(`B range: ${getGrade(80)},${getGrade(89)}`);
 console.log(`C range: ${getGrade(70)},${getGrade(79)}`);
 console.log(`D range: ${getGrade(60)},${getGrade(69)}`);

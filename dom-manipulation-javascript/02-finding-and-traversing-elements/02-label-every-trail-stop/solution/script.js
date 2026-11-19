@@ -1,4 +1,7 @@
-const stops = document.querySelectorAll(".stop");
-stops.forEach((stop) => {
-  stop.textContent += " — marked";
-});
+function markStops(stops) {
+  stops.forEach((stop) => {
+    stop.textContent += " — marked";
+  });
+}
+
+markStops(document.querySelectorAll(".stop"));

@@ -1,9 +1,12 @@
 test("The initializer writes safe startup text", () => {
   const status = document.querySelector("#startup-status");
-  status.textContent = "Waiting";
-  showReady();
-  assert.text(status, "Reading room ready.");
-  assert.equal(status.children.length, 0);
+  const original = status.textContent;
+  try {
+    status.textContent = "Waiting";
+    showReady();
+    assert.text(status, "Reading room ready.");
+    assert.equal(status.children.length, 0);
+  } finally { status.textContent = original; }
 });
 test("Startup handles both parsing and already-parsed pages", () => {
   for (const state of ["loading", "interactive", "complete"]) {

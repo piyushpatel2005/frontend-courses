@@ -16,8 +16,8 @@
 
 /* Write the new declarations at the marked sites below. */
 .tool-row {
-  /* TODO: Step 1: Set display here. */
+  display: flex;
 }
 .tool-row {
-  /* TODO: Step 2: Set justify-content here. */
+  /* TODO: Step 1: Set justify-content here. */
 }

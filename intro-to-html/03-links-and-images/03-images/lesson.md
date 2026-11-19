@@ -1,22 +1,16 @@
 ---
-title: Images
-slug: images
+title: "Images"
+slug: "images"
 order: 3
-language: html
-summary: Add images to HTML pages with src, meaningful alt text, dimensions, and image links.
-seo_title: "HTML Images and Alt Text | Introduction to HTML"
-seo_description: Learn how to add HTML images with src, descriptive alt text, dimensions, and clickable image links.
-seo_keywords:
-  - HTML images
-  - img tag
-  - alt text
-  - image accessibility
+language: "html"
+summary: "Add images to HTML pages with src, meaningful alt text, dimensions, and image links."
+seo_title: "Images | Introduction to HTML"
+seo_description: "Learn how to add HTML images with src, descriptive alt text, dimensions, and clickable image links."
+seo_keywords: ["HTML images", "img tag", "alt text", "image accessibility"]
 validationRules: []
-hints:
-  - "The <img> tag is a void element with no closing tag: <img src=\"path/to/image.jpg\" alt=\"description\" />"
-  - "alt text is not optional — it's read aloud by screen readers and shown when the image fails to load."
-  - "Use width and height attributes to reserve space and prevent layout shifts."
-  - "For decorative images that add no meaning, use alt=\"\" (empty string) so screen readers skip them."
+hints: ["Use `src` for the image address and `alt` for its text alternative.", "Write `width` and `height` as positive whole numbers without `px`."]
+lesson_type: "coding"
+runtime: "srcdoc"
 ---
 
 Links connect pages; images bring visual information into them. Add a photo strip to the supplied walking-club page in `index.html`. You will write image sources and text alternatives, reserve space for one image, and turn one image into a link.
@@ -93,11 +87,11 @@ Edit `index.html`, press **Run** to inspect your page, then **Submit** to check 
 
 The relative filenames above are syntax examples, not files supplied here. For this exercise, you may use the public Wikimedia image URL shown above twice with different widths, or choose two public HTTPS images. Remote files may be unavailable; the checks validate markup, not successful downloads or the accuracy of a description. Read your alt text against the image yourself.
 
-## Your Tasks
+## Exercise
 
 1. Add at least two `<img>` elements with public HTTPS image URLs in `src`.
 2. Give **both images** non-empty, descriptive `alt` text.
 3. Give at least one image positive whole-number `width` and `height` attributes, without `px`.
 4. Wrap one image in an `<a href="https://...">` so it links to a useful page.
 
-Your walking-club page can now communicate with images without leaving visitors who use assistive technology behind.
+The checks cannot judge whether your descriptions fit the images. Compare them yourself when the files load.

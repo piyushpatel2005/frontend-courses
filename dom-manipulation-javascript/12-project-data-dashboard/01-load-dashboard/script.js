@@ -67,7 +67,8 @@ async function loadEntries() {
     const response = await dashboardFetch(API_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    render(data.items);
+    // TODO 1: Render the items array from the parsed response object.
+    render([]);
   } catch (error) {
     status.textContent = "Could not load entries. Try again.";
     retry.hidden = false;

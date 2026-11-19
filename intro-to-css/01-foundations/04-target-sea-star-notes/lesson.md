@@ -1,28 +1,32 @@
 ---
-title: "Target the Sea Star Notes"
+title: ID selectors
 slug: target-sea-star-notes
 order: 4
 language: css
-summary: Practice element, class, and ID selectors on a specimen card.
-seo_title: "Target Exhibit Details | Introduction to CSS"
-seo_description: Practice element, class, and ID selectors on a specimen card.
-seo_keywords: [CSS exercise, exercise-css-selectors]
+runtime: srcdoc
 lesson_type: coding
-validationRules: []
+summary: Use an ID selector to target one uniquely identified heading.
+seo_title: ID selectors | Introduction to CSS
+seo_description: Use an ID selector to target one uniquely identified heading.
+seo_keywords:
+- CSS
+- id selectors
 hints:
-  - "A class selector starts with a dot; an ID selector starts with #."
+- Use `#sea-star-title`, not `.sea-star-title`.
 ---
 
-The Moon Jelly demo used `p`, `.note`, and `#specimen-title`. This card has different class and ID names. Read `index.html` to find `class="care-tip"` and `id="sea-star-title"`, then add your rules in `style.css`.
+A class can label a group. An **ID** identifies one element in a document. The supplied heading has `id="sea-star-title"`. An ID selector begins with `#`:
 
-Use an element selector for both paragraphs, a class selector for the care tip, and an ID selector for the heading. You do not need to change the HTML or add padding.
+```css
+#page-title { color: navy; }
+```
+
+This example selects `id="page-title"`; your page uses a different ID. Read `index.html` before writing the selector. The `#` at the start of a selector means ID; in a declaration such as `color: #7a1fa2`, it begins a color code instead.
+
+Keep IDs unique. For repeated visual styling, classes are usually the better choice.
 
 ## Your Tasks
 
-1. Set `line-height: 1.6;` in a `p` rule.
-2. Set `background-color: #fff4cc;` in a `.care-tip` rule.
-3. Set `color: #7a1fa2;` in a `#sea-star-title` rule.
+1. Add a `#sea-star-title` rule in `style.css` with `color: #7a1fa2;`.
 
-## Check the scope
-
-Run after each change. Both paragraphs should have the requested line spacing; only the care tip should gain a yellow background. The heading should turn purple without recoloring the paragraphs. Submit to check each rule.
+Use **Run** to inspect your change, then **Submit** to check it.

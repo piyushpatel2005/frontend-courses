@@ -1,26 +1,20 @@
 ---
-title: "Scoreboard Pattern"
+title: Average a list of scores
 slug: scoreboard-pattern
 order: 2
 language: javascript
-lesson_type: interactive
-summary: "An array keeps related scores together. To find their average, add the values and divide by the number of values."
-seo_title: "Student Scoreboard | Introduction to JavaScript"
-seo_description: "An array keeps related scores together. To find their average, add the values and divide by the number of values."
-seo_keywords: javascript, interactive demo, practical programming
+runtime: pyodide
+lesson_type: coding
+summary: "Combine a running total with array length to calculate an average."
+seo_title: "Calculate an array average | Introduction to JavaScript"
+seo_description: "Use a for...of loop and array length to average a changing list of scores, with an explicit empty-list result."
+seo_keywords: javascript, arrays, average, for of, length
+hints:
+  - "Start `total` at zero and add each score with `+=`."
+  - "Divide the completed total by `scores.length`."
 ---
 
-
-An array keeps related scores together. To find their average, add the values and divide by the number of values.
-
-```javascript run
-const practiceScores = [72, 88, 80];
-const total = practiceScores[0] + practiceScores[1] + practiceScores[2];
-const average = total / practiceScores.length;
-console.log(`Average: ${average}`);
-```
-
-Run the example: the average is 80. The sum above works for exactly three values. A loop handles a list whose length may change:
+A running total tells you how much is in a list. An **average** divides that total by the number of items. This is a new use for the loop and accumulator you already know.
 
 ```javascript run
 const practiceScores = [72, 88, 80];
@@ -31,4 +25,12 @@ for (const score of practiceScores) {
 console.log(`Average: ${total / practiceScores.length}`);
 ```
 
-`for...of` gives `score` each array value in turn, not its index. Both blocks produce the same result, but the second keeps working if a fourth score is added. The next lesson asks you to put that calculation in a function so it works on different nonempty lists.
+The total is `240` and the length is `3`, so the average is `80`. Add `100` to the list and Run again: the same loop handles the extra item without another addition statement.
+
+An empty list has length zero, so it has no score average. The supplied function returns `null` for that case before doing any division. This choice keeps “no scores” different from an average of zero. For this exercise every input is an array of numbers; checking each item's type is outside the task.
+
+## Your Tasks
+
+1. Complete the nonempty path in `averageScore(scores)`: sum the scores with `for...of`, then return the total divided by `scores.length`.
+
+Replace the marked temporary return in `script.js`. Keep the supplied empty-list guard and calls. Run and inspect averages for lists of different lengths, including a score of zero. Submit checks the completed calculation as one outcome.

@@ -7,6 +7,7 @@ test("Step 2: Regular", () => {
 });
 
 test("Step 3: Express", () => {
+  assert.match(OUTPUT, /^Extra fees: 3,0$/m);
   assert.match(OUTPUT, new RegExp("^Express:\\ PK\\-7:\\ express\\ \\$10\\ \\|\\ PK\\-2:\\ express\\ \\$7$", "m"), "Step 3: expected Express: PK-7: express $10 | PK-2: express $7");
 });
 

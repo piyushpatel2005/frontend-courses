@@ -1,47 +1,24 @@
-// Step 1
+const scores = [84, 91, 76];
 
-const scores = [84,91,76];
-
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Scores: ${JSON.stringify(scores)}`);
-} catch (error) {
-  console.log("Step 1 pending");
-}
-
-// Step 2
-
+// Supplied from the previous lesson.
 function courseAverage(values) {
+  if (values.length === 0) return null;
   let total = 0;
   for (const value of values) total += value;
   return total / values.length;
 }
 
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Averages: ${courseAverage([84,91,76])},${courseAverage([2,4])},${courseAverage([7])}`);
-} catch (error) {
-  console.log("Step 2 pending");
-}
-
-// Step 3
-
 function topScore(values) {
   let top = values[0];
-  for (const value of values) { if (value > top) top = value; }
+  for (const value of values) {
+    if (value > top) top = value;
+  }
   return top;
 }
 
-// Supplied probe: leave this in place.
-
-try {
-  console.log(`Tops: ${topScore([3,8,4])},${topScore([-5,-2,-9])},${topScore([7])}`);
-} catch (error) {
-  console.log("Step 3 pending");
-}
-
-// Step 4
-
+// Supplied probes: leave these calls in place.
 console.log(`Average: ${courseAverage(scores)} | Top: ${topScore(scores)}`);
+console.log(`Middle: ${topScore([3, 8, 4])}`);
+console.log(`Negative: ${topScore([-5, -2, -9])}`);
+console.log(`Single: ${topScore([7])}`);
+console.log(`Repeated: ${topScore([4, 4])}`);
