@@ -12,11 +12,11 @@ hints: ["Use sibling headings in the order `<h3>`, `<h4>`, `<h5>`, `<h6>`; do no
 runtime: "srcdoc"
 ---
 
-In the previous lesson, you saw how heading levels create a document outline. Now you will practice extending an outline with deeper levels.
+HTML provides six levels of headings from `h1` to `h6`.
 
 The starter file provides an `<h1>` page title and two `<h2>` sections. Under the first section, you will add increasingly specific subsections using `<h3>` to `<h6>`.
 
-HTML has six heading levels. An `h3` introduces a subsection of an `h2`. The headings `h4`, `h5`, and `h6` represent progressively deeper levels. Most pages need only two or three levels. This practice uses all six to make their order explicit. 
+An `h3` introduces a subsection of an `h2`. The headings `h4`, `h5`, and `h6` represent progressively deeper levels. Most pages need only two or three levels. This practice uses all six to make their order explicit. 
 
 ```html
 <h2>Plants</h2>
@@ -32,7 +32,6 @@ Keep the already included headings and edit `index.html`. You can use any text o
 2. After it, add an `<h4>` naming a sub-topic.
 3. After it, add an `<h5>` naming a detail.
 4. After it, add an `<h6>` with a final detail.
-5. Add an HTML comment immediately above the new `<h3>` explaining what the detail headings describe.
 
 ## Check Your Page
 

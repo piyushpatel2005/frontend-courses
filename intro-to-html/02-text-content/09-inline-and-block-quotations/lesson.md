@@ -22,7 +22,9 @@ A quotation can fit inside a sentence or stand on its own. You can use `q` for t
 
 ![A sentence holds an inline quotation, while a separate block quotation holds its own paragraph.](quotation-structure.svg)
 
-The short quote `q` can be inside its paragraph. The separate quotation `blockquote` contains its own paragraph. Do not use `blockquote` only to indent ordinary text.
+The short quote `q` can be inside its paragraph. 
+
+The separate quotation `blockquote` contains its own paragraph. Do not use `blockquote` only to indent ordinary text.
 
 
 ## Exercise
@@ -32,4 +34,4 @@ Edit `index.html` to mark the two supplied sample quotations.
 1. In the first paragraph, wrap only `Return books here.` with `<q>`.
 2. Wrap the entire second paragraph in a `<blockquote>` so the paragraph is inside the quotation.
 
-Run to compare the structures, then Submit.
+**Run** to compare the structures, then **Submit**.

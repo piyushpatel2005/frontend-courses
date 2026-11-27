@@ -11,10 +11,16 @@ seo_keywords: ["HTML", "heading hierarchy", "HTML practice"]
 runtime: "srcdoc"
 ---
 
-The main heading identifies a page. It covers overall theme of the webpage. A webpage may consists of multiple sections, just like a book which can have different topics. Section headings divide its content into topics. You can use different hierarchical headings to represent this hierarchy in your web document. For example, in below snippet of code, we have a web page on Cooking notes which is the `h1`. It consists of two sections *Ingredients* and *Method* both wrapped in `h2` heading.
+Now that you've  idea about the HTML structure, let's learn different elements.
+
+The main heading identifies the overall page content. A webpage may consists of multiple sections, just like a book which can have different topic sections. Section headings divide its content into topics. 
+
+You can use different hierarchical headings to represent this hierarchy in your web document. You can use `h1` to represent the main heading and then each section would have their own headings using `h2` tags. 
+
+Take a look at below example.
 
 ```html
-<h1>Cooking notes</h1>
+<h1>Cooking Notes</h1>
 <h2>Ingredients</h2>
 <p>Choose fresh vegetables.</p>
 <h2>Method</h2>

@@ -12,24 +12,26 @@ hints: ["Put `<title>` in `<head>` and visible elements in `<body>`.", "A source
 runtime: "srcdoc"
 ---
 
-In the previous lesson, you saw the complete structure of an HTML5 page. In this lesson, you will edit small parts of the code to solidify your understanding.
+In the previous lesson, you learned about complete HTML5 page structure. In this lesson, you will build one. Before moving on, let's take a small detour to comments.
 
-A source comment starts with `<!--` and ends with `-->`. It explains code without appearing in the preview. Do not put private information in comments. Remember, this is only used for code understanding and browser will ignore your comments when the page is rendered.
+## Comments
+A source code file comment starts with `<!--` and ends with `-->`. It explains code, but it's not displayed on the browser. 
 
 ```html
 <!-- Opening information -->
 <h1>Library hours</h1>
 ```
 
-Above code will only display the heading.
+Above code will only display the heading part in browser.
+Let's get back to creating your HTML page.
 
 ## Exercise
 
 Edit `index.html` to complete the following tasks.
 
-1. Give the existing `title` a non-empty document title. Again, title will not be visible in the preview.
-2. Add exactly one non-empty `<h1>` inside `<body>` with a heading of your choice. Make sure to include the accompanying closing tag.
-3. Add a non-empty `p` inside `<body>` with a paragraph of text.
+1. Give the existing page `title` a non-empty document title. Again, title will not be visible in the preview.
+2. Add exactly one non-empty `h1` inside `body` with a heading of your choice. Make sure to include the accompanying closing tag.
+3. Add a non-empty `p` inside `body` with a paragraph of text right below `h1` element.
 4. Add a non-empty descriptive HTML comment of your own immediately above the `<h1>` inside the body.
 
 ## Check Your Page

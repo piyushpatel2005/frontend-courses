@@ -12,19 +12,23 @@ hints: ["Use one `<h1>` and a separate `<p>` for each paragraph."]
 runtime: "srcdoc"
 ---
 
-In the previous lesson, you added text inside supplied `h1` and `p` elements. Now write those elements yourself inside the supplied webpage code.
+In the previous lesson, you added text inside supplied `h1` and `p` elements. Now in this lesson, you will write those elements yourself inside the supplied webpage code.
 
-The starter file already has the document structure. Your job is to add the visible content inside the `<body>`.
+## Nested Elements
 
-Each paragraph needs its own opening `<p>` and closing `</p>` tag. The heading uses `<h1>` and `</h1>`.
+The starter code includes a new tag0 `body` and inside this `h1` and `p1` tags could be included. You can also say that `h1` and `p` tags are nested inside the `body` tag.
 
-For this short page, you want to add single heading and couple of paragraphs with information like below. This is just an example code.
+For this short page, you want to add single heading and couple of paragraphs with information like below.
 
 ```html
-<h1>Kitchen notes</h1>
-<p>Recipes to try next.</p>
-<p>Keep a note of ingredient changes.</p>
+<body>
+    <h1>Kitchen notes</h1>
+    <p>Recipes to try next.</p>
+    <p>Keep a note of ingredient changes.</p>
+</body>
 ```
+
+> Tip: It's very easy to forget about closing tags. Always make sure you correctly close the tags.
 
 ## Exercise
 
@@ -36,4 +40,4 @@ Now, it's your turn. Edit `index.html` between `<body>` and `</body>`.
 
 ## Check Your Page
 
-Press **Run** to see your heading followed by two paragraphs. Press **Submit** to check each task. If text disappears or runs into the wrong element, compare your opening and closing tags.
+Press **Run** to see your heading followed by two paragraphs. Press **Submit** to check each task.

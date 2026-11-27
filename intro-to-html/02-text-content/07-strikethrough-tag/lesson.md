@@ -1,10 +1,10 @@
 ---
 title: "Marking outdated text"
-slug: "marking-outdated-text"
+slug: "strikethrough-text"
 order: 7
 language: "html"
 lesson_type: "coding"
-summary: "Mark outdated wording while leaving its replacement current."
+summary: "Mark outdated wording while leaving its replacement current using strikethrough."
 seo_title: "Marking outdated text | Introduction to HTML"
 seo_description: "Mark outdated wording while leaving its replacement current."
 seo_keywords: ["HTML", "marking outdated text", "HTML practice"]

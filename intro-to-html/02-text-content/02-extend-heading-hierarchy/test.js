@@ -25,14 +25,3 @@ test("fine detail has an h6 after h5", () => {
   assert.notEqual(h6.textContent.trim(), "", "Write the fine detail");
   assert.equal(h6.previousElementSibling?.tagName, "H5", "Put <h6> below <h5>");
 });
-
-test("source-only comment introduces the detail headings", () => {
-  const heading = document.querySelector("body h3");
-  assert.exists(heading, "Add the detail headings first");
-  // Whitespace between the comment and the heading is normal in formatted HTML.
-  let node = heading.previousSibling;
-  while (node && node.nodeType === 3 && !node.textContent.trim()) node = node.previousSibling;
-  assert.equal(node?.nodeType, 8, "Add a comment directly above the <h3>");
-  assert.equal(/^\s*TODO:\s*Step/i.test(node.textContent), false, "Write your own source note, not a supplied TODO marker");
-  assert.notEqual(node.textContent.trim(), "", "Explain the detail headings in the comment");
-});

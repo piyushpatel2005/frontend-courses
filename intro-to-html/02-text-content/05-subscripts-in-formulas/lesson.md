@@ -11,7 +11,7 @@ seo_keywords: ["HTML", "subscripts in formulas", "HTML practice"]
 runtime: "srcdoc"
 ---
 
-There are also few other inline elements that you can use inside a text content. For example, chemical formulas often need some characters below the text baseline. Wrap those characters in `<sub>` (subscript text) tag.
+There are also few other inline elements that you can use inside a text content. For example, chemical formulas often need some characters below the text baseline. Yon can use subscript (`sub`) tag to represent this.
 
 ```html
 <p>Carbon dioxide: CO<sub>2</sub></p>
@@ -23,6 +23,6 @@ Only the digit is lowered. Wrapping the entire formula would lose that relations
 
 Edit `index.html` without changing the supplied words or punctuation.
 
-1. Wrap only the `2` in `H2O` with `<sub>`.
+1. Wrap only the `2` in `H2O` with `sub`.
 
 Run to see the lowered digit, then Submit. The next lesson raises characters for exponents and note markers.

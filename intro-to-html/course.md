@@ -6,6 +6,7 @@ title: Introduction to HTML
 description: "Learn HTML through focused coding practice: text, lists, links, tables, forms, semantic structure, and three small page projects."
 language: html
 level: Beginner
+lesson_layout: three-column
 sort_order: 1
 modules:
   - slug: introduction
