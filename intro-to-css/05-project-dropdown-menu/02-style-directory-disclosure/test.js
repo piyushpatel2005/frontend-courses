@@ -1,7 +1,7 @@
 // Use the real iframe's computed styles; only selector/source lessons inspect CSSOM.
 function each(selector, check) {
   const elements = Array.from(document.querySelectorAll(selector));
-  assert.equal(elements.length > 0, true, 'Keep the supplied ' + selector + ' elements.');
+  assert.equal(elements.length > 0, true, 'Keep the supplied `' + selector + '` elements.');
   elements.forEach(element => check(getComputedStyle(element), element));
 }
 function valueFor(property, value, target) {
@@ -16,7 +16,7 @@ function valueFor(property, value, target) {
   finally { probe.remove(); }
 }
 function expectStyle(selector, property, value) {
-  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set ' + selector + ' ' + property + ' to ' + value + '.'));
+  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set `' + selector + '` `' + property + '` to `' + value + '`.'));
 }
 function sourceRules(source = 'external') {
   const nodes = source === 'external'
@@ -26,12 +26,12 @@ function sourceRules(source = 'external') {
 }
 function declaration(selector, property, source = 'external') {
   const rules = sourceRules(source).filter(rule => rule.selectorText?.split(',').map(s => s.trim()).includes(selector) && rule.style.getPropertyValue(property));
-  assert.equal(rules.length > 0, true, 'Add a ' + selector + ' rule with ' + property + ' in ' + source + ' CSS.');
+  assert.equal(rules.length > 0, true, 'Add a `' + selector + '` rule with `' + property + '` in ' + source + ' CSS.');
   return rules[rules.length - 1].style;
 }
 function expectDeclared(selector, property, value, source = 'external') {
   const style = declaration(selector, property, source);
-  assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use ' + value + ' for ' + selector + ' ' + property + '.');
+  assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use `' + value + '` for `' + selector + '` `' + property + '`.');
 }
 
 test('Closed submenu has an authored hiding rule',()=>{assert.equal(declaration('.submenu','display').display,'none');const d=document.querySelector('.menu-item'),old=d.open;try{d.open=false;expectStyle('.submenu','display','none');}finally{d.open=old;}});

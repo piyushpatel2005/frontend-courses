@@ -1,7 +1,7 @@
 test("Delivery group has a legend", () => {
   const el = document.querySelector("fieldset#delivery > legend:first-child");
-  assert.exists(el, "Inside the empty delivery fieldset, add a first-child <legend> containing Delivery window.");
-  assert.equal(el.textContent.replace(/\s+/g, " ").trim() === "Delivery window", true, "Inside the empty delivery fieldset, add a first-child <legend> containing Delivery window.");
+  assert.exists(el, "Inside the empty delivery `fieldset`, add a first-child `<legend>` containing Delivery window.");
+  assert.equal(el.textContent.replace(/\s+/g, " ").trim() === "Delivery window", true, "Inside the empty delivery `fieldset`, add a first-child `<legend>` containing Delivery window.");
 });
 
 test("Two delivery choices share a group", () => {
@@ -9,5 +9,5 @@ test("Two delivery choices share a group", () => {
 });
 
 test("One delivery choice is selected initially", () => {
-  assert.equal(document.querySelectorAll("#delivery input[type=radio][checked]").length,1,"Mark exactly one radio checked");
+  assert.equal(document.querySelectorAll("#delivery input[type=radio][checked]").length,1,"Mark exactly one radio `checked`");
 });

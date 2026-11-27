@@ -12,8 +12,8 @@ test("Favourite click adds active without removing note", () => withPreviewLayou
     card.classList.remove("active");
     document.querySelector("#favourite").click();
     document.querySelector("#favourite").click();
-    assert.equal(card.classList.contains("active"), true, "Add the active class");
-    assert.equal(card.classList.contains("note"), true, "Keep the note class");
+    assert.equal(card.classList.contains("active"), true, "Add the `active` class");
+    assert.equal(card.classList.contains("note"), true, "Keep the `note` class");
   } finally {
     card.setAttribute("class", originalClass);
     status.textContent = originalText;
@@ -44,8 +44,8 @@ test("Remove click clears only active", () => withPreviewLayout(() => {
     card.classList.add("active");
     document.querySelector("#unfavourite").click();
     document.querySelector("#unfavourite").click();
-    assert.equal(card.classList.contains("active"), false, "Remove the active class");
-    assert.equal(card.classList.contains("note"), true, "Keep the note class");
+    assert.equal(card.classList.contains("active"), false, "Remove the `active` class");
+    assert.equal(card.classList.contains("note"), true, "Keep the `note` class");
   } finally {
     card.setAttribute("class", originalClass);
     status.textContent = originalText;

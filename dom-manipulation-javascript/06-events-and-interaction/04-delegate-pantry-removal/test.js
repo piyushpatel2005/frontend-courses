@@ -33,7 +33,7 @@ test("One parent listener handles existing and newly added buttons", () => withP
     assert.equal(outside.isConnected, true, "Do not listen for removal across the whole document");
     const first = pantry.querySelector("li");
     first.querySelector("span").click();
-    assert.equal(first.isConnected, false, "Connect the handler to #pantry");
+    assert.equal(first.isConnected, false, "Connect the handler to `#pantry`");
     document.querySelector("#add-item").click();
     const fresh = pantry.lastElementChild;
     fresh.click();

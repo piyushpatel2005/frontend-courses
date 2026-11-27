@@ -49,7 +49,7 @@ test("rejects invalid budgets without using the API", async () => {
     let calls = 0; let caught;
     const api = async () => { calls++; return {}; };
     try { await globalThis.deliverScore(api, 7, budget); } catch (error) { caught = error; }
-    assert.equal(caught instanceof Error, true, "Reject with an Error");
+    assert.equal(caught instanceof Error, true, "Reject with an `Error`");
     assert.equal(caught.message, "No attempts allowed");
     assert.equal(calls, 0, "Validate the budget before calling the API");
   }
@@ -64,7 +64,7 @@ test("reports the returned score and attempt count", async () => {
         assert.equal(score, 87); assert.equal(limit, 3);
         let failures = 0;
         for (let i = 0; i < 3; i++) { try { await api(score); } catch { failures++; } }
-        assert.equal(failures, 2, "Use createScoreApi(2)");
+        assert.equal(failures, 2, "Use `createScoreApi(2)`");
         return result;
       };
       await globalThis.reportDelivery();

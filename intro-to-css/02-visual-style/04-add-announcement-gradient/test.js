@@ -1,7 +1,7 @@
 // Use the real iframe's computed styles; only selector/source lessons inspect CSSOM.
 function each(selector, check) {
   const elements = Array.from(document.querySelectorAll(selector));
-  assert.equal(elements.length > 0, true, 'Keep the supplied ' + selector + ' elements.');
+  assert.equal(elements.length > 0, true, 'Keep the supplied `' + selector + '` elements.');
   elements.forEach(element => check(getComputedStyle(element), element));
 }
 function valueFor(property, value, target) {
@@ -16,7 +16,7 @@ function valueFor(property, value, target) {
   finally { probe.remove(); }
 }
 function expectStyle(selector, property, value) {
-  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set ' + selector + ' ' + property + ' to ' + value + '.'));
+  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set `' + selector + '` `' + property + '` to `' + value + '`.'));
 }
 
 test("Announcement has a violet fallback", () => {

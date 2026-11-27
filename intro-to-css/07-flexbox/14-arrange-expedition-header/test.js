@@ -18,9 +18,9 @@ function declarations(element, property) {
 }
 function expectProperty(selector, property, value) {
   const element = document.querySelector(selector);
-  assert.exists(element, 'Keep the supplied ' + selector + ' element.');
-  assert.equal(declarations(element, property).includes(value), true, 'Set ' + property + ': ' + value + ' on ' + selector + '.');
-  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure ' + property + ': ' + value + ' applies to ' + selector + '.');
+  assert.exists(element, 'Keep the supplied `' + selector + '` element.');
+  assert.equal(declarations(element, property).includes(value), true, 'Set `' + property + ': ' + value + '` on `' + selector + '`.');
+  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure `' + property + ': ' + value + '` applies to `' + selector + '`.');
 }
 // Submit can run in a 1px iframe. Vary available space, not the answer.
 function atLayoutWidths(element, check) {
@@ -58,7 +58,7 @@ test('Center the navigation items.', async () => {
   await waitForLayout();
   expectProperty('.nav-row', 'align-items', 'center');
   const row = document.querySelector('.nav-row');
-  assert.equal(getComputedStyle(row).display, 'flex', 'First make .nav-row a flex container; align-items must align flex items.');
+  assert.equal(getComputedStyle(row).display, 'flex', 'First make `.nav-row` a flex container; `align-items` must align flex items.');
   atLayoutWidths(row, () => {
     const groups = rects('.nav-row');
     assert.equal(Math.abs(groups[0].height - groups[1].height) > 2, true, 'Keep the supplied differently sized navigation groups.');

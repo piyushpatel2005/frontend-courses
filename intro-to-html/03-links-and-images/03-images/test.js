@@ -1,6 +1,6 @@
 test("page has two public images", () => {
   const images = document.querySelectorAll("body img");
-  assert.equal(images.length >= 2, true, "Add at least two <img> elements");
+  assert.equal(images.length >= 2, true, "Add at least two `<img>` elements");
   Array.from(images).forEach(img => {
     const source = img.getAttribute("src") || "";
     let url;
@@ -11,14 +11,14 @@ test("page has two public images", () => {
 
 test("both images describe their content", () => {
   const images = document.querySelectorAll("body img");
-  assert.equal(images.length >= 2, true, "Add both images before writing alt text");
-  Array.from(images).forEach(img => assert.notEqual((img.getAttribute("alt") || "").trim(), "", "Give each image descriptive alt text"));
+  assert.equal(images.length >= 2, true, "Add both images before writing `alt` text");
+  Array.from(images).forEach(img => assert.notEqual((img.getAttribute("alt") || "").trim(), "", "Give each image descriptive `alt` text"));
 });
 
 test("an image reserves width and height", () => {
   const sized = Array.from(document.querySelectorAll("body img")).some(img =>
     ["width", "height"].every(name => /^\d+$/.test(img.getAttribute(name) || "") && Number(img.getAttribute(name)) > 0));
-  assert.equal(sized, true, "Give one image positive whole-number width and height values without px");
+  assert.equal(sized, true, "Give one image positive whole-number `width` and `height` values without `px`");
 });
 
 test("an image links to a page", () => {

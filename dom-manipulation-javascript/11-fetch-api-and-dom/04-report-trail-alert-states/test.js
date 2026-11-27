@@ -36,7 +36,7 @@ test("reject HTTP failure before any JSON read", () => withPreviewLayout(() => {
   let thrown=false;
   // A valid JSON error body must still fail the status check.
   try {window.checkAlertResponse(new Response("[]",{status:503}));} catch(error) {thrown=true;}
-  assert.equal(thrown,true,"Throw when response.ok is false");
+  assert.equal(thrown,true,"Throw when `response.ok` is `false`");
 }));
 test("a network rejection clears old alerts and reports failure", () => withPreviewLayout(async () => {
   const original=window.mockFetch;

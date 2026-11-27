@@ -58,7 +58,7 @@ test("The insertion helper transfers a fragment's two children", () => withPrevi
     const cards = [...list.children];
     assert.equal(cards.length, 3, "Append exactly two copies");
     assert.equal(cards.map(card => card.querySelector(".exhibit-name")?.textContent).join("|"), "Clay vessel|Woven basket|Glass bead");
-    assert.exists(fragment, "Insert the prepared DocumentFragment into the list");
+    assert.exists(fragment, "Insert the prepared `DocumentFragment` into the list");
     assert.equal(fragment.childNodes.length, 0, "Its children should move out of the fragment");
     for (const card of cards) assert.equal(card.querySelector("span")?.textContent, "Collection item");
     window.addExhibits();

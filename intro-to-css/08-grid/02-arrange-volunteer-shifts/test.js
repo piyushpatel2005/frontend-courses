@@ -18,9 +18,9 @@ function declarations(element, property) {
 }
 function expectProperty(selector, property, value) {
   const element = document.querySelector(selector);
-  assert.exists(element, 'Keep the supplied ' + selector + ' element.');
-  assert.equal(declarations(element, property).includes(value), true, 'Set ' + property + ': ' + value + ' on ' + selector + '.');
-  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure ' + property + ': ' + value + ' applies to ' + selector + '.');
+  assert.exists(element, 'Keep the supplied `' + selector + '` element.');
+  assert.equal(declarations(element, property).includes(value), true, 'Set `' + property + ': ' + value + '` on `' + selector + '`.');
+  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure `' + property + ': ' + value + '` applies to `' + selector + '`.');
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
@@ -35,7 +35,7 @@ test('Create three equal fractional columns.', async () => {
   await waitForLayout();
   expectProperty('.workshop-grid', 'display', 'grid');
   const grid = document.querySelector('.workshop-grid');
-  assert.equal(declarations(grid, 'grid-template-columns').some(value => /^repeat\(\s*3\s*,\s*1fr\s*\)$/i.test(value)), true, 'Use repeat(3, 1fr) for the three tracks.');
+  assert.equal(declarations(grid, 'grid-template-columns').some(value => /^repeat\(\s*3\s*,\s*1fr\s*\)$/i.test(value)), true, 'Use `repeat(3, 1fr)` for the three tracks.');
   // Resize only the available space, never the learner's track declaration.
   // Fixed pixel tracks must not pass just because they fit one preview width.
   const originalStyle = grid.getAttribute('style');

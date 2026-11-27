@@ -6,13 +6,13 @@ test("schedules the delayed entry before finishing", async () => {
     const order = ["Opening"];
     let calls = 0;
     globalThis.scheduleDelayed(order, () => { calls++; assert.equal(order.join("|"), "Opening|Closing|Delayed"); });
-    assert.equal(order.join("|"), "Opening", "Do not append Delayed immediately");
+    assert.equal(order.join("|"), "Opening", "Do not append `Delayed` immediately");
     assert.equal(calls, 0, "Do not finish before the timer fires");
     assert.equal(scheduled.length, 1, "Schedule one timer");
     assert.equal(scheduled[0].ms, 0, "Use a zero-delay timer");
     order.push("Closing");
     scheduled[0].callback();
-    assert.equal(calls, 1, "Call finish once, after appending Delayed");
+    assert.equal(calls, 1, "Call `finish` once, after appending `Delayed`");
   } finally { globalThis.setTimeout = original; }
   const actual = ["Before"];
   const done = new Promise(resolve => globalThis.scheduleDelayed(actual, resolve));

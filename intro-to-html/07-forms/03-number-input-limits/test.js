@@ -1,7 +1,7 @@
 test("Quantity uses a number input", () => {
   const el = document.querySelector("input#quantity");
-  assert.exists(el, "Change its type from text to number.");
-  assert.equal(el.type === "number", true, "Change its type from text to number.");
+  assert.exists(el, "Change its `type` from `text` to `number`.");
+  assert.equal(el.type === "number", true, "Change its `type` from `text` to `number`.");
 });
 
 test("Quantity has the requested bounds", () => {

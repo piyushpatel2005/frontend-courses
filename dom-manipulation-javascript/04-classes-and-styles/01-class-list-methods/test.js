@@ -6,7 +6,7 @@ test("Adds active repeatedly while preserving existing classes", () => {
       card.setAttribute("class", initial);
       markProgramme();
       markProgramme();
-      assert.equal(card.classList.contains("active"), true, "Add active");
+      assert.equal(card.classList.contains("active"), true, "Add `active`");
       for (const name of initial.split(" ")) {
         assert.equal(card.classList.contains(name), true, "Preserve existing classes");
       }

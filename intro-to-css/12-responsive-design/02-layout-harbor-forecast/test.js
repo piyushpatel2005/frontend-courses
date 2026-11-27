@@ -2,7 +2,7 @@
 // Check that the authored value actually wins on every matching target.
 // Temporary probes normalize values; they never modify the learner's declaration.
 function applied(selector, property, value) {
- const els=[...document.querySelectorAll(selector)]; assert.equal(els.length>0,true,'Keep the supplied '+selector+' element.');
+ const els=[...document.querySelectorAll(selector)]; assert.equal(els.length>0,true,'Keep the supplied `'+selector+'` element.');
  for(const el of els){
   const probe=document.createElement('div'),s=getComputedStyle(el),box=el.getBoundingClientRect();
   probe.style.cssText='all:initial;position:absolute;visibility:hidden;box-sizing:border-box';
@@ -16,7 +16,7 @@ function applied(selector, property, value) {
    } else if(property==='transform-origin'){
     const expected=getComputedStyle(probe).transformOrigin.split(' ').map(Number.parseFloat),actual=s.transformOrigin.split(' ').map(Number.parseFloat);
     assert.equal(actual.every((v,i)=>Math.abs(v-expected[i])<1),true,'Keep the pivot at the requested edge.');
-   } else {assert.equal(s.getPropertyValue(property),getComputedStyle(probe).getPropertyValue(property),'Make '+property+' apply on '+selector+'.');}
+   } else {assert.equal(s.getPropertyValue(property),getComputedStyle(probe).getPropertyValue(property),'Make `'+property+'` apply on `'+selector+'`.');}
   } finally {probe.remove();}
  }
 }
@@ -52,13 +52,13 @@ function normalizedValue(property, value) {
 }
 
 test("Set .forecast grid-template-columns to 1fr in its normal rule.", () => {
-  assert.equal(normalizedValue("grid-template-columns", declaration(".forecast", "grid-template-columns", null)), normalizedValue("grid-template-columns", "1fr"), "Set .forecast grid-template-columns to 1fr in its normal rule.");
+  assert.equal(normalizedValue("grid-template-columns", declaration(".forecast", "grid-template-columns", null)), normalizedValue("grid-template-columns", "1fr"), "Set `.forecast` `grid-template-columns` to `1fr` in its normal rule.");
 
   if (!matchMedia('(min-width: 42rem)').matches) { const cols=getComputedStyle(document.querySelector('.forecast')).gridTemplateColumns.trim().split(/\s+/);assert.equal(cols.length,1,'Apply the matching forecast columns.'); }
 });
 
 test("Set .forecast grid-template-columns to repeat(2, 1fr) inside @media (min-width: 42rem).", () => {
-  assert.equal(normalizedValue("grid-template-columns", declaration(".forecast", "grid-template-columns", "(min-width: 42rem)")), normalizedValue("grid-template-columns", "repeat(2, 1fr)"), "Set .forecast grid-template-columns to repeat(2, 1fr) inside @media (min-width: 42rem).");
+  assert.equal(normalizedValue("grid-template-columns", declaration(".forecast", "grid-template-columns", "(min-width: 42rem)")), normalizedValue("grid-template-columns", "repeat(2, 1fr)"), "Set `.forecast` `grid-template-columns` to `repeat(2, 1fr)` inside `@media (min-width: 42rem)`.");
 
   if (matchMedia('(min-width: 42rem)').matches) { const cols=getComputedStyle(document.querySelector('.forecast')).gridTemplateColumns.trim().split(/\s+/);assert.equal(cols.length,2,'Apply the matching forecast columns.'); }
 });

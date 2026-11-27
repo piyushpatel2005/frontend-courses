@@ -6,7 +6,7 @@ test("Reads the target and finds its nearest removal button", () => {
   }
   assert.equal(findRemoveButton({target: row, currentTarget: row}), null, "Ignore plain row clicks");
   button.removeAttribute("data-remove");
-  assert.equal(findRemoveButton({target: span, currentTarget: row}), null, "Require the data-remove marker");
+  assert.equal(findRemoveButton({target: span, currentTarget: row}), null, "Require the `data-remove` marker");
   button.dataset.remove = "";
   assert.equal(findRemoveButton({target: nested, currentTarget: row}), button, "Read the current target structure each time");
 });

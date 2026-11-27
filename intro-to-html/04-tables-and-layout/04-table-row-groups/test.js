@@ -12,20 +12,20 @@ function checkRow(row, values, tags) {
 }
 test("Header row is separate from schedule entries", () => {
   const table = document.querySelector("body > table"), head = table?.tHead;
-  assert.exists(head, "Move the label row into thead");
-  assert.equal(head.previousElementSibling?.tagName, "CAPTION", "Put thead after caption");
-  assert.equal(head.nextElementSibling?.tagName, "TBODY", "Put thead before tbody");
+  assert.exists(head, "Move the label row into `thead`");
+  assert.equal(head.previousElementSibling?.tagName, "CAPTION", "Put `thead` after `caption`");
+  assert.equal(head.nextElementSibling?.tagName, "TBODY", "Put `thead` before `tbody`");
   assert.equal(head.rows.length, 1, "Keep one header row");
   checkRow(head.rows[0], ["Time", "Day", "Station"], ["TH", "TH", "TH"]);
   [...head.rows[0].cells].forEach(cell => assert.equal(cell.getAttribute("scope"), "col", "Keep column scopes"));
   assert.equal(table.tBodies.length, 1, "Keep the existing body group");
-  assert.equal(table.tBodies[0].rows.length, 2, "Keep only the two entries in tbody");
+  assert.equal(table.tBodies[0].rows.length, 2, "Keep only the two entries in `tbody`");
   checkRow(table.tBodies[0].rows[0], ["10:00", "Saturday", "Bike repair"], ["TH", "TD", "TD"]);
   checkRow(table.tBodies[0].rows[1], ["11:00", "Sunday", "Book mending"], ["TH", "TD", "TD"]);
 });
 test("Footer summarizes the two-day schedule", () => {
   const foot = document.querySelector("body > table > tfoot");
-  assert.exists(foot, "Add tfoot after tbody");
+  assert.exists(foot, "Add `tfoot` after `tbody`");
   assert.equal(foot.previousElementSibling?.tagName, "TBODY", "Put the footer after the entries");
   assert.equal(foot.rows.length, 1, "Use one summary row");
   checkRow(foot.rows[0], ["Total", "2 days", "2 sessions"], ["TH", "TD", "TD"]);

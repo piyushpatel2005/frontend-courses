@@ -12,7 +12,7 @@ test("awaits the user before dependent lookups", async () => {
     Promise.resolve(pending).then(() => { settled = true; }, () => { settled = true; });
     for (let i = 0; i < 8; i++) await Promise.resolve();
     assert.equal(started.join(","), "user", "Request only the user while it is pending");
-    assert.equal(settled, false, "Await the user before completing loadDashboard");
+    assert.equal(settled, false, "Await the user before completing `loadDashboard`");
   } finally {
     release({ id: 42, name: "Guest" });
     await Promise.resolve(pending).catch(() => {});
@@ -70,7 +70,7 @@ test("returns the fallback for each rejected fixture", async () => {
       globalThis.fetchNotifications = async () => [];
       globalThis[failed] = async () => { throw new Error("Offline"); };
       const data = await globalThis.loadDashboard();
-      assert.equal(data?.userName, "Unknown", "Catch a rejection from " + failed);
+      assert.equal(data?.userName, "Unknown", "Catch a rejection from `" + failed + "`");
       assert.equal(data?.postCount, 0); assert.equal(data?.unreadCount, 0);
     }
   } finally { keys.forEach((key, i) => { globalThis[key] = saved[i]; }); }

@@ -2,7 +2,7 @@
 // Check that the authored value actually wins on every matching target.
 // Temporary probes normalize values; they never modify the learner's declaration.
 function applied(selector, property, value) {
- const els=[...document.querySelectorAll(selector)]; assert.equal(els.length>0,true,'Keep the supplied '+selector+' element.');
+ const els=[...document.querySelectorAll(selector)]; assert.equal(els.length>0,true,'Keep the supplied `'+selector+'` element.');
  for(const el of els){
   const probe=document.createElement('div'),s=getComputedStyle(el),box=el.getBoundingClientRect();
   probe.style.cssText='all:initial;position:absolute;visibility:hidden;box-sizing:border-box';
@@ -16,7 +16,7 @@ function applied(selector, property, value) {
    } else if(property==='transform-origin'){
     const expected=getComputedStyle(probe).transformOrigin.split(' ').map(Number.parseFloat),actual=s.transformOrigin.split(' ').map(Number.parseFloat);
     assert.equal(actual.every((v,i)=>Math.abs(v-expected[i])<1),true,'Keep the pivot at the requested edge.');
-   } else {assert.equal(s.getPropertyValue(property),getComputedStyle(probe).getPropertyValue(property),'Make '+property+' apply on '+selector+'.');}
+   } else {assert.equal(s.getPropertyValue(property),getComputedStyle(probe).getPropertyValue(property),'Make `'+property+'` apply on `'+selector+'`.');}
   } finally {probe.remove();}
  }
 }
@@ -52,7 +52,7 @@ function normalizedValue(property, value) {
 }
 
 test("Set .schedule-head display to flex in its normal rule.", () => {
-  assert.equal(normalizedValue("display", declaration(".schedule-head", "display", null)), normalizedValue("display", "flex"), "Set .schedule-head display to flex in its normal rule.");
+  assert.equal(normalizedValue("display", declaration(".schedule-head", "display", null)), normalizedValue("display", "flex"), "Set `.schedule-head` `display` to `flex` in its normal rule.");
 
   applied('.schedule-head','display','flex');
 });
@@ -66,7 +66,7 @@ async function waitForLayout() {
 }
 test("Set .show-grid grid-template-columns to repeat(3, 1fr) in its normal rule.", async () => {
   await waitForLayout();
-  assert.equal(normalizedValue("grid-template-columns", declaration(".show-grid", "grid-template-columns", null)), normalizedValue("grid-template-columns", "repeat(3, 1fr)"), "Set .show-grid grid-template-columns to repeat(3, 1fr) in its normal rule.");
+  assert.equal(normalizedValue("grid-template-columns", declaration(".show-grid", "grid-template-columns", null)), normalizedValue("grid-template-columns", "repeat(3, 1fr)"), "Set `.show-grid` `grid-template-columns` to `repeat(3, 1fr)` in its normal rule.");
 
   withWidth(document.querySelector('.show-grid'),()=>{const g=document.querySelector('.show-grid'),a=[...g.children].map(e=>e.getBoundingClientRect());assert.equal(a.every(x=>Math.abs(x.width-a[0].width)<1.5&&Math.abs(x.top-a[0].top)<1.5),true,'Use equal columns in a row.');assert.equal(Math.abs(a[2].right-g.getBoundingClientRect().right)<1.5,true,'Fill the grid width.');});
 });

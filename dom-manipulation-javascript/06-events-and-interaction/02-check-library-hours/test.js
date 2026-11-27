@@ -9,7 +9,7 @@ test("The named handler updates the hours when called", () => withPreviewLayout(
   try {
     hours.textContent = "Not yet called";
     window.showHours();
-    assert.equal(hours.textContent, "Open until 6 pm", "Update #hours inside showHours");
+    assert.equal(hours.textContent, "Open until 6 pm", "Update `#hours` inside `showHours`");
   } finally { hours.textContent = saved; }
 }));
 test("Button activation, not setup, updates the hours", () => withPreviewLayout(() => {

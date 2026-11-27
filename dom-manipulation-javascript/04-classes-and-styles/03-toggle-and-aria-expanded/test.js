@@ -9,7 +9,7 @@ test("Toggle result keeps all panel states synchronized", () => {
     for (const open of [true, false, true, false]) {
       button.click();
       assert.equal(panel.classList.contains("is-open"), open, "Toggle the class on every click");
-      assert.equal(panel.classList.contains("note"), true, "Keep note");
+      assert.equal(panel.classList.contains("note"), true, "Keep `note`");
       assert.equal(panel.hidden, !open, "Use the returned boolean");
       assert.equal(button.getAttribute("aria-expanded"), String(open), "Keep expanded state synchronized");
     }

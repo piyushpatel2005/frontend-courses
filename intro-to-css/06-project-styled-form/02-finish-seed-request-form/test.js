@@ -11,7 +11,7 @@ function uses(selector, property) {
 test('Input margin separates it from the button', () => {
   const input = document.querySelector('input');
   const expected = parseFloat(getComputedStyle(document.documentElement).fontSize) * .75;
-  assert.equal(parseFloat(getComputedStyle(input).marginBottom), expected, 'Set input margin-bottom to .75rem.');
+  assert.equal(parseFloat(getComputedStyle(input).marginBottom), expected, 'Set `input` `margin-bottom` to `.75rem`.');
 });
 async function waitForLayout() {
   const deadline = performance.now() + 1500;
@@ -28,10 +28,10 @@ test('Focused input shows a dark-orange outline', async () => {
     input.focus();
     assert.equal(document.activeElement, input, 'The input must receive focus.');
     assert.equal(document.hasFocus() && input.matches(':focus'), true, 'The preview must acquire native focus before checking the outline.');
-    assert.equal(uses('input:focus', 'outline') || uses('input:focus', 'outline-color'), true, 'Style input:focus.');
+    assert.equal(uses('input:focus', 'outline') || uses('input:focus', 'outline-color'), true, 'Style `input:focus`.');
     const style = getComputedStyle(input);
-    assert.equal(style.outlineWidth, '3px', 'Use a 3px outline.');
-    assert.equal(style.outlineStyle, 'solid', 'Use a solid outline.');
-    assert.equal(style.outlineColor, 'rgb(154, 52, 18)', 'Use dark orange #9a3412.');
+    assert.equal(style.outlineWidth, '3px', 'Use a `3px` outline.');
+    assert.equal(style.outlineStyle, 'solid', 'Use a `solid` outline.');
+    assert.equal(style.outlineColor, 'rgb(154, 52, 18)', 'Use dark orange `#9a3412`.');
   } finally { input.blur(); if (previous !== document.body) previous?.focus(); }
 });

@@ -29,11 +29,11 @@ test("Optional phone", () => {
 test("Labeled reply group", () => {
   {
   const inputs = choices('radio');
-  assert.equal(inputs.length === 2 && ['email','phone'].every(value => inputs.some(i => i.value === value)), true, "Add exactly two reply radios with email and phone values");
+  assert.equal(inputs.length === 2 && ['email','phone'].every(value => inputs.some(i => i.value === value)), true, "Add exactly two reply radios with `email` and `phone` values");
 }
 {
   const inputs = choices('radio');
-  assert.equal(inputs.length === 2 && !!inputs[0].name.trim() && inputs.every(i => i.name === inputs[0].name && i.form === inputs[0].form), true, "Give reply radios one shared non-empty name");
+  assert.equal(inputs.length === 2 && !!inputs[0].name.trim() && inputs.every(i => i.name === inputs[0].name && i.form === inputs[0].form), true, "Give reply radios one shared non-empty `name`");
   const before = inputs.map(i => i.checked);
   try { inputs[0].checked = true; inputs[1].checked = true; assert.equal(inputs[0].checked, false, "Only one reply method can remain selected"); }
   finally { inputs.forEach((i,n) => { i.checked = before[n]; }); }
@@ -47,7 +47,7 @@ test("Labeled reply group", () => {
 test("Labeled explicit consent", () => {
   {
   const consent = document.querySelector('form input[type="checkbox"][name="consent"][value="yes"]');
-  assert.equal(enabled(consent) && consent.required, true, "Add the named, required consent checkbox with value=yes");
+  assert.equal(enabled(consent) && consent.required, true, "Add the named, `required` consent checkbox with `value=yes`");
   assert.equal(consent.defaultChecked, false, "Leave consent unchecked initially");
   const before = consent.checked;
   try { consent.checked = false; assert.equal(consent.validity.valueMissing, true, "Require the visitor to choose consent"); }
@@ -61,10 +61,10 @@ test("Labeled explicit consent", () => {
 
 test("Grouped topic options", () => {
     const select = document.querySelector('form select[name="topic"]');
-  assert.exists(select, "Keep the named Topic select");
+  assert.exists(select, "Keep the named Topic `select`");
   assert.equal([...select.labels].some(label => label.textContent.trim() === "Topic"), true, "Keep the connected Topic label");
   const groups = [...select.children];
-  assert.equal(groups.length, 2, "Group the three options into two optgroups");
+  assert.equal(groups.length, 2, "Group the three options into two `optgroup`s");
   assert.equal(groups.map(group => group.tagName + ':' + group.getAttribute('label')).join('|'), 'OPTGROUP:Community|OPTGROUP:Support', "Label the groups Community and Support");
   assert.equal([...groups[0].children].map(option => option.value + ':' + option.textContent.trim()).join('|'), 'booking:Room booking|volunteering:Volunteering', "Keep the Community options and values");
   assert.equal([...groups[1].children].map(option => option.value + ':' + option.textContent.trim()).join('|'), 'accessibility:Accessibility request', "Keep the Support option and value");

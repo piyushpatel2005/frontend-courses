@@ -18,9 +18,9 @@ function declarations(element, property) {
 }
 function expectProperty(selector, property, value) {
   const element = document.querySelector(selector);
-  assert.exists(element, 'Keep the supplied ' + selector + ' element.');
-  assert.equal(declarations(element, property).includes(value), true, 'Set ' + property + ': ' + value + ' on ' + selector + '.');
-  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure ' + property + ': ' + value + ' applies to ' + selector + '.');
+  assert.exists(element, 'Keep the supplied `' + selector + '` element.');
+  assert.equal(declarations(element, property).includes(value), true, 'Set `' + property + ': ' + value + '` on `' + selector + '`.');
+  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure `' + property + ': ' + value + '` applies to `' + selector + '`.');
 }
 function near(a, b) { return Math.abs(a - b) < 1.5; }
 function rects(selector) { return Array.from(document.querySelector(selector).children, element => element.getBoundingClientRect()); }
@@ -35,7 +35,7 @@ test('Add a one-rem gap in both directions.', async () => {
   await waitForLayout();
   const grid = document.querySelector('.event-grid'), style = getComputedStyle(grid);
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  assert.equal(declarations(grid, 'row-gap').includes('1rem') && declarations(grid, 'column-gap').includes('1rem'), true, 'Use gap: 1rem for both rows and columns.');
+  assert.equal(declarations(grid, 'row-gap').includes('1rem') && declarations(grid, 'column-gap').includes('1rem'), true, 'Use `gap: 1rem` for both rows and columns.');
   assert.equal(near(parseFloat(style.rowGap), rem) && near(parseFloat(style.columnGap), rem), true, 'Apply the gap in both directions.');
-  const old=grid.getAttribute('style');try{for(const width of [320,640]){grid.style.width=width+'px';const cards=rects('.event-grid');assert.equal(near(cards[1].left-cards[0].right,rem)&&near(cards[2].top-cards[0].bottom,rem),true,'Separate both track directions by 1rem.');}}finally{grid.getAttribute('style');if(old===null)grid.removeAttribute('style');else grid.setAttribute('style',old);}
+  const old=grid.getAttribute('style');try{for(const width of [320,640]){grid.style.width=width+'px';const cards=rects('.event-grid');assert.equal(near(cards[1].left-cards[0].right,rem)&&near(cards[2].top-cards[0].bottom,rem),true,'Separate both track directions by `1rem`.');}}finally{grid.getAttribute('style');if(old===null)grid.removeAttribute('style');else grid.setAttribute('style',old);}
 });

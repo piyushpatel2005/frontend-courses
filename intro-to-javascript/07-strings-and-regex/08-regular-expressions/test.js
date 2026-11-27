@@ -1,3 +1,3 @@
 test("Test a text pattern: 1", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK 1: true,true,false,false,false,false,false,false"), true, "Check the supplied CHECK 1 line.");
+  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK 1: true,true,false,false,false,false,false,false"), true, "Check the supplied `CHECK 1` line.");
 });

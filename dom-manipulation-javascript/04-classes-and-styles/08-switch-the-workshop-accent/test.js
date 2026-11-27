@@ -22,9 +22,9 @@ test("Plum changes the shared card accent", () => withPreviewLayout(() => {
     card.style.removeProperty("--accent");
     document.querySelector("#plum-accent").click();
     assert.equal(card.style.getPropertyValue("--accent").trim() !== "", true,
-      "Set --accent inline on the card");
-    assert.equal(getComputedStyle(card).borderTopColor, "rgb(113, 62, 131)", "Make the border plum");
-    assert.equal(getComputedStyle(tag).backgroundColor, "rgb(113, 62, 131)", "Make the tag plum too");
+      "Set `--accent` inline on the card");
+    assert.equal(getComputedStyle(card).borderTopColor, "rgb(113, 62, 131)", "Make the border `plum`");
+    assert.equal(getComputedStyle(tag).backgroundColor, "rgb(113, 62, 131)", "Make the tag `plum` too");
   } finally {
     if (previous === null) card.removeAttribute("style"); else card.setAttribute("style", previous);
   }
@@ -33,7 +33,7 @@ test("Plum reports the selected accent", () => withPreviewLayout(() => {
   const status = document.querySelector("#theme-status");
   status.textContent = "Waiting";
   document.querySelector("#plum-accent").click();
-  assert.equal(status.textContent.trim(), "Plum accent selected.", "Announce the plum selection");
+  assert.equal(status.textContent.trim(), "Plum accent selected.", "Announce the `plum` selection");
 }));
 test("Reset removes an override and returns to stylesheet colors", () => withPreviewLayout(() => {
   const card = document.querySelector("#workshop-card");
@@ -42,7 +42,7 @@ test("Reset removes an override and returns to stylesheet colors", () => withPre
   try {
     card.style.setProperty("--accent", "#aa5500");
     document.querySelector("#reset-accent").click();
-    assert.equal(card.style.getPropertyValue("--accent"), "", "Remove the inline override rather than hardcoding teal");
+    assert.equal(card.style.getPropertyValue("--accent"), "", "Remove the inline override rather than hardcoding `teal`");
     assert.equal(getComputedStyle(card).borderTopColor, "rgb(22, 112, 105)", "Restore the stylesheet border color");
     assert.equal(getComputedStyle(tag).backgroundColor, "rgb(22, 112, 105)", "Restore the stylesheet tag color");
   } finally {

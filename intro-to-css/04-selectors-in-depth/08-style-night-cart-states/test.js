@@ -20,7 +20,7 @@ function withHoverCascade(element, check) {
         const selectors = rule.selectorText.split(',');
         const projected = selectors.map(selector => {
           if (!selector.includes(':hover')) return selector;
-          assert.equal(/^[\w.#\s>+~\-]+:hover$/.test(selector.trim()), true, 'Use the taught selector ending in :hover.');
+          assert.equal(/^[\w.#\s>+~\-]+:hover$/.test(selector.trim()), true, 'Use the taught selector ending in `:hover`.');
           const base = selector.trim().slice(0, -6);
           // Project only a selector whose hovered element is this button.
           return element.matches(base) ? selector.replace(/:hover$/, ':not(:root)') : selector;
@@ -40,14 +40,14 @@ function withHoverCascade(element, check) {
   }
 }
 test('Hover rule darkens the reserve button', () => {
-  assert.equal(uses('.reserve-button:hover', 'background-color') || uses('.reserve-button:hover', 'background'), true, 'Style .reserve-button:hover in style.css.');
+  assert.equal(uses('.reserve-button:hover', 'background-color') || uses('.reserve-button:hover', 'background'), true, 'Style `.reserve-button:hover` in `style.css`.');
   const button = document.querySelector('.reserve-button');
   withHoverCascade(button, () => {
-    assert.equal(getComputedStyle(button).backgroundColor, 'rgb(217, 119, 6)', 'The winning hover background must be #d97706.');
+    assert.equal(getComputedStyle(button).backgroundColor, 'rgb(217, 119, 6)', 'The winning hover background must be `#d97706`.');
   });
 });
 test('Only the first reading-list item is bold', () => {
-  assert.equal(uses('.reading-list li:first-child', 'font-weight'), true, 'Use :first-child to target the first item.');
+  assert.equal(uses('.reading-list li:first-child', 'font-weight'), true, 'Use `:first-child` to target the first item.');
   const items = document.querySelectorAll('.reading-list li');
   assert.equal(getComputedStyle(items[0]).fontWeight, '700', 'Make the first item bold.');
   assert.equal(Number(getComputedStyle(items[1]).fontWeight) < 700, true, 'Leave the second item at its normal weight.');
@@ -69,8 +69,8 @@ test('Focused email field has a cyan outline', async () => {
     assert.equal(document.hasFocus() && email.matches(':focus'), true, 'The preview must acquire native focus before checking the outline.');
     assert.equal(uses('.email:focus', 'outline') || uses('.email:focus', 'outline-color'), true, 'Style the email focus state.');
     const style = getComputedStyle(email);
-    assert.equal(style.outlineWidth, '3px', 'Use a 3px focus outline.');
-    assert.equal(style.outlineStyle, 'solid', 'Use a solid focus outline.');
-    assert.equal(style.outlineColor, 'rgb(103, 232, 249)', 'Use #67e8f9 for the focus outline.');
+    assert.equal(style.outlineWidth, '3px', 'Use a `3px` focus outline.');
+    assert.equal(style.outlineStyle, 'solid', 'Use a `solid` focus outline.');
+    assert.equal(style.outlineColor, 'rgb(103, 232, 249)', 'Use `#67e8f9` for the focus outline.');
   } finally { email.blur(); if (previous !== document.body) previous?.focus(); }
 });

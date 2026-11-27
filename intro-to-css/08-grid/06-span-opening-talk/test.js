@@ -18,9 +18,9 @@ function declarations(element, property) {
 }
 function expectProperty(selector, property, value) {
   const element = document.querySelector(selector);
-  assert.exists(element, 'Keep the supplied ' + selector + ' element.');
-  assert.equal(declarations(element, property).includes(value), true, 'Set ' + property + ': ' + value + ' on ' + selector + '.');
-  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure ' + property + ': ' + value + ' applies to ' + selector + '.');
+  assert.exists(element, 'Keep the supplied `' + selector + '` element.');
+  assert.equal(declarations(element, property).includes(value), true, 'Set `' + property + ': ' + value + '` on `' + selector + '`.');
+  assert.equal(getComputedStyle(element).getPropertyValue(property).trim(), value, 'Make sure `' + property + ': ' + value + '` applies to `' + selector + '`.');
 }
 // Submit can run in a 1px iframe. Vary available space, not the answer.
 function atLayoutWidths(element, check) {
@@ -49,7 +49,7 @@ test('Make the first card span both columns.', async () => {
   await waitForLayout();
   const grid = document.querySelector('.feature-grid'), first = grid.firstElementChild;
   const style = getComputedStyle(first);
-  assert.equal(declarations(first, 'grid-column-start').includes('1') && declarations(first, 'grid-column-end').includes('-1'), true, 'Place the first card from column line 1 to -1.');
+  assert.equal(declarations(first, 'grid-column-start').includes('1') && declarations(first, 'grid-column-end').includes('-1'), true, 'Place the first card from column line `1` to `-1`.');
   assert.equal(style.gridColumnStart === '1' && style.gridColumnEnd === '-1', true, 'Make the line placement apply to the first card.');
   atLayoutWidths(document.querySelector('.feature-grid'), () => {
     const cards = rects('.feature-grid');

@@ -12,30 +12,34 @@ lesson_type: "coding"
 runtime: "srcdoc"
 ---
 
-Your pages can organize text and lists. A link gives readers a destination: another website or a particular part of this page.
+A webpage is useless if it is just a single page. What made webpages popular was the ability to find different pages from a single web page. This is where hyperlinks come into action. Your pages can organize text and lists. A link gives readers a way to move to another website or a particular part of the current page.
 
-The starter supplies a heading, an empty `<nav>`, and an about section. A nav groups navigation links; a `<section>` groups a topic. Both have ordinary opening and closing tags, and you will return to their meaning in the semantic HTML module.
+The starter code supplies a heading, an empty `<nav>`, and an about section. A `nav` element groups navigation links; a `section` groups a topic in a webpage. Both have ordinary opening and closing tags, and you will return to their meaning in the semantic HTML module of this course.
 
 ## Basic link syntax
+
+Let's look at basic structure of a web link using `a` (anchor link) tag.
 
 ```html
 <a href="https://www.example.com">Visit Example</a>
 ```
 
-- `href` (HyperText REFerence) is the destination URL. Without it, `<a>` is not a hyperlink.
-- The text between the tags is what the user clicks.
+This is an example web link which will show the text "Visit Example" and when you click on it, it will take you to a new webpage at `https://www.example.com`.
+
+- `href` (HyperText Reference) is the destination URL. Without it, `<a>` is not a hyperlink.
+- The text between the tags is what the user can click on.
 
 ## Link types
 
 ### External links (absolute URL)
 
-Use an external link for a page on another website:
+You can use absolute web url, that is a URL with `https://` or `http://` at the beginning. This part of the link is called a protocol. You would use this types of external links when you want to provide link to website that's different from your website. For example, my website is `https://www.myfirstwebsite.com` and from here, I want to provide a link to Google, I can use this kind of links.
 
 ```html
 <a href="https://www.google.com">Google</a>
 ```
 
-Use the full URL, including `https://`, for external sites. A link can be reached with Tab and activated with Enter; choose text that explains its destination instead of “click here.”
+Use the full URL, including `https://`, for external sites.
 
 ### Opening links in a new tab
 

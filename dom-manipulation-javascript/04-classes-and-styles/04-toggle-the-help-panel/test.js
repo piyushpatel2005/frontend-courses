@@ -10,9 +10,9 @@ test("Every click toggles the panel class", () => withPreviewLayout(() => {
   try {
     panel.classList.remove("is-open");
     button.click();
-    assert.equal(panel.classList.contains("is-open"), true, "Add is-open on the first click");
+    assert.equal(panel.classList.contains("is-open"), true, "Add `is-open` on the first click");
     button.click();
-    assert.equal(panel.classList.contains("is-open"), false, "Remove is-open on the second click");
+    assert.equal(panel.classList.contains("is-open"), false, "Remove `is-open` on the second click");
   } finally {
     panel.setAttribute("class", before);
     panel.hidden = true;

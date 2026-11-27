@@ -2,7 +2,7 @@
 // Check that the authored value actually wins on every matching target.
 // Temporary probes normalize values; they never modify the learner's declaration.
 function applied(selector, property, value) {
- const els=[...document.querySelectorAll(selector)]; assert.equal(els.length>0,true,'Keep the supplied '+selector+' element.');
+ const els=[...document.querySelectorAll(selector)]; assert.equal(els.length>0,true,'Keep the supplied `'+selector+'` element.');
  for(const el of els){
   const probe=document.createElement('div'),s=getComputedStyle(el),box=el.getBoundingClientRect();
   probe.style.cssText='all:initial;position:absolute;visibility:hidden;box-sizing:border-box';
@@ -16,7 +16,7 @@ function applied(selector, property, value) {
    } else if(property==='transform-origin'){
     const expected=getComputedStyle(probe).transformOrigin.split(' ').map(Number.parseFloat),actual=s.transformOrigin.split(' ').map(Number.parseFloat);
     assert.equal(actual.every((v,i)=>Math.abs(v-expected[i])<1),true,'Keep the pivot at the requested edge.');
-   } else {assert.equal(s.getPropertyValue(property),getComputedStyle(probe).getPropertyValue(property),'Make '+property+' apply on '+selector+'.');}
+   } else {assert.equal(s.getPropertyValue(property),getComputedStyle(probe).getPropertyValue(property),'Make `'+property+'` apply on `'+selector+'`.');}
   } finally {probe.remove();}
  }
 }
@@ -52,13 +52,13 @@ function normalizedValue(property, value) {
 }
 
 test("Set .table-wrap overflow-x to auto in its normal rule.", () => {
-  assert.equal(normalizedValue("overflow-x", declaration(".table-wrap", "overflow-x", null)), normalizedValue("overflow-x", "auto"), "Set .table-wrap overflow-x to auto in its normal rule.");
+  assert.equal(normalizedValue("overflow-x", declaration(".table-wrap", "overflow-x", null)), normalizedValue("overflow-x", "auto"), "Set `.table-wrap` `overflow-x` to `auto` in its normal rule.");
 
   applied(".table-wrap","overflow-x","auto");
 });
 
 test("Set table min-width to 32rem in its normal rule.", () => {
-  assert.equal(normalizedValue("min-width", declaration("table", "min-width", null)), normalizedValue("min-width", "32rem"), "Set table min-width to 32rem in its normal rule.");
+  assert.equal(normalizedValue("min-width", declaration("table", "min-width", null)), normalizedValue("min-width", "32rem"), "Set `table` `min-width` to `32rem` in its normal rule.");
 
   applied("table","min-width","32rem");
 });

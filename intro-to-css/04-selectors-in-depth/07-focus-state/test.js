@@ -1,7 +1,7 @@
 // Use the real iframe's computed styles; only selector/source lessons inspect CSSOM.
 function each(selector, check) {
   const elements = Array.from(document.querySelectorAll(selector));
-  assert.equal(elements.length > 0, true, 'Keep the supplied ' + selector + ' elements.');
+  assert.equal(elements.length > 0, true, 'Keep the supplied `' + selector + '` elements.');
   elements.forEach(element => check(getComputedStyle(element), element));
 }
 function valueFor(property, value, target) {
@@ -16,7 +16,7 @@ function valueFor(property, value, target) {
   finally { probe.remove(); }
 }
 function expectStyle(selector, property, value) {
-  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set ' + selector + ' ' + property + ' to ' + value + '.'));
+  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set `' + selector + '` `' + property + '` to `' + value + '`.'));
 }
 function sourceRules(source = 'external') {
   const nodes = source === 'external'
@@ -26,12 +26,12 @@ function sourceRules(source = 'external') {
 }
 function declaration(selector, property, source = 'external') {
   const rules = sourceRules(source).filter(rule => rule.selectorText?.split(',').map(s => s.trim()).includes(selector) && rule.style.getPropertyValue(property));
-  assert.equal(rules.length > 0, true, 'Add a ' + selector + ' rule with ' + property + ' in ' + source + ' CSS.');
+  assert.equal(rules.length > 0, true, 'Add a `' + selector + '` rule with `' + property + '` in ' + source + ' CSS.');
   return rules[rules.length - 1].style;
 }
 function expectDeclared(selector, property, value, source = 'external') {
   const style = declaration(selector, property, source);
-  assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use ' + value + ' for ' + selector + ' ' + property + '.');
+  assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use `' + value + '` for `' + selector + '` `' + property + '`.');
 }
 
 
@@ -64,8 +64,8 @@ test('Focused email field has a cyan outline', async () => {
     assert.equal(document.hasFocus() && email.matches(':focus'), true, 'The preview must acquire native focus before checking the outline.');
     assert.equal(uses('.email:focus', 'outline') || uses('.email:focus', 'outline-color'), true, 'Style the email focus state.');
     const style = getComputedStyle(email);
-    assert.equal(style.outlineWidth, '3px', 'Use a 3px focus outline.');
-    assert.equal(style.outlineStyle, 'solid', 'Use a solid focus outline.');
-    assert.equal(style.outlineColor, 'rgb(103, 232, 249)', 'Use #67e8f9 for the focus outline.');
+    assert.equal(style.outlineWidth, '3px', 'Use a `3px` focus outline.');
+    assert.equal(style.outlineStyle, 'solid', 'Use a `solid` focus outline.');
+    assert.equal(style.outlineColor, 'rgb(103, 232, 249)', 'Use `#67e8f9` for the focus outline.');
   } finally { email.blur(); if (previous !== document.body) previous?.focus(); }
 });

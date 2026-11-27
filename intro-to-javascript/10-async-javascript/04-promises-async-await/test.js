@@ -7,17 +7,17 @@ test("delay fulfills only after its requested timer", async () => {
     for (const [ms, value] of [[0, "ok"], [25, 0], [7, { label: "same object" }]]) {
       let settled = false;
       const promise = globalThis.delay(ms, value);
-      assert.equal(promise instanceof Promise, true, "Return a Promise");
+      assert.equal(promise instanceof Promise, true, "Return a `Promise`");
       const pending = promise.then(result => { settled = true; return result; });
       pending.catch(() => {});
       for (let i = 0; i < 8; i++) await Promise.resolve();
       assert.equal(settled, false, "Wait for the timer");
       const timer = timers.shift();
-      assert.equal(timer?.ms, ms, "Pass ms to setTimeout");
+      assert.equal(timer?.ms, ms, "Pass `ms` to `setTimeout`");
       timer.callback();
       assert.equal(await pending, value, "Resolve with the original value");
     }
-    assert.equal(timers.length, 0, "Schedule one timer per delay call");
+    assert.equal(timers.length, 0, "Schedule one timer per `delay` call");
   } finally { globalThis.setTimeout = original; }
   assert.equal(await globalThis.delay(0, "native timer"), "native timer");
 });
@@ -48,17 +48,17 @@ test("loadMessage awaits and transforms the received text", async () => {
 test("safeDivide fulfills with varied quotients", async () => {
   for (const [a, b, expected] of [[10, 2, 5], [9, -2, -4.5], [0, 3, 0]]) {
     const pending = globalThis.safeDivide(a, b);
-    assert.equal(pending instanceof Promise, true, "Use an async function");
-    assert.equal(await pending, expected, "Return a / b");
+    assert.equal(pending instanceof Promise, true, "Use an `async` function");
+    assert.equal(await pending, expected, "Return `a / b`");
   }
 });
 test("safeDivide rejects zero divisors", async () => {
   for (const b of [0, -0]) {
     const pending = globalThis.safeDivide(10, b);
-    assert.equal(pending instanceof Promise, true, "Reject through a Promise");
+    assert.equal(pending instanceof Promise, true, "Reject through a `Promise`");
     let error;
     try { await pending; } catch (caught) { error = caught; }
-    assert.equal(error instanceof Error, true, "Reject with an Error");
+    assert.equal(error instanceof Error, true, "Reject with an `Error`");
     assert.equal(error.message, "Division by zero");
   }
 });

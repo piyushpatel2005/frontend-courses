@@ -1,7 +1,7 @@
 // Use the real iframe's computed styles; only selector/source lessons inspect CSSOM.
 function each(selector, check) {
   const elements = Array.from(document.querySelectorAll(selector));
-  assert.equal(elements.length > 0, true, 'Keep the supplied ' + selector + ' elements.');
+  assert.equal(elements.length > 0, true, 'Keep the supplied `' + selector + '` elements.');
   elements.forEach(element => check(getComputedStyle(element), element));
 }
 function valueFor(property, value, target) {
@@ -16,7 +16,7 @@ function valueFor(property, value, target) {
   finally { probe.remove(); }
 }
 function expectStyle(selector, property, value) {
-  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set ' + selector + ' ' + property + ' to ' + value + '.'));
+  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set `' + selector + '` `' + property + '` to `' + value + '`.'));
 }
 
 async function waitForLayout() {
@@ -41,7 +41,7 @@ test("Both cards have a 14rem preferred width", async () => {
         root.style.fontSize = rootSize + 'px';
         for (const rowWidth of [600, 800]) {
           row.style.width = rowWidth + 'px';
-          assert.equal(Math.abs(element.getBoundingClientRect().width - rootSize * 14) < 0.1, true, 'Use a 14rem width that follows the root font size, not a percentage of the row.');
+          assert.equal(Math.abs(element.getBoundingClientRect().width - rootSize * 14) < 0.1, true, 'Use a `14rem` width that follows the root font size, not a percentage of the row.');
         }
       }
     } finally {

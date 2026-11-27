@@ -31,7 +31,7 @@ async function checkCollection(field) {
       const expected = field === "headlines"
         ? names.filter(n => !n.startsWith("bad")).map(n => n.toUpperCase())
         : names.filter(n => n.startsWith("bad"));
-      assert.equal(JSON.stringify(result?.[field]), JSON.stringify(expected), "Keep " + field + " in input order, including duplicates");
+      assert.equal(JSON.stringify(result?.[field]), JSON.stringify(expected), "Keep `" + field + "` in input order, including duplicates");
     }
     const controls = {};
     globalThis.getFeed = name => new Promise((resolve, reject) => { controls[name] = {resolve, reject}; });
@@ -43,7 +43,7 @@ async function checkCollection(field) {
       controls.second.reject(new Error("Second")); controls.first.reject(new Error("First"));
     }
     const expected = field === "headlines" ? "First,Second" : "first,second";
-    assert.equal((await pending)?.[field]?.join(","), expected, "Completion order must not reorder " + field);
+    assert.equal((await pending)?.[field]?.join(","), expected, "Completion order must not reorder `" + field + "`");
   } finally { globalThis.getFeed = original; }
 }
 test("collects successful headlines in input order", () => checkCollection("headlines"));

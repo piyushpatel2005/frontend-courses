@@ -1,5 +1,5 @@
 test("reading page has one main heading", () => {
-  assert.equal(document.querySelectorAll("body h1").length, 1, "Add exactly one non-empty <h1> in the body");
+  assert.equal(document.querySelectorAll("body h1").length, 1, "Add exactly one non-empty `<h1>` in the `body`");
   assert.notEqual(document.querySelector("body h1").textContent.trim(), "", "Give the heading text");
 });
 
