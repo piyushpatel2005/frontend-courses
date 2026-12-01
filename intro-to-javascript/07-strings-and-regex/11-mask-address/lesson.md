@@ -1,12 +1,12 @@
 ---
-title: "Repeat a masking character"
+title: "Repeat characters for display masking"
 slug: mask-address
 order: 11
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Use repeat to replace all but the first character of an address local part."
-seo_title: "Repeat a masking character | Introduction to JavaScript"
+seo_title: "Repeat characters for display masking | Introduction to JavaScript"
 seo_description: "Use repeat to replace all but the first character of an address local part."
 seo_keywords: "javascript, repeat a masking character, coding practice"
 hints:
@@ -26,6 +26,17 @@ console.log("[" + "*".repeat(0) + "]");
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+For a one-letter local part there is nothing left to hide after its first character. Zero repetitions are a valid result, not an error to replace with an asterisk.
+
+The example hides three positions, then repeats zero times:
+
+```text
+d***
+[]
+```
+
+The probe expects `"alice@example.test"` to become `"a****@example.test"`. An address with the one-letter local part `"a"` remains `"a@b.test"`; the domain is never masked.
 
 ## Your Tasks
 

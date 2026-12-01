@@ -1,38 +1,55 @@
-// Use the real iframe's computed styles; only selector/source lessons inspect CSSOM.
-function each(selector, check) {
-  const elements = Array.from(document.querySelectorAll(selector));
-  assert.equal(elements.length > 0, true, 'Keep the supplied `' + selector + '` elements.');
-  elements.forEach(element => check(getComputedStyle(element), element));
+function near(a, b) {
+  return Math.abs(a - b) < 1;
 }
-function valueFor(property, value, target) {
-  if (property === 'display') return value;
-  const probe = document.createElement('span');
-  probe.style.cssText = 'all: initial; position: absolute; visibility: hidden;';
-  if (/^border-.*-width$/.test(property)) probe.style.borderStyle = 'solid';
-  if (target) probe.style.fontSize = getComputedStyle(target).fontSize;
-  probe.style.setProperty(property, value);
-  document.body.append(probe);
-  try { return getComputedStyle(probe).getPropertyValue(property); }
-  finally { probe.remove(); }
+async function waitForLayout() {
+  const deadline = performance.now() + 1500;
+  while (!(
+    innerWidth > 0 && document.body.getBoundingClientRect().height > 0
+  )) {
+    assert.equal(
+      performance.now() < deadline,
+      true,
+      "Wait for the preview layout.",
+    );
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
 }
-function expectStyle(selector, property, value) {
-  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set `' + selector + '` `' + property + '` to `' + value + '`.'));
-}
-function sourceRules(source = 'external') {
-  const nodes = source === 'external'
-    ? document.querySelectorAll('style[data-intercourses="user-css"]')
-    : document.querySelectorAll('head style:not([data-intercourses])');
-  return Array.from(nodes).flatMap(node => Array.from(node.sheet?.cssRules || []));
-}
-function declaration(selector, property, source = 'external') {
-  const rules = sourceRules(source).filter(rule => rule.selectorText?.split(',').map(s => s.trim()).includes(selector) && rule.style.getPropertyValue(property));
-  assert.equal(rules.length > 0, true, 'Add a `' + selector + '` rule with `' + property + '` in ' + source + ' CSS.');
-  return rules[rules.length - 1].style;
-}
-function expectDeclared(selector, property, value, source = 'external') {
-  const style = declaration(selector, property, source);
-  assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use `' + value + '` for `' + selector + '` `' + property + '`.');
-}
-
-
-test('Grid has equal row and column gaps',()=>{expectStyle('.event-grid','row-gap','1rem');expectStyle('.event-grid','column-gap','1rem');});
+test("Separate grid rows and columns with root-relative gaps", async () => {
+  await waitForLayout();
+  const grid = document.querySelector(".event-grid"),
+    root = document.documentElement;
+  assert.exists(grid, "Keep the supplied event grid.");
+  const old = grid.getAttribute("style"),
+    rootOld = root.getAttribute("style");
+  try {
+    for (const size of [16, 20]) {
+      root.style.setProperty("font-size", size + "px", "important");
+      for (const width of [320, 640]) {
+        grid.style.setProperty("width", width + "px", "important");
+        const style = getComputedStyle(grid),
+          cards = Array.from(grid.children, (e) => e.getBoundingClientRect());
+        assert.equal(cards.length, 3, "Keep all three supplied cards.");
+        assert.equal(style.display, "grid", "Keep the supplied Grid layout.");
+        assert.equal(
+          near(parseFloat(style.rowGap), size) &&
+            near(parseFloat(style.columnGap), size),
+          true,
+          "Use one root-relative rem for both gaps.",
+        );
+        assert.equal(
+          near(cards[1].left - cards[0].right, size) &&
+            near(cards[2].top - cards[0].bottom, size),
+          true,
+          "Separate both track directions by 1rem.",
+        );
+      }
+    }
+  } finally {
+    grid.getAttribute("style");
+    root.getAttribute("style");
+    if (old === null) grid.removeAttribute("style");
+    else grid.setAttribute("style", old);
+    if (rootOld === null) root.removeAttribute("style");
+    else root.setAttribute("style", rootOld);
+  }
+});

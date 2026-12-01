@@ -1,7 +1,9 @@
 const car = {
   brand: "Roadster",
   speed: 80,
-  accelerate(amount) { this.speed += amount; },
+  accelerate(amount) {
+    this.speed += amount;
+  },
 };
 // Supplied: observe the starting state before calling the method.
 console.log(`car brand: ${car.brand}`);

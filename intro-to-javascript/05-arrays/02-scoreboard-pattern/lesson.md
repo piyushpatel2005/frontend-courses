@@ -16,6 +16,8 @@ hints:
 
 A running total tells you how much is in a list. An **average** divides that total by the number of items. This is a new use for the loop and accumulator you already know.
 
+Use the array's `length` as that count. The last index is one less than the length, so it is not the divisor for an average.
+
 ```javascript run
 const practiceScores = [72, 88, 80];
 let total = 0;
@@ -28,6 +30,8 @@ console.log(`Average: ${total / practiceScores.length}`);
 The total is `240` and the length is `3`, so the average is `80`. Add `100` to the list and Run again: the same loop handles the extra item without another addition statement.
 
 An empty list has length zero, so it has no score average. The supplied function returns `null` for that case before doing any division. This choice keeps “no scores” different from an average of zero. For this exercise every input is an array of numbers; checking each item's type is outside the task.
+
+Keep the division after the loop. Returning from inside the loop would stop at the first score rather than finish the total. Each function call also needs its own `total`, starting at zero.
 
 ## Your Tasks
 

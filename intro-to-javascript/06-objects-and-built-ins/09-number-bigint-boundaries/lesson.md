@@ -27,7 +27,9 @@ console.log(Number.isFinite(Number("12.5")));
 console.log(Number.isFinite("12.5"));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The results are `true`, `true`, then `false`: the last check receives text, not the converted number. Keep the supplied conversion calls, including the deliberate blank inputs. Replace the helper's temporary return, Run to inspect each result, then Submit. Returning the boolean from the check is not the same as returning the converted value.
+
+The conversion results should be `12.5|-3|0|0|0|null|null|null`. The middle zeros come from `"0"`, empty text and whitespace-only text; the final three values represent invalid or infinite results. A truthiness test would incorrectly discard valid zero.
 
 ## Your Tasks
 

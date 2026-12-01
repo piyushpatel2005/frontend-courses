@@ -1,5 +1,5 @@
 ---
-title: "Your First Named Value"
+title: "Name a value with const"
 slug: your-first-code
 order: 2
 language: javascript
@@ -17,14 +17,18 @@ seo_keywords: javascript, const, variables, string values
 
 You can print text directly. Giving that text a name lets you refer to it elsewhere without typing the message again.
 
+`const` declares a **variable**, a name associated with a value. In the example below, the name is `label`. The `=` supplies its initial value, the string `"Opening hours"`. This is not a comparison asking whether the two sides are equal. JavaScript reaches this declaration first, then reads `label` in the next statement.
+
 ```javascript run
 const label = "Opening hours";
 console.log(label);
 ```
 
-`const` declares a **variable**, a name associated with a value. Here the name is `label`. The `=` supplies its initial value, the string `"Opening hours"`. JavaScript reaches this declaration first, then reads `label` in the next statement.
+Run prints `Opening hours`. The declaration does not print anything on its own; the following `console.log` produces the output.
 
 The name is not quoted when you read its value. `console.log(label)` prints the stored text; `console.log("label")` prints the word `label`. Try that change in the example, then restore it.
+
+Next, change the value in the declaration to `"Closed today"`. Without changing the log, Run now prints `Closed today`.
 
 Use names that describe their values. Names cannot contain spaces, so `firstMessage` joins two words with a capital letter at the start of the second word. JavaScript distinguishes uppercase and lowercase letters: `firstMessage` and `firstmessage` are different names.
 

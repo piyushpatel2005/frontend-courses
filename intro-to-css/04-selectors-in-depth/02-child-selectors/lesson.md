@@ -12,7 +12,7 @@ seo_keywords:
 - CSS
 - direct child selectors
 hints:
-- Use `font-size` inside `.book-card > h2`; end the declaration with `;`.
+- Use `font-size` inside `.book-card > h2`. End the declaration with `;`.
 ---
 
 A space reaches descendants at any depth. The `>` combinator reaches only direct children. In `.card > h2`, the heading must have `.card` as its immediate parent.
@@ -21,7 +21,7 @@ A space reaches descendants at any depth. The `>` combinator reaches only direct
 .panel > p { color: navy; }
 ```
 
-A paragraph inside another wrapper does not match this selector. The right-hand element is the one styled. Your supplied page includes a direct heading and a nested heading so you can see the difference. Change the direct heading only.
+A paragraph inside another wrapper does not match this selector. The right-hand element is the one styled. Replacing `>` with a space would reach deeper headings as well, so it would not express this one-level requirement. Your supplied page includes a direct heading and a nested heading so you can see the difference. The two headings start at `20px`. Change the direct heading to `26px` while the heading inside the section stays at `20px`. Keep the supplied general `h2` rule.
 
 ## Your Tasks
 

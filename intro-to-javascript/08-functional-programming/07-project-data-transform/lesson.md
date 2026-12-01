@@ -1,12 +1,12 @@
 ---
-title: "Flatten nested arrays recursively"
+title: "Recursively flatten nested arrays"
 slug: "project-data-transform"
 order: 7
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Apply recursion to nested arrays while preserving left-to-right values and leaving the input unchanged."
-seo_title: "Flatten nested arrays recursively | Introduction to JavaScript"
+seo_title: "Recursively flatten nested arrays | Introduction to JavaScript"
 seo_description: "Apply recursion to nested arrays while preserving left-to-right values and leaving the input unchanged."
 seo_keywords: "javascript, flatten nested arrays recursively, coding practice"
 hints: ["Inside the loop, branch on `Array.isArray(item)`.", "Use `result = result.concat(flatten(item))` for a nested array and `result.push(item)` otherwise."]
@@ -34,6 +34,16 @@ console.log(countValues([4, [5, 6], []]));
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+An empty array is a branch with no ordinary values. By contrast, zero, false and null are values to keep; a truthiness filter would silently lose them.
+
+The example counts values rather than returning them:
+
+```text
+3
+```
+
+The supplied mixed nested input should yield `[1,2,3,0,false,null,"x"]`. Changing that returned array afterward must not append anything to the input's nested arrays.
 
 ## Your Tasks
 

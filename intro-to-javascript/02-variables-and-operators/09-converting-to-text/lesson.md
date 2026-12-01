@@ -1,5 +1,5 @@
 ---
-title: "Converting a value to text"
+title: "Convert numbers to text with String"
 slug: converting-to-text
 order: 9
 language: javascript
@@ -13,7 +13,7 @@ hints:
   - "Call `String(amount)` and store its returned value."
 ---
 
-`Number()` turns numeric text into a number for calculation. `String()` converts a value to text for display or storage as text.
+`Number()` turns numeric text into a number for calculation. `String()` converts a value to text for display or storage as text. Pass the original value inside the parentheses and store the result under a new name; the conversion does not change the original value.
 
 ```javascript run
 const count = 12;
@@ -22,7 +22,9 @@ console.log(countText, typeof countText);
 console.log(count, typeof count);
 ```
 
-Both lines show the same digits, but their type labels differ. `String(count)` returns a new string; it does not change `count`. The converted string can be stored in a `const` just like any other value. Finish numeric calculations before converting their results to text, or a later `+` may join text instead of adding.
+Run prints `12 string`, then `12 number`. Both lines show the same digits, but their type labels differ. The converted string can be stored in a `const` just like any other value. Finish numeric calculations before converting their results to text, or a later `+` may join text instead of adding.
+
+Try logging `countText + 1`, then `count + 1`. The first result is `121`; the second is `13`. You changed neither original value, but their types made the same `+` operator do different work.
 
 ## Your Task
 

@@ -12,7 +12,7 @@ seo_keywords:
 - CSS
 - unitless line height
 hints:
-- Use `line-height` inside `p`; end the declaration with `;`.
+- Use `line-height` inside `p`. End the declaration with `;`.
 ---
 
 Changing `font-size` changes letters. `line-height` changes the height of their line boxes. A unitless value multiplies the element's own font size: at `20px`, `line-height: 1.5` gives a `30px` line box.
@@ -21,7 +21,7 @@ Changing `font-size` changes letters. `line-height` changes the height of their 
 p { line-height: 1.5; }
 ```
 
-A unitless line height is inherited as a multiplier, so children with different font sizes can scale their line boxes naturally. Very tight lines make a paragraph difficult to scan. Compare the supplied paragraph before and after your change; its font size should stay the same.
+A unitless line height is inherited as a multiplier, so children with different font sizes can scale their line boxes naturally. Very tight lines make a paragraph difficult to scan. Compare the supplied paragraph before and after your change. Its font size should stay the same. With the supplied `20px` font, the requested `1.7` gives a `34px` line box. If the paragraph font size changes, a unitless multiplier should scale its line boxes with it.
 
 ## Your Tasks
 

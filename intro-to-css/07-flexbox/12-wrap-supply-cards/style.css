@@ -7,6 +7,9 @@
   gap: 1rem;
 }
 .card {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 1rem;
   border-radius: .75rem;
   background: #ffe0e0;

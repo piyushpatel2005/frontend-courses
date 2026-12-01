@@ -16,21 +16,27 @@ hints:
 
 Your pantry pairs used index 0 for a name and index 1 for a count. An object gives each value a named property, so you do not have to remember its position.
 
+Braces enclose an **object literal**. Put a property name before `:`, its value after it, and commas between properties. Unlike an array's numbered positions, these property names describe what each value means.
+
+Read a named property with dot notation: `book.title` asks for the property named `title` on `book`. You can read its value without knowing where that property appears in the literal.
+
 ```javascript run
 const book = {
   title: "Field guide",
   pages: 120,
-  available: true
+  available: true,
 };
 console.log(book.title, book.pages, book.available);
 console.log(book.publisher);
 ```
 
-Braces enclose an **object literal**. Each property has a key on the left of `:` and a value on the right. Commas separate properties. Here the values have different types: a string, a number, and a Boolean.
+The output is `Field guide 120 true`, then `undefined`. These properties hold different types: a string, a number, and a Boolean. The missing publisher does not change the other fields.
 
 `book.title` uses dot notation to read the property named `title`. A missing property such as `book.publisher` evaluates to `undefined`. Arrays can also be property values, as can other objects.
 
 A property value may come from a variable. In `{ pages: pageCount }`, `pages` is the key and the current value of `pageCount` becomes its value. If both names happen to match, write `{ pages: pages }` for now so the two roles remain visible. Each evaluation of an object literal creates a new object.
+
+In the exercise, `name: name` uses the fixed key `name` and the function parameter's current value. Do not quote the parameter name as `"name"`; that would store those four letters instead of the caller's input.
 
 ## Your task
 

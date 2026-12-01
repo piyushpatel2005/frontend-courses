@@ -9,6 +9,9 @@
   gap: 1rem;
 }
 .card {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex: 1 1 9rem;
   padding: 1rem;
   border-radius: .75rem;

@@ -13,7 +13,7 @@ seo_keywords:
 - CSS
 - transitions between states
 hints:
-- 'Write `transition: background-color 180ms ease;` in the normal `button` rule.'
+- "Keep the declaration in the normal `button` rule so it also applies when the highlighted state ends."
 ---
 
 A state rule chooses a new value. A **transition** controls how the browser moves between the old and new values.
@@ -22,7 +22,7 @@ A state rule chooses a new value. A **transition** controls how the browser move
 button { transition: background-color 200ms ease; }
 ```
 
-The three parts are the property to animate, a duration in milliseconds, and an easing function. `ease` changes the pace; `linear` keeps a constant pace. Put the transition on the normal rule so both entering and leaving a state are smooth. Avoid `transition: all` when only one property should change.
+The three parts are the property to animate, a duration in milliseconds, and an easing function. `ease` varies the pace during the change. `linear` keeps a constant pace. Put the transition on the normal rule so both entering and leaving a state are smooth. Avoid `transition: all` when only one property should change.
 
 Your supplied button changes color on hover and keyboard focus. Add its transition, then compare entering and leaving those states. The supplied `prefers-reduced-motion: reduce` query disables interpolation when the visitor requests less motion. Keep your declaration before that override. The color change and focus ring remain available without animation.
 
@@ -30,4 +30,4 @@ Your supplied button changes color on hover and keyboard focus. Add its transiti
 
 1. In the normal `button` rule, add `transition: background-color 180ms ease;`.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run and move onto and off the button, then reach it with Tab. Its color should change smoothly in both directions. With reduced motion requested, the colors and focus outline remain, but interpolation is off. Submit checks the normal transition and preserves that override.

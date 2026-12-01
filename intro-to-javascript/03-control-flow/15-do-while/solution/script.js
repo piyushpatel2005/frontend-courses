@@ -5,4 +5,6 @@ function countAttempts(limit) {
   } while (attempts < limit);
   return attempts;
 }
-console.log(`attempts: ${countAttempts(0)},${countAttempts(1)},${countAttempts(3)}`);
+console.log(
+  `attempts: ${countAttempts(0)},${countAttempts(1)},${countAttempts(3)}`,
+);

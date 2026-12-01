@@ -23,7 +23,7 @@ console.log(supplies.join(", "));
 console.log(bins.length, bins[0].length);
 ```
 
-The empty bin contributes no items. The other bins contribute paper and pens, then tape. Neither the original outer array nor the bin arrays are changed.
+The first line is `paper, pens, tape`; the second is `3 2`. The empty bin contributes no items. The other bins contribute paper and pens, then tape. The source still has three bins, with two items in its first bin. Neither the original outer array nor the bin arrays are changed.
 
 One level matters: `[[1, [2, 3]]].flat()` produces `[1, [2, 3]]`, not `[1, 2, 3]`. A remaining nested array is still shared with the input. `flat(2)` requests two levels, but this lesson's task uses the default depth. It does not make a deep copy.
 

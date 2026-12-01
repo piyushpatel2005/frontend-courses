@@ -1,12 +1,12 @@
 ---
-title: "Number Guess"
+title: "Search a list and return a fallback"
 slug: number-guess
 order: 18
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Search guesses for a match and return a fallback only after the scan."
-seo_title: "Challenge: Number Guess Referee | Introduction to JavaScript"
+seo_title: "JavaScript Search Loops: Return a Match or a Fallback"
 seo_description: "Search guesses for a match and return a fallback only after the scan."
 seo_keywords: javascript, coding challenge, programming practice
 hints:
@@ -30,7 +30,9 @@ function firstEven(values) {
 console.log(firstEven([3, 8, 10]));
 ```
 
-The function has two inputs separated by a comma: one secret number and a list of guesses. On each pass, `guess` holds one entry from that list. Compare it with `secret` using `===`.
+The example prints `8`, the first even value. Its `return` ends the entire call, so 10 is never inspected.
+
+The exercise's `findGuess` function has two inputs separated by a comma: one secret number and a list of guesses. On each pass, your loop variable `guess` holds one entry from that list. Compare it with `secret` using `===`.
 
 Put the failure return after the loop, not in an `else` attached to the first comparison. A wrong first guess does not mean every later guess is wrong. A successful `return` exits the whole function, so it already stops the loop; no separate `break` is needed.
 

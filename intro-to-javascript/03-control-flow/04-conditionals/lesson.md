@@ -1,5 +1,5 @@
 ---
-title: Conditionals
+title: "Select branches with if and return"
 slug: conditionals
 order: 4
 language: javascript
@@ -11,7 +11,7 @@ hints:
   - "Place higher cutoffs before lower ones; each matching branch returns immediately."
   - "The final `return` handles scores below 60."
 summary: "Build grade branches one at a time and check both ends of each range."
-seo_title: Conditionals | Introduction to JavaScript
+seo_title: "JavaScript if Statements, Branch Order, and Early Returns"
 seo_description: "Build grade branches one at a time and check both ends of each range."
 seo_keywords: javascript, conditionals, beginner javascript, programming practice
 ---
@@ -19,23 +19,25 @@ seo_keywords: javascript, conditionals, beginner javascript, programming practic
 
 Comparisons now give you boolean results. An `if` statement uses one of those results to choose which code runs. This exercise classifies numeric scores from 0 through 100.
 
-Conditional statements let your program make decisions. `score >= 90` asks whether a number is at least 90 and yields `true` or `false`. In an `if / else if / else` chain, JavaScript checks conditions from top to bottom and runs only the first matching branch. Put the highest threshold first so 95 does not get classified by a lower one.
+`score >= 90` asks whether a number is at least 90 and yields `true` or `false`. In an `if / else if / else` chain, JavaScript checks conditions from top to bottom and runs only the first matching branch. Put the highest threshold first so 95 does not get classified by a lower one.
 
 ## Syntax
 
 ```javascript
 if (condition) {
-    // runs when condition is true
+  // runs when condition is true
 } else if (anotherCondition) {
-    // runs when first was false but this is true
+  // runs when first was false but this is true
 } else {
-    // runs when none of the above matched
+  // runs when none of the above matched
 }
 ```
 
 ## A named calculation
 
-You just wrote a small function in the primer. Read `function name(input) { ... }` as a reusable calculation: the input takes a different value on each call, and `return` sends back its result. This separate example uses a different rule:
+You just wrote a small function in the primer. Read `function name(input) { ... }` as a reusable calculation: the input takes a different value on each call, and `return` sends back its result. A branch containing one statement may omit its braces; the next example uses that short form for a single `return`.
+
+This separate example uses an age rule rather than the exercise's grade cutoffs:
 
 ```javascript run
 function accessLevel(age) {
@@ -45,7 +47,9 @@ function accessLevel(age) {
 console.log(accessLevel(20));
 ```
 
-A single-statement branch can omit braces, as in the example. Braces are required to group several statements into one branch. Use the supplied function shape to classify scores. This version returns from each matching branch, so it can use consecutive `if` statements without `else if`.
+Run prints `adult`. For age 20 the first condition is true, so its return ends the call; the `minor` return is not reached. Braces are required to group several statements into one branch. Use the supplied function shape to classify scores. This version returns from each matching branch, so it can use consecutive `if` statements without `else if`.
+
+Try the example with age 17. It returns `minor` because the first condition is false and execution reaches the last return. Both paths need a result; a missed condition does not automatically choose a word for you.
 
 The starter supplies the function and its calls. `undefined` means the fallback has no finished result yet; keep it until the last task so unfinished grades can still be printed safely. Change only the indicated branch or fallback at each step.
 

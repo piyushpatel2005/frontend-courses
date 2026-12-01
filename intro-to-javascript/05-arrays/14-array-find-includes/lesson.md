@@ -18,14 +18,16 @@ Filling a range changes an array. A search instead reads values until it finds t
 
 ```javascript run
 const waits = [4, 18, 12, 25];
-console.log(waits.find(minutes => minutes > 10));
-console.log(waits.find(minutes => minutes > 30));
+console.log(waits.find((minutes) => minutes > 10));
+console.log(waits.find((minutes) => minutes > 30));
 console.log(waits.join(", "));
 ```
 
-The callback checks 4, then 18. It stops at that first match; it does not select the largest number or collect later matches. If nothing passes, `find` returns `undefined`. An empty array also has no match. The original list stays unchanged.
+The lines are `18`, `undefined`, and `4, 18, 12, 25`. The callback checks 4, then 18. It stops at that first match; it does not select the largest number or collect later matches. If nothing passes, `find` returns `undefined`. An empty array also has no match. The original list stays unchanged.
 
 The result is the value, not its position or a Boolean. A result of `0` can be a genuine match, so do not use its truthiness to decide whether the search succeeded. Compare it with `undefined` when the array contains only numbers.
+
+Changing the first comparison to `minutes > 20` would select 25. Changing it to `minutes >= 18` would still select 18. Choose the condition deliberately; `find` does not add a strict or inclusive boundary for you.
 
 ## Your task
 

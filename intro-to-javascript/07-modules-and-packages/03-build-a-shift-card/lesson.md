@@ -1,5 +1,5 @@
 ---
-title: Build a shift card
+title: "Resolve relative imports across folders"
 slug: build-a-shift-card
 order: 3
 language: javascript
@@ -10,9 +10,9 @@ esm:
   html: index.html
   test_entry: src/main.test.js
 summary: "Organize shift data and formatting across local modules."
-seo_title: "Build a shift card | Introduction to JavaScript"
+seo_title: "JavaScript Relative Imports Across Parent and Sibling Folders"
 seo_description: "Organize shift data and formatting across local modules."
-seo_keywords: [javascript project, file explorer, relative module paths]
+seo_keywords: [javascript relative imports, parent folder paths, sibling modules, file explorer]
 hints:
   - "The import starts `import { shifts } from \"../data/shifts.js\";`."
   - "Return the supplied formatter result for `shifts[0]`."
@@ -28,7 +28,13 @@ From `src/format/shift.js`, `../data/shifts.js` goes up from `format` to `src`, 
 import { settings } from "../data/settings.js";
 ```
 
-Connect the real `shifts` import, then return the first record formatted by the supplied `formatShift()`. The formatter has no import of its own and works with any shift record; it is the new `firstShiftText()` helper that connects the modules. The starter supplies a complete nonempty record array so data editing is not part of this task. Run to replace the old two-part label with the location-bearing label.
+Connect the real `shifts` import, then return the first record formatted by the supplied `formatShift()`. That function reads only its `shift` parameter; it does not need the whole imported array. The new `firstShiftText()` helper connects the data module to that formatter. The starter supplies a complete nonempty record array so data editing is not part of this task. Run to replace the old two-part label with the location-bearing label.
+
+`settings.js` is only an example filename. In the actual task, import the provided `shifts.js`.
+
+The initial display is `Garden meetup — 2 volunteers`. Your connected helper should change it to `Garden meetup at Library — 2 volunteers`. The check temporarily replaces the first data record to confirm that the helper reads the imported array rather than returning fixed sample text.
+
+Open `src/format/shift.js` for the TODO. The data file is there to read, and the entry already displays your helper's result; neither needs another edit for this checkpoint.
 
 ## Your Tasks
 

@@ -26,7 +26,9 @@ console.log(response.ready, response.count);
 console.log(JSON.parse("false"));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The lines are `true 6` and `false`. The second result is a Boolean read from JSON, not a signal that parsing failed. Keep all supplied valid-text probes, replace the temporary return, and Run before Submit. Your result must be the parsed value, not another text representation of it.
+
+The `Parsed values` fields should be `true|0|2,3|42|false|true`. They include object fields, array contents, primitive values, and a final comparison confirming that JSON `null` became JavaScript `null`.
 
 ## Your Tasks
 

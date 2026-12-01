@@ -1,5 +1,5 @@
 ---
-title: 'Async API Simulation'
+title: 'Combine dependent and concurrent Promise results'
 slug: async-api-simulation
 order: 6
 language: javascript
@@ -9,7 +9,7 @@ hints:
   - 'Read `user.id` only after awaiting the user.'
   - 'Use `Promise.all` for posts and notifications, and put all loading inside `try`.'
 summary: Combine offline user, post, and notification requests with Promise.all and a fallback.
-seo_title: 'Async API Simulation | Introduction to JavaScript'
+seo_title: 'Combine dependent and concurrent Promise results | Introduction to JavaScript'
 seo_description: Combine offline user, post, and notification requests with Promise.all and a fallback.
 seo_keywords: javascript, async, api, simulation, asynchronous programming
 ---
@@ -20,6 +20,28 @@ Apply the rehearsal's dependency pattern to a user's activity summary. `fetchUse
 Wait for the user first, because both later calls need its ID. Posts and notifications do not depend on each other, so start both before waiting for their combined result. Count unread notifications with `filter(notification => !notification.read).length`.
 
 Keep the supplied `globalThis` assignments. Call fixtures through `globalThis.fetchUser`, `globalThis.fetchPosts`, and `globalThis.fetchNotifications` so each check can provide different users and pending results. The report should call `globalThis.loadDashboard()` for the same reason.
+
+This separate example waits for an ID before constructing the next two results:
+
+```javascript
+async function counts() {
+  const group = await Promise.resolve({ id: 3 });
+  const values = await Promise.all([
+    Promise.resolve(group.id + 1),
+    Promise.resolve(0),
+  ]);
+  return values;
+}
+counts().then((values) => console.log(values.join(",")));
+```
+
+```text
+4,0
+```
+
+These immediately fulfilled values keep the example small; the exercise fixtures also test genuinely pending operations. To try it in the browser-preview editor, save your draft first. Reset restores the starter.
+
+`fetchUser()` fulfills with an object containing `id` and `name`. The other fixtures fulfill with arrays. A notification's `read: true` means it has already been read; `false` means unread. These returned values, rather than function names or elapsed time, determine your report.
 
 ## Your Tasks
 

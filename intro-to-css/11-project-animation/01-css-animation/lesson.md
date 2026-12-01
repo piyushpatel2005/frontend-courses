@@ -14,15 +14,14 @@ seo_keywords:
 - CSS
 - keyframe animations
 hints:
-- The `animation` values name the sequence, duration, timing, iteration count, and
-  direction.
+- "Attach the animation in the normal `.kite` rule above the supplied reduced-motion override."
 ---
 
-Make the supplied kite symbol drift upward and back. Unlike a transition, which waits for a property to change, a keyframe animation can begin as soon as the page loads. The button is only a styled placeholder; it does not reserve a pass.
+Make the supplied kite symbol drift upward and back. Unlike a transition, which waits for a property to change, a keyframe animation can begin as soon as the page loads. The button is only a styled placeholder. It does not reserve a pass. The supplied diamond is decorative and hidden from assistive technology.
 
 ## Read the motion rules
 
-`@keyframes drift` names a sequence. `from` is its starting state and `to` is its ending state. Here `transform: translateY(0)` starts in the original position, while `translateY(-14px)` paints the kite 14 pixels higher. A negative Y value moves upward; this does not rearrange the surrounding layout.
+`@keyframes drift` names a sequence. `from` is its starting state and `to` is its ending state. Here `transform: translateY(0)` starts in the original position, while `translateY(-14px)` paints the kite 14 pixels higher. A negative Y value moves upward. This does not rearrange the surrounding layout.
 
 The `.kite` rule attaches the sequence with `animation: drift 2s ease-in-out 2 alternate`:
 
@@ -34,9 +33,9 @@ The `.kite` rule attaches the sequence with `animation: drift 2s ease-in-out 2 a
 
 ![The kite travels from its original position to 14 pixels higher, then returns on the alternate trip.](kite-animation.svg)
 
-The button uses `transition: transform 160ms ease`. This smooths a transform change over 160 milliseconds. Hovering or keyboard-focusing the button applies `translateY(-2px)`; leaving that state returns it to its original position.
+The button uses `transition: transform 160ms ease`. This smooths a transform change over 160 milliseconds. Hovering or keyboard-focusing the button applies `translateY(-2px)`. Leaving that state returns it to its original position.
 
-The two trips finish after four seconds. For longer automatic motion alongside other content, give visitors a persistent pause/stop control; reduced-motion support alone is not that control. The `infinite` keyword exists, but an endless decorative loop is not the default here.
+The two trips finish after four seconds. For longer automatic motion alongside other content, give visitors a persistent pause/stop control. Reduced-motion support alone is not that control. The `infinite` keyword exists, but an endless decorative loop is not the default here.
 
 ## Respect less-motion settings
 
@@ -46,4 +45,4 @@ The two trips finish after four seconds. For longer automatic motion alongside o
 
 1. In the normal `.kite` rule, add `animation: drift 2s ease-in-out 2 alternate;`.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run to replay two trips: the diamond rises, then returns, and stops after four seconds. Hover or keyboard-focus the button to compare its short movement. Request reduced motion to check that both position changes stop while the focus outline remains. Submit checks the bounded animation settings and the supplied reduced-motion override.

@@ -1,12 +1,12 @@
 ---
-title: "Remove surrounding whitespace"
+title: "Trim surrounding whitespace"
 slug: trim-whitespace
 order: 4
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Use trim to clean the edges of a string while preserving internal spaces."
-seo_title: "Remove surrounding whitespace | Introduction to JavaScript"
+seo_title: "Trim surrounding whitespace | Introduction to JavaScript"
 seo_description: "Use trim to clean the edges of a string while preserving internal spaces."
 seo_keywords: "javascript, remove surrounding whitespace, coding practice"
 hints:
@@ -26,6 +26,17 @@ console.log(name.length > name.trim().length);
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+Compare the spaces at the edges with the space between Jo and Lee. Only the edges are cleanup targets; deleting all spaces would change the name itself.
+
+The brackets make the cleaned edges visible:
+
+```text
+[Jo Lee]
+true
+```
+
+The probe expects `cleanName("A  B")` to keep both internal spaces, while an input made entirely of whitespace becomes `""`. These are two different outcomes of the same edge-cleanup rule.
 
 ## Your Tasks
 

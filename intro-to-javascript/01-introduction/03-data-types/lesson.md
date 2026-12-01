@@ -1,5 +1,5 @@
 ---
-title: "Strings, Numbers, and Booleans"
+title: "Strings, numbers, and booleans"
 slug: data-types
 order: 3
 language: javascript
@@ -30,11 +30,15 @@ console.log(petAge);
 console.log(isAdopted);
 ```
 
-Each print statement adds a line in program order. `false` is a value, not an error or a missing answer. Here it records that the pet is not adopted.
+Run prints three lines, in order: `Nori`, `2`, and `false`. Each print statement adds a line. `false` is a value, not an error or a missing answer. Here it records that the pet is not adopted.
+
+Change `isAdopted` to `true` and Run again. Only the last line changes; the name and age still describe the same pet. Restore `false` before trying the exercise.
 
 Quotes change what a value means. `14` is a number, while `"14"` is a string containing two digits. Likewise, `true` is a boolean and `"true"` is text. Their printed characters can look identical, so the starter includes a type label with each value.
 
-The supplied logs use `typeof` to obtain that label and commas to print several pieces on one line. You will write a `typeof` expression in the next lesson. For now, keep these logs and focus on the values in the declarations.
+The supplied logs use `typeof` before a variable name to obtain that label. Commas inside `console.log(...)` separate values to print on the same line; this Console puts a space between them. For example, the finished name line will be `name: Mia string`. The final word, `string`, is the type label, not part of Mia's name.
+
+You will write a `typeof` expression in the next lesson. For now, keep these logs and focus on the values in the declarations.
 
 ## Your tasks
 

@@ -12,7 +12,7 @@ seo_keywords:
 - CSS
 - bounded fluid sizing with clamp
 hints:
-- Use `padding` inside `.card`; end the declaration with `;`.
+- "Apply the same clamp value to all four padding sides of `.card`."
 ---
 
 `clamp(minimum, preferred, maximum)` follows a preferred value while keeping it within two bounds.
@@ -21,7 +21,7 @@ hints:
 .card { padding: clamp(1rem, 3vw, 2rem); }
 ```
 
-`vw` follows the viewport: `1vw` is one hundredth of its width. In this course, that is the preview frame. `rem` follows the root font size. Between the bounds, spacing changes with the viewport; below or above them, it stays at the nearest limit.
+`vw` follows the viewport: `1vw` is one hundredth of its width. In this course, that is the preview frame. `rem` follows the root font size. Between the bounds, spacing changes with the viewport. Below or above them, it stays at the nearest limit.
 
 Use one clamped padding value for all four sides. Compare narrow and wide previews. This changes inner spacing, not the grid's track count or the card's outer margin.
 
@@ -29,4 +29,4 @@ Use one clamped padding value for all four sides. Compare narrow and wide previe
 
 1. In `style.css`, set `padding: clamp(.75rem, 2vw, 1.5rem);` in the `.card` rule.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run at several preview widths, including a middle width where the preferred value lies between the bounds. The inner space should grow smoothly, then stop at the minimum or maximum. Submit checks the taught clamp expression and all four computed padding sides in its current viewport. Use Run to compare the actual different viewports.

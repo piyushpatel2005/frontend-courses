@@ -10,8 +10,8 @@ body {
 }
 .forecast {
   display: grid;
+  /* TODO: Step 1: Define the mobile base column. */
   gap: 1rem;
-  
 }
 .forecast article {
   padding: 1rem;
@@ -20,16 +20,6 @@ body {
 }
 @media (min-width: 42rem) {
   .forecast {
-    
-  }
-}
-
-/* Write the new declarations at the marked sites below. */
-.forecast {
-  /* TODO: Step 1: Set grid-template-columns here. */
-}
-@media (min-width: 42rem) {
-  .forecast {
-    /* TODO: Step 2: Set grid-template-columns here. */
+    /* TODO: Step 2: Define the wider columns. */
   }
 }

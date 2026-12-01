@@ -1,3 +1,5 @@
 blocks:
   - index: 0
     expected_output: "true\ntrue\nfalse\nfalse"
+  - index: 1
+    expected_output: "Harbor Library 3\nHarbor,Garden,Library\nundefined"

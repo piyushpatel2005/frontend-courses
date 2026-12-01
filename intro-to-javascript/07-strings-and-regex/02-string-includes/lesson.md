@@ -1,12 +1,12 @@
 ---
-title: "Find a substring"
+title: "Find substrings with includes"
 slug: string-includes
 order: 2
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Use string includes to test for a case-sensitive substring."
-seo_title: "Find a substring | Introduction to JavaScript"
+seo_title: "Find substrings with includes | Introduction to JavaScript"
 seo_description: "Use string includes to test for a case-sensitive substring."
 seo_keywords: "javascript, find a substring, coding practice"
 hints:
@@ -27,6 +27,18 @@ console.log(notice.includes("up"));
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+Read a substring result literally: finding `case` inside `bookcase` says nothing about whether it is a separate word. Do not lowercase either argument when the task asks for exact case.
+
+The three searches in the example print:
+
+```text
+true
+false
+true
+```
+
+The supplied probe includes an empty search: `containsText("abc", "")` should return `true`. Do not add a rule that rejects an empty search just because it looks unhelpful.
 
 ## Your Tasks
 

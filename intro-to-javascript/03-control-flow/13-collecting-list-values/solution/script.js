@@ -6,5 +6,7 @@ function reverseArray(arr) {
   return result;
 }
 const original = [1, 2, 3];
-console.log(`reversed: ${reverseArray(original)} | ${reverseArray(["a","b","c"])} | [${reverseArray([])}]`);
+console.log(
+  `reversed: ${reverseArray(original)} | ${reverseArray(["a", "b", "c"])} | [${reverseArray([])}]`,
+);
 console.log(`original: ${original}`);

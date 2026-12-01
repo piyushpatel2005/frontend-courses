@@ -8,7 +8,7 @@ function logBroadcast(order) {
 }
 // Supplied: connect the two small helpers and expose them to the checks.
 function runBroadcast() {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     const messageOrder = ["Start"];
     scheduleDelayed(messageOrder, () => {
       logBroadcast(messageOrder);

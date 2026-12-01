@@ -12,7 +12,7 @@ seo_keywords:
 - CSS
 - linear background gradients
 hints:
-- Use `background-image` inside `.hero`; end the declaration with `;`.
+- Use `background-image` inside `.hero`. End the declaration with `;`.
 ---
 
 A solid background uses one color. A **gradient** blends colors across a surface, and CSS can generate it without an image file.
@@ -24,9 +24,9 @@ A solid background uses one color. A **gradient** blends colors across a surface
 }
 ```
 
-`background-image` paints above `background-color`. The opaque gradient covers the solid fallback; removing the image reveals that fallback. In `linear-gradient()`, the angle sets the direction and the remaining comma-separated values are color stops. `90deg` blends left to right; `135deg` points toward the lower right.
+`background-image` paints above `background-color`. The opaque gradient covers the solid fallback. Removing the image reveals that fallback. In `linear-gradient()`, the angle sets the direction and the remaining comma-separated values are color stops. An angle of `90deg` blends left to right. An angle of `135deg` points toward the lower right.
 
-Your panel's sizing, spacing, and dark text backing are supplied. Add only the background image. Notice that the text remains readable where the gradient is lightest.
+Your panel's sizing, spacing, and dark text backing are supplied. Add only the background image. The finished panel should blend violet near the upper left toward pink near the lower right. Notice that the text remains readable where the gradient is lightest.
 
 ## Your Tasks
 

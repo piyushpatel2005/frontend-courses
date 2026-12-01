@@ -12,18 +12,21 @@ seo_keywords:
 - CSS
 - local stacking order
 hints:
-- Use `z-index` inside `.first`; end the declaration with `;`.
+- Use `z-index` inside `.first`. End the declaration with `;`.
 ---
 
 Positioned boxes can overlap. `z-index` sets their stacking level within a stacking context. A higher local level paints above a lower one.
 
 ```css
-.label { position: relative; z-index: 2; }
+.label {
+  position: relative;
+  z-index: 2;
+}
 ```
 
-A **stacking context** paints as a group relative to its siblings. A positioned element with a non-`auto` `z-index` creates one; sticky elements do too. A child cannot escape its parent's group just by choosing an enormous number.
+A **stacking context** paints as a group relative to its siblings. A positioned element with a non-`auto` `z-index` creates one. Sticky elements do too. A child cannot escape its parent's group just by choosing an enormous number.
 
-The supplied boxes overlap deliberately. Both are positioned. The second box has `z-index: 1`; give the first a higher level so its label is visible. This is a local comparison, not a rule that `2` beats every element on a page.
+The supplied boxes overlap deliberately. Both are positioned. The second box has `z-index: 1` and initially paints over the overlapping part of the first. Give the first a higher level so its blue surface paints above the yellow surface where they overlap. Leave the supplied positioning in place. This is a local comparison, not a rule that `2` beats every element on a page. Raising a child's number would not move it outside an ancestor's stacking context.
 
 ## Your Tasks
 

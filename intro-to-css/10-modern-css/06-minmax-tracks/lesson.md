@@ -12,7 +12,7 @@ seo_keywords:
 - CSS
 - minimum and maximum grid tracks
 hints:
-- Use `grid-template-columns` inside `.supplies`; end the declaration with `;`.
+- "Put the two-track definition on `.supplies`, not on each article."
 ---
 
 A bare `1fr` track has an automatic minimum. A long unbroken label can stop it from becoming as narrow as an equal share would suggest. `minmax()` gives a Grid track explicit lower and upper bounds.
@@ -21,7 +21,7 @@ A bare `1fr` track has an automatic minimum. A long unbroken label can stop it f
 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 ```
 
-The `0` lower bound lets each track shrink; `1fr` still shares available space. This function is for Grid tracks, not ordinary `width`. Shrinking a track does not automatically wrap its text. Your supplied `overflow-wrap: anywhere` keeps long labels readable inside the smaller tracks.
+The `0` lower bound lets each track shrink below its automatic content minimum. The `1fr` upper value still shares available space. This function is for Grid tracks, not ordinary `width`. Shrinking a track does not automatically wrap its text. Your supplied `overflow-wrap: anywhere` keeps long labels readable inside the smaller tracks.
 
 Use two shrinkable equal tracks on the supplied grid. The following feature-query lesson will reuse this definition rather than introduce another sizing mechanism.
 
@@ -29,4 +29,4 @@ Use two shrinkable equal tracks on the supplied grid. The following feature-quer
 
 1. In `style.css`, set `grid-template-columns: repeat(2, minmax(0, 1fr));` in the `.supplies` rule.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run to change the two supply stations from one column to two equal tracks. Narrow the preview and inspect the long unbroken label: its supplied wrapping rule should keep it readable within the smaller track. Submit checks the taught definition and effective layout at several available widths.

@@ -6,12 +6,12 @@ body {
   color: #252422;
 }
 .maker-profile {
+  /* TODO: Step 1: Cap the responsive sheet width. */
   box-sizing: border-box;
   margin: auto;
   padding: clamp(1rem, 4vw, 3rem);
   background: white;
   border-top: .6rem solid #7f5539;
-  
 }
 .role {
   margin: 0;
@@ -21,18 +21,11 @@ body {
   color: #7f5539;
 }
 h1 {
+  overflow-wrap: anywhere;
   margin: .25rem 0 2rem;
-  
+  /* TODO: Step 2: Bound the fluid heading size. */
 }
 h2 {
   border-bottom: 2px solid #ddb892;
   padding-bottom: .4rem;
-}
-
-/* Write the new declarations at the marked sites below. */
-.maker-profile {
-  /* TODO: Step 1: Set max-width here. */
-}
-h1 {
-  /* TODO: Step 2: Set font-size here. */
 }

@@ -1,5 +1,5 @@
 ---
-title: "Inserting values into a message"
+title: "Template literals and interpolation"
 slug: template-interpolation
 order: 10
 language: javascript
@@ -22,9 +22,11 @@ const message = `${item}: ${count} available`;
 console.log(message);
 ```
 
-The text outside `${...}` stays exactly as written, including spaces and punctuation. Inside the braces, `item` and `count` are unquoted variable reads. Their values become part of the string; the variables themselves do not change.
+Run prints `Notebook: 3 available`. The text outside `${...}` stays exactly as written, including the colon and spaces. Inside the braces, `item` and `count` are unquoted variable reads. Their values become part of one string; the variables themselves do not change.
 
 Ordinary quotes do not perform interpolation: `"${count}"` is the literal text `${count}`. You can also insert an arithmetic expression, such as `${count + 1}`, without first creating another variable.
+
+Try changing only `${count}` in the example to `${count + 1}`. The message becomes `Notebook: 4 available`, while `count` itself remains `3`. Interpolation reads the result of an expression; it does not assign that result back to the variable.
 
 ## Your Task
 

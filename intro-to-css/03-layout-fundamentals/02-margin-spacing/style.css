@@ -1,4 +1,7 @@
-.card { border: 2px solid green; padding: 20px; }
+.card {
+  border: 2px solid green;
+  padding: 20px;
+}
 .card {
   /* TODO: Step 1: Set margin here. */
 }

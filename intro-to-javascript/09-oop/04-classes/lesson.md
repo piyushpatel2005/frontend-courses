@@ -1,5 +1,5 @@
 ---
-title: Classes
+title: "Model guarded state changes with a class"
 slug: classes
 order: 4
 language: javascript
@@ -11,7 +11,7 @@ hints:
   - "Methods go directly in the class body — no commas between them."
   - "Create instances with `new`: `const obj = new MyClass(args);`"
 summary: "Model a bank account with its own owner and balance. The workshop-pass example showed why two instances can share methods without sharing their changing data."
-seo_title: Classes | Introduction to JavaScript
+seo_title: "Model guarded state changes with a class | Introduction to JavaScript"
 seo_description: "Model a bank account with its own owner and balance. The workshop-pass example showed why two instances can share methods without sharing their changing data."
 seo_keywords: javascript, classes, beginner javascript, programming practice
 ---
@@ -37,6 +37,12 @@ console.log(new WorkshopSession("Testing", 12).topic);
 ```
 
 Edit the numbered TODOs in `script.js`, then Run to inspect the supplied checkpoints. Submit checks the tasks in order. Keep the supplied probes. The balance checks need the constructor; the deposit and withdrawal probes also use `getBalance()`. The final description needs the completed transactions, and its log needs `toString()`. The output grader gives behavioral feedback but cannot enforce class syntax or rule out fixed printed answers.
+
+A refused withdrawal must leave the balance unchanged. Decide whether the operation is allowed before subtracting; otherwise a false result can conceal a changed account.
+
+The separate session example prints `Testing`, read from the newly created instance's `topic` property.
+
+The withdrawal probe includes an exact-balance withdrawal. Once the remaining 70 is withdrawn, the method returns `true` and the balance is zero. Reject amounts greater than the balance, not amounts equal to it.
 
 ## Your Tasks
 

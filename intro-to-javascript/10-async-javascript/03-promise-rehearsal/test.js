@@ -2,13 +2,21 @@ test("Await the cue before transforming it and propagate rejection", async () =>
   const original = globalThis.waitForCue;
   let release;
   let operation;
-  const gate = new Promise(resolve => { release = resolve; });
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
   const calls = [];
   try {
-    globalThis.waitForCue = (ms, cue) => { calls.push([ms, cue]); return gate; };
+    globalThis.waitForCue = (ms, cue) => {
+      calls.push([ms, cue]);
+      return gate;
+    };
     let settled = false;
     operation = readCue("input");
-    const observed = Promise.resolve(operation).then(value => { settled = true; return value; });
+    const observed = Promise.resolve(operation).then((value) => {
+      settled = true;
+      return value;
+    });
     await Promise.resolve();
     await Promise.resolve();
     assert.equal(JSON.stringify(calls), '[[5,"input"]]');
@@ -22,6 +30,10 @@ test("Await the cue before transforming it and propagate rejection", async () =>
   }
   assert.equal(await readCue("doors open"), "DOORS OPEN");
   let reason;
-  try { await readCue(""); } catch (error) { reason = error.message; }
+  try {
+    await readCue("");
+  } catch (error) {
+    reason = error.message;
+  }
   assert.equal(reason, "Missing cue", "Do not turn rejection into fulfillment");
 });

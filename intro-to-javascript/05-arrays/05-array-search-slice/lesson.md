@@ -17,6 +17,8 @@ seo_keywords: javascript, slice, array copy, exclusive end index
 
 `pop` changes the original array. When you want a selection without removing anything, use `slice(start, end)`. It returns a new array, including the start index but stopping before the end index.
 
+The arguments are positions, not the first value and number of items to copy. For `slice(2, 5)`, walk through indices 2, 3 and 4, then stop before 5.
+
 ```javascript run
 const temperatures = [12, 14, 15, 17, 16, 13];
 const warmStretch = temperatures.slice(2, 5);
@@ -33,6 +35,8 @@ Calling `slice()` without arguments copies the whole array. This differs from `c
 This separate three-number example compares `alias = original` with `copy = original.slice()`. Both names at the top refer to one array; the lower array is a new allocation.
 
 This is a **shallow copy**: the outer array is new, but `slice` does not make independent copies of arrays stored inside it. You will inspect nested arrays later. Here every item is a number.
+
+Copying before a change protects only the copied container. Calling `pop` on an alias would still remove from the original, because an alias did not create a container of its own.
 
 ## Your Tasks
 

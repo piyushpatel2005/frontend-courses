@@ -1,4 +1,6 @@
-h2 { font-size: 20px; }
+h2 {
+  font-size: 20px;
+}
 .book-card > h2 {
   /* TODO: Step 1: Set font-size here. */
 }

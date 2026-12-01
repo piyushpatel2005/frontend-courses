@@ -9,7 +9,17 @@ function buildPickupList(requests) {
 
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + ((() => { const r = [{name:" Sal ",item:"rice bags",quantity:4},{name:"Jo",item:"tea",quantity:1}]; const before = JSON.stringify(r); return `${JSON.stringify(buildPickupList(r))}|${JSON.stringify(buildPickupList([]))}|${JSON.stringify(r) === before}`; })()));
+  console.log(
+    "CHECK 1: " +
+      (() => {
+        const r = [
+          { name: " Sal ", item: "rice bags", quantity: 4 },
+          { name: "Jo", item: "tea", quantity: 1 },
+        ];
+        const before = JSON.stringify(r);
+        return `${JSON.stringify(buildPickupList(r))}|${JSON.stringify(buildPickupList([]))}|${JSON.stringify(r) === before}`;
+      })(),
+  );
 } catch (error) {
-  console.log("CHECK 1: pending");
+  console.log("CHECK 1: pending - " + String(error));
 }

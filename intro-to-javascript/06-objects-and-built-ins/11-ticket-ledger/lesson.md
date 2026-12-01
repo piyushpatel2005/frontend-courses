@@ -23,7 +23,9 @@ const count = 2n;
 console.log(String(crateId), Number(count) * 7.5);
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The output is `9007199254740995 15`. Only the count is converted; the displayed identifier remains exact. Keep the probes for a fractional price, zero count and zero price. Replace the temporary return in `calculateTotal`, Run, then Submit.
+
+The `Totals` fields should be `58.5|15|0|0|number`. The final field checks the returned type. Do not convert the price to BigInt: the exercise deliberately allows fractional prices, while BigInt represents integers only.
 
 ## Your Tasks
 

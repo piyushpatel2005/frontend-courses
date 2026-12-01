@@ -1,6 +1,8 @@
 class TokenCounter {
   #remaining;
-  constructor(tokens) { this.#remaining = tokens; }
+  constructor(tokens) {
+    this.#remaining = tokens;
+  }
   consume() {
     if (this.#remaining === 0) return false;
     this.#remaining -= 1;

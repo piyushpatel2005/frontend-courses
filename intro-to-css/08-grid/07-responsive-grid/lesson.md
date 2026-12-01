@@ -28,7 +28,7 @@ The ordinary `.responsive-grid` rule defines three columns. Later in `style.css`
 }
 ```
 
-The outer braces enclose the conditional rules; the inner braces enclose the declarations for `.responsive-grid`. `max-width` includes the boundary itself. In a media query, `rem` uses the browser's initial font size, usually 16px, so 36rem is normally 576px. Changing the page's root font size does not change this query's threshold.
+The outer braces enclose the conditional rules. The inner braces enclose the declarations for `.responsive-grid`. `max-width` includes the boundary itself. In a media query, `rem` uses the browser's initial font size, usually 16px, so 36rem is normally 576px. Changing the page's root font size does not change this query's threshold.
 
 Both rules target the same class. On a narrow viewport both apply, and the later column declaration wins. Above the threshold, the media query no longer applies, leaving three columns. The display and gap declarations keep working at both sizes.
 
@@ -36,4 +36,6 @@ Both rules target the same class. On a narrow viewport both apply, and the later
 
 1. Inside `@media (max-width: 36rem)`, set `.responsive-grid` to `grid-template-columns: 1fr;`.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run at narrow and wide preview widths. With the usual initial font size, 576px should show one column and 577px should show three. Resizing only `.responsive-grid` does not change whether the media query matches.
+
+Submit checks your 36rem rule and the layouts with that rule turned on and off. It does not resize its tiny test preview. Use Run at both preview widths to see the actual switch from one column to three. Keep the supplied single media query for this exercise.

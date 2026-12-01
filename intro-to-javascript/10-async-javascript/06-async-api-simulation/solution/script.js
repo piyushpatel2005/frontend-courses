@@ -1,5 +1,5 @@
 function delay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function fetchUser() {
@@ -39,7 +39,7 @@ async function loadDashboard() {
     return {
       userName: user.name,
       postCount: posts.length,
-      unreadCount: notifications.filter(n => !n.read).length,
+      unreadCount: notifications.filter((n) => !n.read).length,
     };
   } catch {
     return {
@@ -53,7 +53,11 @@ async function loadDashboard() {
 globalThis.loadDashboard = loadDashboard;
 async function reportDashboard() {
   const data = await globalThis.loadDashboard();
-  console.log(`${data.userName} | posts: ${data.postCount} | unread: ${data.unreadCount}`);
+  console.log(
+    `${data.userName} | posts: ${data.postCount} | unread: ${data.unreadCount}`,
+  );
 }
 globalThis.reportDashboard = reportDashboard;
-globalThis.initialDashboard = reportDashboard().catch(error => console.log(`Work incomplete: ${error.message}`));
+globalThis.initialDashboard = reportDashboard().catch((error) =>
+  console.log(`Work incomplete: ${error.message}`),
+);

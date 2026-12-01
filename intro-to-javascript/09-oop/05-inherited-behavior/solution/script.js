@@ -1,6 +1,10 @@
 class Notice {
-  constructor(label) { this.label = label; }
-  describe() { return `Notice: ${this.label}`; }
+  constructor(label) {
+    this.label = label;
+  }
+  describe() {
+    return `Notice: ${this.label}`;
+  }
 }
 class LocatedNotice extends Notice {
   constructor(label, location) {

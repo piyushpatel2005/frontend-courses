@@ -1,12 +1,12 @@
 ---
-title: "Extract part of a string"
+title: "Extract a string range with slice"
 slug: string-slice
 order: 3
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Use zero-based string positions and an exclusive end index with slice."
-seo_title: "Extract part of a string | Introduction to JavaScript"
+seo_title: "Extract a string range with slice | Introduction to JavaScript"
 seo_description: "Use zero-based string positions and an exclusive end index with slice."
 seo_keywords: "javascript, extract part of a string, coding practice"
 hints:
@@ -31,6 +31,18 @@ console.log(label);
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+Count the selected positions before writing the call. Positions 1, 2, 3 and 4 make four characters, so the stopping index is 5, not 4.
+
+The two slices and the unchanged original print:
+
+```text
+TARL
+LINE
+STARLINE
+```
+
+In the task probe, `textRange("abcdef", 1, 4)` should return `"bcd"`; equal start and end positions should return `""`. Return these strings rather than logging them inside the helper.
 
 ## Your Tasks
 

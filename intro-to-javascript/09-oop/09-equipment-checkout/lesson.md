@@ -1,5 +1,5 @@
 ---
-title: "Equipment Checkout"
+title: "Count composed objects through public getters"
 slug: equipment-checkout
 order: 9
 language: javascript
@@ -8,9 +8,9 @@ lesson_type: coding
 hints:
   - "Filter `this.items` using each item's public `available` getter."
   - "Return the filtered array's `length`; the desk contains equipment but is not equipment itself."
-summary: "An equipment desk loans camera kits. The base `Equipment` class owns private loan state and the methods that change it. `CameraKit` adds a lens and a more specific description."
-seo_title: "Equipment desk checkout | Introduction to JavaScript"
-seo_description: "An equipment desk loans camera kits. The base `Equipment` class owns private loan state and the methods that change it. `CameraKit` adds a lens and a more specific description."
+summary: "Use composition to count independently loanable equipment through public availability getters."
+seo_title: "Count composed objects through public getters | Introduction to JavaScript"
+seo_description: "Count currently available objects in a composed equipment desk without accessing their private loan fields."
 seo_keywords: javascript, oop project, inheritance, private state
 ---
 
@@ -24,7 +24,9 @@ Inheritance fits this “a camera kit is equipment” relationship. Composition 
 ```javascript run
 class Equipment {
   #onLoan = false;
-  constructor(label) { this.label = label; }
+  constructor(label) {
+    this.label = label;
+  }
   checkout() {
     if (this.#onLoan) return false;
     this.#onLoan = true;
@@ -35,15 +37,21 @@ class Equipment {
     this.#onLoan = false;
     return true;
   }
-  get available() { return !this.#onLoan; }
-  describe() { return `${this.label}: ${this.available ? "ready" : "on loan"}`; }
+  get available() {
+    return !this.#onLoan;
+  }
+  describe() {
+    return `${this.label}: ${this.available ? "ready" : "on loan"}`;
+  }
 }
 class CameraKit extends Equipment {
   constructor(label, lens) {
     super(label);
     this.lens = lens;
   }
-  describe() { return `${super.describe()} (${this.lens} lens)`; }
+  describe() {
+    return `${super.describe()} (${this.lens} lens)`;
+  }
 }
 const kit = new CameraKit("Travel camera", "wide");
 console.log(kit.checkout());
@@ -62,6 +70,19 @@ The arrows show successful calls on the same kit. A second checkout is refused a
 ## What to notice
 
 Without the return call, the last description would still say `on loan`.
+
+Count current availability each time the getter runs. Saving the initial count would miss later checkouts and returns on the contained equipment.
+
+The camera example prints:
+
+```text
+true
+false
+Travel camera: on loan (wide lens)
+Travel camera: ready (wide lens)
+```
+
+Its description changes after the return; the exercise desk will observe the same change through each item's public availability getter.
 
 ## Your Tasks
 

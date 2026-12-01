@@ -28,7 +28,10 @@ body {
   background: #d97706;
 }
 
-.reserve-button:focus-visible { outline: 3px solid #67e8f9; outline-offset: 2px; }
+.reserve-button:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 2px;
+}
 
 .reading-list li:first-child {
   /* TODO: Step 1: Set font-weight here. */

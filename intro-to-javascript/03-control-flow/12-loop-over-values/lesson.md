@@ -1,5 +1,5 @@
 ---
-title: "Looping over list values"
+title: "Visit array values with for...of"
 slug: loop-over-values
 order: 12
 language: javascript
@@ -16,6 +16,8 @@ hints:
 
 You can combine a counter loop with array indexes: start at `0`, continue while the index is less than `length`, and read the entry with square brackets. When you only need each value, **for...of** avoids managing an index.
 
+Read `for (const count of counts)` as "take each value from `counts`, naming the current value `count` for this pass". Each iteration creates its own `const count`, so a later pass can receive a different value without reassigning the previous pass's name.
+
 ```javascript run
 const counts = [2, 4, 6];
 let total = 0;
@@ -25,9 +27,13 @@ for (const count of counts) {
 }
 ```
 
-`count` receives each array value in order. The body runs once for each entry. Each iteration creates a fresh `const` binding, so `const` does not prevent the next iteration from receiving a different value. An empty array causes zero iterations.
+Run prints `running: 2`, `running: 6`, then `running: 12`. `count` receives each array value in order, but the log prints the accumulated total, not just the current entry.
+
+The body runs once for each entry. An empty array causes zero iterations.
 
 `total` is declared before the loop so it keeps its accumulated value across iterations. Inside a function, declare that total inside the function but before its loop: each call then starts with a fresh zero.
+
+With `counts` changed to `[]`, the example prints no running-total lines because the body never runs. The exercise still needs to return `0` for an empty array. Its return belongs after the loop, where it is reached even when the body is skipped.
 
 ## Your Task
 

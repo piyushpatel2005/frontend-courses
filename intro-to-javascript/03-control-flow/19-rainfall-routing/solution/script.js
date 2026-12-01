@@ -5,4 +5,6 @@ function countAlerts(readings, threshold) {
   }
   return count;
 }
-console.log(`alerts: ${countAlerts([3,10,17],10)},${countAlerts([3,10,17],15)},${countAlerts([],10)}`);
+console.log(
+  `alerts: ${countAlerts([3, 10, 17], 10)},${countAlerts([3, 10, 17], 15)},${countAlerts([], 10)}`,
+);

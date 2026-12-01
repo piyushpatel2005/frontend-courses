@@ -1,12 +1,12 @@
 ---
-title: "Test a text pattern"
+title: "Test whole-string regular expressions"
 slug: regular-expressions
 order: 8
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Use a regular-expression literal and test to check an entire digit string."
-seo_title: "Test a text pattern | Introduction to JavaScript"
+seo_title: "Test whole-string regular expressions | Introduction to JavaScript"
 seo_description: "Use a regular-expression literal and test to check an entire digit string."
 seo_keywords: "javascript, test a text pattern, coding practice"
 hints:
@@ -33,6 +33,18 @@ console.log(/hello/i.test("HELLO"));
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+Choose the pattern from the format rule before checking examples. A substring of five digits is not enough when extra characters must make the input fail.
+
+The whole-input and case-insensitive examples print:
+
+```text
+true
+false
+true
+```
+
+The exercise accepts `"00000"` as well as `"12345"`. It rejects `"a12345"` and `"12345\n"`; do not trim inputs or convert them to numbers before testing this exact format.
 
 ## Your Tasks
 

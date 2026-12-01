@@ -1,5 +1,5 @@
 ---
-title: "Rainfall Routing"
+title: "Count values that meet a threshold"
 slug: rainfall-routing
 order: 19
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - "Use `>=` so a reading exactly at the threshold counts."
 summary: "Compare two rainfall thresholds while keeping the readings unchanged."
-seo_title: "Rainfall Routing Walkthrough | JavaScript Console Demo"
+seo_title: "Count JavaScript Array Values with a Loop and Condition"
 seo_description: "Compare two rainfall thresholds while keeping the readings unchanged."
 seo_keywords: [javascript, rainfall threshold, loop, count]
 ---
@@ -31,7 +31,7 @@ for (const mm of rainMm) {
 console.log(`Alert days: ${alertDays}`);
 ```
 
-The first block counts 18 and 23 as alert days. This second example raises the threshold to 20; predict which reading changes category:
+The first block prints one line for each reading and finishes with `Alert days: 2`. Only 18 and 23 meet the threshold. This second example raises the threshold to 20; predict which reading changes category:
 
 ```javascript run
 const rainMm = [4, 18, 0, 23, 12];
@@ -47,7 +47,7 @@ for (const mm of rainMm) {
 console.log(`Alert days: ${alertDays}`);
 ```
 
-`alertDays` starts outside the loop so its value survives each iteration; the `if` chooses which message to log.
+The second block finishes with `Alert days: 1`. The 18 mm reading changes from Alert to Normal; 23 mm still qualifies. `alertDays` starts outside the loop so its value survives each iteration; the `if` chooses which message to log.
 
 ## Your Task
 

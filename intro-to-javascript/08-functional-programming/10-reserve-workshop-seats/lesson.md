@@ -1,12 +1,12 @@
 ---
-title: "Validate a seat request"
+title: "Validate and report a seat reservation"
 slug: "reserve-workshop-seats"
 order: 10
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Apply an error-first callback contract to whole-number seat requests and available capacity."
-seo_title: "Validate a seat request | Introduction to JavaScript"
+seo_title: "Validate and report a seat reservation | Introduction to JavaScript"
 seo_description: "Apply an error-first callback contract to whole-number seat requests and available capacity."
 seo_keywords: "javascript, validate a seat request, coding practice"
 hints: ["Use `isValidRequest(requested, available)` to choose the callback arguments.", "Return after the error callback so the success callback cannot also run."]
@@ -28,6 +28,19 @@ console.log(Number.isInteger(Infinity));
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+Exactly filling capacity is a success. Preserve a remaining count of zero instead of treating it as a missing result.
+
+The integer checks in the example print:
+
+```text
+true
+false
+false
+false
+```
+
+Requesting five of five available seats reports `{ reserved: 5, remaining: 0 }` with no error. The string `"2"` takes the error path even though it resembles a count.
 
 ## Your Tasks
 

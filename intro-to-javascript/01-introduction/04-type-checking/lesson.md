@@ -1,5 +1,5 @@
 ---
-title: "Inspect a Value with typeof"
+title: "Inspect a value with typeof"
 slug: type-checking
 order: 4
 language: javascript
@@ -19,6 +19,8 @@ The previous starter printed type labels for you. Now you will produce a label y
 
 An **operator** performs an operation on a value. Write `typeof` before the value or variable you want to inspect. The result is a string naming its type.
 
+An **expression** is code that produces a value. `typeof quantity` is an expression: it reads `quantity` without changing it and produces a type label. You can store that label after `=` just like a literal string.
+
 ```javascript run
 const quantity = 6;
 const quantityType = typeof quantity;
@@ -26,11 +28,13 @@ console.log(quantityType);
 console.log(typeof "6");
 ```
 
-The first log reads the type of the number stored in `quantity`. The second checks quoted digits, which are text. Change `quantity` to `false`, predict its type label, and Run again.
+The first log prints `number`: it reads the type of the number stored in `quantity`. The second prints `string` because quoted digits are text. Change `quantity` to `false`, predict its type label, and Run again.
 
-An **expression** is code that produces a value. `typeof quantity` is an expression, and its result can be stored after `=` just like a literal string. Do not quote the expression itself: `"typeof quantity"` would store those words without inspecting anything.
+Do not quote the expression itself: `"typeof quantity"` would store those words without inspecting anything.
 
 For the types you have used so far, `typeof` produces `"string"`, `"number"`, or `"boolean"`. Later you will meet values for which it gives a less specific answer; it is not a complete description of every kind of data.
+
+The Console prints these string results without their surrounding source-code quotes. Seeing `number` in the output does not mean the type label is itself a number.
 
 ## Your task
 

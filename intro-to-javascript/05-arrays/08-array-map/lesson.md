@@ -18,22 +18,16 @@ hints:
 
 ```javascript run
 const prices = [3, 7, 10];
-const increased = prices.map(price => price + 1);
+const increased = prices.map((price) => price + 1);
 console.log(increased.join(","));
 console.log(prices.join(","));
 ```
 
 Each callback result becomes an item in the new array: `4`, then `8`, then `11`. The source prices stay unchanged. For the ordinary lists in this course, the new array has the same number of items, in the same order. Mapping an empty array returns an empty array.
 
-The expression arrow above returns `price + 1`. If you use braces, write the return explicitly:
+The lines are `4,8,11` and `3,7,10`. A new result array is not permission to mutate the source from inside the callback. Here the callback only calculates and returns a number.
 
-```javascript
-const increased = prices.map(price => {
-  return price + 1;
-});
-```
-
-Without that return, the new array contains `undefined` values. Use the callback result rather than pushing into a separate list.
+The expression arrow above returns `price + 1`. With braces, use `price => { return price + 1; }`. Without that explicit return, the new array contains `undefined` values. Use the callback result rather than pushing into a separate list. The return inside the callback supplies one item; returning the result of `map` from your helper supplies the whole new array to its caller.
 
 ## Your Tasks
 

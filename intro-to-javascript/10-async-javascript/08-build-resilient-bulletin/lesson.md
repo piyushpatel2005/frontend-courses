@@ -1,5 +1,5 @@
 ---
-title: "Build a Resilient Awards Bulletin"
+title: "Separate successful values and failed providers"
 slug: build-resilient-bulletin
 order: 8
 language: javascript
@@ -10,7 +10,7 @@ hints:
   - 'Use `filter` and `map` to collect fulfilled values, or a loop that checks `item.status`.'
 summary: Aggregate independent offline award feeds with Promise.allSettled despite
   partial failures.
-seo_title: 'Project: Resilient Awards Feed | Introduction to JavaScript'
+seo_title: 'Separate successful values and failed providers | Introduction to JavaScript'
 seo_description: Aggregate independent offline award feeds with Promise.allSettled
   despite partial failures.
 seo_keywords:
@@ -25,6 +25,30 @@ An awards bulletin combines independent providers. `getFeed(name)` is a supplied
 Start the requests with `names.map(name => globalThis.getFeed(name))`. Pass that array of Promises straight to `Promise.allSettled`, then await its outcome array. Avoid awaiting each request inside a loop: that would prevent their waiting periods from overlapping.
 
 When reading outcomes, index `i` still refers to `names[i]`, even when a later request finishes first. A fulfilled outcome supplies its headline through `value`; a rejected outcome tells you which input name to record. Empty input should return two empty arrays.
+
+Filtering creates new array indexes. If you need the original provider name, preserve the outcome's original index before any filter changes those positions.
+
+This separate example keeps the link between an outcome and its input name:
+
+```javascript
+async function failedNames() {
+  const names = ["one", "two"];
+  const outcomes = await Promise.allSettled([
+    Promise.resolve("Ready"),
+    Promise.reject(new Error("Offline")),
+  ]);
+  return names.filter((name, index) => outcomes[index].status === "rejected");
+}
+failedNames().then((names) => console.log(names.join(",")));
+```
+
+```text
+two
+```
+
+To try it, save your draft and temporarily replace the browser-preview editor. Reset restores the starter and discards the experiment.
+
+Preserve duplicates as well as order. Two requests for the same provider occupy two input positions; this helper collects outcomes, not a Set of unique names.
 
 ## Your Tasks
 

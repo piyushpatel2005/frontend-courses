@@ -13,7 +13,7 @@ seo_keywords:
 - CSS
 - margins outside the box
 hints:
-- Use `margin` inside `.card`; end the declaration with `;`.
+- Use `margin` inside `.card`. End the declaration with `;`.
 ---
 
 Padding separates content from its own border. **Margin** adds space outside the border. With two values, the `margin` shorthand reads vertical, then horizontal:
@@ -22,9 +22,9 @@ Padding separates content from its own border. **Margin** adds space outside the
 .card { margin: 16px 0; }
 ```
 
-This means `16px` above and below, and zero on the left and right. Four values read clockwise: top, right, bottom, left. One value applies to every side. Margins are transparent; a card's background does not paint into them.
+This means `16px` above and below, and zero on the left and right. Four values read clockwise: top, right, bottom, left. One value applies to every side. Margins are transparent. A card's background does not paint into them, so the new outer space should show the page behind the card rather than extend its surface.
 
-Adjacent vertical margins in normal block layout can collapse instead of adding together. Do not assume that two `16px` margins always produce a `32px` gap. Your task checks the requested margins rather than an assumed sum.
+Adjacent vertical margins in normal block layout can collapse instead of adding together. Do not assume that two `16px` margins always produce a `32px` gap. The neighboring paragraphs have browser-default vertical margins. Those may collapse with the card's margins, so the visible gap is not necessarily their sum. Keep the supplied border and padding unchanged. Your task checks all four requested margins rather than an assumed sum.
 
 ## Your Tasks
 

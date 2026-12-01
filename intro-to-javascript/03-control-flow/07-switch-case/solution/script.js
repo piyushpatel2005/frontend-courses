@@ -9,10 +9,15 @@ function getDayType(day) {
     case "Thursday":
     case "Friday":
       return "Weekday";
-    default: return "Unknown";
+    default:
+      return "Unknown";
   }
 }
 
 console.log(`Weekends: ${getDayType("Saturday")},${getDayType("Sunday")}`);
-console.log(`Weekdays: ${getDayType("Monday")},${getDayType("Tuesday")},${getDayType("Wednesday")},${getDayType("Thursday")},${getDayType("Friday")}`);
-console.log(`Unknown names: ${getDayType("Holiday")},${getDayType("saturday")}`);
+console.log(
+  `Weekdays: ${getDayType("Monday")},${getDayType("Tuesday")},${getDayType("Wednesday")},${getDayType("Thursday")},${getDayType("Friday")}`,
+);
+console.log(
+  `Unknown names: ${getDayType("Holiday")},${getDayType("saturday")}`,
+);

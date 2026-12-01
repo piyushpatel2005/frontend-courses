@@ -2,10 +2,12 @@
 function parseOrNull(text) {
   return undefined;
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + (`${parseOrNull("{bad}") === null}|${parseOrNull("") === null}|${parseOrNull("42")}|${parseOrNull("false")}|${parseOrNull('{"ready":true}').ready}|${parseOrNull("null") === null}|${parseOrNull("[]").length}`));
+  console.log(
+    "Parsing fallback: " +
+      `${parseOrNull("{bad}") === null}|${parseOrNull("") === null}|${parseOrNull("42")}|${parseOrNull("false")}|${parseOrNull('{"ready":true}').ready}|${parseOrNull("null") === null}|${parseOrNull("[]").length}`,
+  );
 } catch (error) {
-  console.log("CHECK 1: pending");
+  console.log("Parsing fallback: pending" + " - " + String(error));
 }

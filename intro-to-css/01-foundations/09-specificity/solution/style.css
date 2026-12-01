@@ -1,3 +1,9 @@
-p { color: gray; }
-.highlight { color: orange; }
-#intro { color: green; }
+p {
+  color: gray;
+}
+.highlight {
+  color: orange;
+}
+#intro {
+  color: green;
+}

@@ -65,9 +65,9 @@ modules:
 
 # Introduction to CSS
 
-CSS (Cascading Style Sheets) controls how an HTML page looks: its colors, text, spacing, and layout. You should already recognize basic HTML elements, classes, and links. The HTML course introduced simple color and text-size declarations; this course explains how they work and builds the layout skills that HTML did not cover. JavaScript comes afterward, followed by a vanilla-JavaScript DOM course.
+CSS (Cascading Style Sheets) controls how an HTML page looks: its colors, text, spacing, and layout. You should already recognize basic HTML elements, classes, and links. The HTML course gave you a first look at color and text-size declarations. Here you will choose where rules belong, work through the cascade, and build layouts. JavaScript comes afterward, followed by a vanilla-JavaScript DOM course.
 
-Start coding in the first lesson: add one declaration and inspect its effect. Each focused lesson introduces one new idea, then gives you a small edit in the supported HTML/CSS editor. Practice lessons combine ideas you have already used. The HTML is supplied; edit `style.css` unless a task specifically asks you to change `index.html`. Numbered TODO comments mark each edit site. Add declarations inside the marked rules, or replace a temporary value when instructed. Keep supplied layout rules in place even when their properties have not been taught yet; those rules make the current exercise visible without adding extra tasks.
+Start coding in the first lesson: add one declaration and inspect its effect. Each focused lesson introduces one new idea, then gives you a small edit in the supported HTML/CSS editor. Practice lessons combine ideas you have already used. The HTML is supplied. Edit `style.css` unless a task specifically asks you to change `index.html`. Numbered TODO comments mark each edit site. Add declarations inside the marked rules, or replace a temporary value when instructed. Leave supplied layout rules in place when the task does not ask you to change them. They keep the current example visible without becoming extra tasks. Later lessons explain the layout mechanisms used in the practice pages.
 
 Start with individual elements and cards, then finish a two-step neighborhood-poster project using colors, type, borders, and a shadow. Next, use selectors and spacing in a menu and form. Flexbox and Grid introduce ways to arrange several elements together. Later projects add motion and adapt layouts to smaller screens. Each project includes its own starting files, so you do not need to copy your work from an earlier lesson.
 
@@ -75,7 +75,7 @@ Start with individual elements and cards, then finish a two-step neighborhood-po
 
 1. Read the setup to see what is already supplied.
 2. Make the first numbered change, then press Run and look for its effect in the preview.
-3. Press Submit to check your work. You can check an unfinished exercise; completed tasks should earn their own checkmarks.
+3. Press Submit to check your work, even while the exercise is unfinished. Each completed task should earn its own checkmark.
 4. Continue one task at a time. If a check fails, use its message to find the element or CSS property to revisit.
 
 A CSS rule can be valid without producing the result you intended. Compare the preview with the lesson's checkpoint, not just the test result. For responsive lessons, pay attention to the width of the preview area: it can be narrower than your browser window.

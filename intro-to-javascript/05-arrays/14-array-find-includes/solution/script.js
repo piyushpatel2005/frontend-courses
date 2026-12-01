@@ -1,5 +1,5 @@
 function firstAbove(values, limit) {
-  return values.find(value => value > limit);
+  return values.find((value) => value > limit);
 }
 
 // Supplied probes: leave these in place.

@@ -1,5 +1,5 @@
 function allPositive(values) {
-  return values.every(value => value > 0);
+  return values.every((value) => value > 0);
 }
 
 // Supplied probes: leave these in place.

@@ -1,5 +1,5 @@
 ---
-title: "Switch Case"
+title: "Match exact values with switch"
 slug: switch-case
 order: 7
 language: javascript
@@ -25,14 +25,14 @@ The `switch` statement is an alternative to long `if/else if` chains when you ar
 
 ```javascript
 switch (expression) {
-    case value1:
-        // code
-        break;
-    case value2:
-        // code
-        break;
-    default:
-        // code when no case matched
+  case value1:
+    // code
+    break;
+  case value2:
+    // code
+    break;
+  default:
+  // code when no case matched
 }
 ```
 
@@ -43,16 +43,18 @@ When a case logs or assigns a result, use `break` to stop execution from falling
 ```javascript run
 const light = "amber";
 switch (light) {
-    case "amber":
-    case "red":
-        console.log("Stop");
-        break;
-    default:
-        console.log("Go");
+  case "amber":
+  case "red":
+    console.log("Stop");
+    break;
+  default:
+    console.log("Go");
 }
 ```
 
-Adjacent cases can share a result. The switch compares using strict equality, like `===`. It matches exact values: `"Saturday"` is not the same as `"saturday"`.
+Run prints `Stop`. The empty amber case continues into the red case's shared instructions, then `break` leaves the switch. Adjacent cases can share a result without repeating those instructions.
+
+The switch compares using strict equality, like `===`. It matches exact values: `"Saturday"` is not the same as `"saturday"`.
 
 The starter supplies `switch (day)` and all calls. Add each group of cases inside that switch. An empty case falls through to the next case, so Saturday can share Sunday's return without duplicating the result. A returned value ends the function; do not add a separate `break` after it.
 

@@ -1,5 +1,12 @@
-.supplies { display: grid; gap: 1rem; }
-article { overflow-wrap: anywhere; background: #dbeafe; padding: 1rem; }
+.supplies {
+  display: grid;
+  gap: 1rem;
+}
+article {
+  overflow-wrap: anywhere;
+  background: #dbeafe;
+  padding: 1rem;
+}
 .supplies {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

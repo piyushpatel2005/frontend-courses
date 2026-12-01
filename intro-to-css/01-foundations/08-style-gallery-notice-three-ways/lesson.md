@@ -18,11 +18,11 @@ hints:
 - An external connection uses `<link rel="stylesheet" href="style.css">`.
 ---
 
-You have now written CSS in three locations. This review gives each location a different target. The HTML contains an empty internal `<style>` block; `style.css` contains an empty `body` rule. The link is missing.
+You have now written CSS in three locations. This review gives each location a different target. The HTML contains an empty internal `<style>` block. The `style.css` tab contains an empty `body` rule. The link is missing.
 
 Edit both tabs. Inline CSS needs declarations only, internal CSS needs a rule inside `<style>`, and external CSS needs a rule in `style.css`. Keep these ordinary notes in place so you can compare the results.
 
-The preview loads `style.css` automatically, so adding its HTML link does not change the preview. The link still matters outside the course editor.
+The preview loads `style.css` automatically, so adding its HTML link does not change the preview. The link still matters outside the course editor. The finished preview should have a purple heading, navy paragraph, and pale-blue page background. The link task changes the HTML connection, not those colors.
 
 ## Your Tasks
 

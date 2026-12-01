@@ -1,3 +1,9 @@
-test("Handle a parsing error: 1", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK 1: true|true|42|false|true|true|0"), true, "Check the supplied `CHECK 1` line.");
+test("Step 1: recover only when parsing fails", () => {
+  assert.equal(
+    OUTPUT.split(/\r?\n/).includes(
+      "Parsing fallback: true|true|42|false|true|true|0",
+    ),
+    true,
+    "Expected `Parsing fallback: true|true|42|false|true|true|0`. Compare the supplied values in order; a pending line includes the actual error.",
+  );
 });

@@ -17,6 +17,8 @@ seo_keywords: javascript, array pop, array mutation, remove last item
 
 You used `push` to add values at the end of an array. `pop()` works at the same end: it removes the last item and returns that item.
 
+Unlike replacing an existing item by index, removing the last item also reduces the array's length by one. Keep the returned item and the changed array separate in your trace.
+
 ```javascript run
 const plants = ["fern", "ivy"];
 plants.push("orchid");
@@ -29,6 +31,8 @@ console.log(plants[plants.length - 1]);
 The removed value is `"orchid"`. The same array now contains two items and ends with `"ivy"`. This change to an existing value is called **mutation**. A `const` declaration prevents reassignment of the variable, not changes to its array.
 
 `pop()` takes no item or index argument. On an empty array, it returns `undefined` and leaves the array empty. Unlike `pop`, `push` returns the new length rather than an item.
+
+The three lines are `orchid`, `2`, and `ivy`. Removing again would return `ivy` and leave only `fern`; each call acts on the array's current state, not its original contents.
 
 ## Your Tasks
 

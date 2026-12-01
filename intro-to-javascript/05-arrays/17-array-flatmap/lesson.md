@@ -18,13 +18,13 @@ hints:
 
 ```javascript run
 const numbers = [3, 7];
-const grouped = numbers.map(number => [number, number + 1]);
-const adjacent = numbers.flatMap(number => [number, number + 1]);
+const grouped = numbers.map((number) => [number, number + 1]);
+const adjacent = numbers.flatMap((number) => [number, number + 1]);
 console.log(JSON.stringify(grouped));
 console.log(JSON.stringify(adjacent));
 ```
 
-The callback produces a two-item array for each number. `map` keeps those arrays as entries. `flatMap` places their contents into one list, keeping each pair together and preserving input order. The supplied `JSON.stringify` calls show the brackets clearly.
+The lines are `[[3,4],[7,8]]` and `[3,4,7,8]`. The callback produces a two-item array for each number. `map` keeps those arrays as entries. `flatMap` places their contents into one list, keeping each pair together and preserving input order. The supplied `JSON.stringify` calls show the brackets clearly.
 
 Returning `[]` from a callback contributes no items; returning a two-item array contributes two. The final length therefore need not match the input length. Only one nesting level is removed, and the method does not change the original outer array. Avoid changing the input from inside your callback as well.
 

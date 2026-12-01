@@ -24,7 +24,9 @@ console.log(Math.ceil(6.3), Math.floor(6.3), Math.round(6.3));
 console.log(Math.ceil(-6.3), Math.floor(-6.3), Math.round(-6.3));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The lines are `7 6 6` and `-6 -7 -6`, always in ceiling/floor/nearest order. Keep that order in the array your helper returns. The supplied probes also distinguish the two halfway cases and an existing integer. Complete the helper, Run, then Submit.
+
+The expected groups are `5,4,4`, `-4,-5,-4`, `3,2,3`, `-2,-3,-2`, and `8,8,8`, separated by `|`. Read each as one helper call; the three positions keep the same rounding meanings even when the number is negative.
 
 ## Your Tasks
 

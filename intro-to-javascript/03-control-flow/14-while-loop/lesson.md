@@ -1,5 +1,5 @@
 ---
-title: While Loop
+title: "Repeat while a condition remains true"
 slug: while-loop
 order: 14
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 validationRules: []
 hints:
   - "A `while` loop keeps running while its condition is truthy."
-  - "Always update the variable inside the loop to avoid infinite loops."
+  - "For these tasks, update `n` inside the loop so the condition can eventually become false."
 summary: "Trace a countdown and count Collatz changes with while loops."
 seo_title: While Loop | Introduction to JavaScript
 seo_description: "Trace a countdown and count Collatz changes with while loops."
@@ -25,12 +25,12 @@ Use `while` when you repeat until a condition changes. The countdown task has a 
 ```javascript run
 let count = 0;
 while (count < 5) {
-    console.log(count);
-    count++;
+  console.log(count);
+  count++;
 }
 ```
 
-The condition is checked **before** each iteration. If `count` starts at 5, the loop body never runs.
+Run prints `0`, `1`, `2`, `3`, and `4` on separate lines. The condition is checked before each iteration. Once the update makes `count` equal to 5, the condition is false. If `count` starts at 5, the loop body never runs.
 
 Here `n` is the input value local to this function call; you can update it while the loop works. For the countdown, append the current number with `result.push(n)` before decreasing n. Stop before appending 0. A start of 0 should skip the body entirely and return the empty result array.
 
@@ -42,6 +42,6 @@ Edit `script.js`, Run to inspect the supplied probes, and Submit to check the ta
 
 ## Your Tasks
 
-1. Implement `countdown(n)` with `while`, collecting integers from n down to 1. Return an empty array for 0; the supplied line should show `Countdowns: 3,2,1 | 1 | []`.
+1. Implement `countdown(n)` with `while` for a nonnegative whole-number input, collecting integers from n down to 1. Return an empty array for 0; the supplied line should show `Countdowns: 3,2,1 | 1 | []`.
 2. Implement `collatz(n)` with `while`, counting each change until n reaches 1. Halve even n; otherwise triple n and add 1. The supplied step counts should be `0,1,8`.
 3. Log `Countdown from 5: 5,4,3,2,1` from a call to `countdown(5)`.

@@ -14,7 +14,11 @@ seo_description: "Convert numeric text with Number and inspect its type before d
 seo_keywords: javascript, Number, type conversion, numeric strings
 ---
 
-A quoted price is a string, even when it contains only digits. With two numbers, `+` adds. When one operand is a string, `+` joins text instead.
+A quoted price is a string, even when it contains only digits. With two numbers, `+` adds. When one of the two values is a string, `+` joins text instead.
+
+`Number(deliveryText)` calls JavaScript's built-in conversion function. Put the value to convert inside its parentheses. A function's **return value** is the result its call produces.
+
+For valid numeric text, this return value is a number you can store in a new variable. The call does not change the original string.
 
 ```javascript run
 const deliveryText = "8";
@@ -24,11 +28,11 @@ console.log(delivery, typeof delivery);
 console.log(delivery + 2);
 ```
 
-`Number(deliveryText)` calls JavaScript's built-in conversion function. Put the value to convert inside its parentheses. The call returns a number that you can store in a new variable. It does not change the original string.
+The first log prints `82`: the string `"8"` is joined to the text form of `2`. The next line is `8 number`, showing the converted value and its type. The final line is `10`, because that addition now uses two numbers.
 
-The first log joins the digit text. After conversion, the addition uses numbers. `typeof` makes the distinction visible even when the digits themselves look the same.
+Convert before adding, not after joining. `Number("8" + 2)` produces `82`, because the text has already been joined by the time `Number` receives it. By then, conversion cannot recover the intended addition.
 
-`Number("abc")` returns `NaN`, meaning “not a number.” An empty string converts to `0`. Conversion alone does not establish whether unknown input is suitable for your calculation. This exercise supplies valid numeric text.
+`Number("abc")` produces `NaN`, short for "not a number": a result that cannot represent the intended quantity. An empty string converts to `0`. Conversion alone does not establish whether unknown input is suitable for your calculation. This exercise supplies valid numeric text.
 
 ## Your Task
 

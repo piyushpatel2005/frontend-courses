@@ -25,7 +25,7 @@ console.log(morning.join(","));
 console.log(afternoon.join(","));
 ```
 
-The result contains all three stops. Neither original array changes. `morning.concat(afternoon)` puts the morning items first; swapping the two lists changes the result's order.
+The three output lines are `Harbor,Museum,Library`, `Harbor,Museum`, and `Library`. The first is the combined list; the next two show the unchanged inputs. `morning.concat(afternoon)` puts the morning items first; swapping the two lists changes the result's order.
 
 An empty array contributes no items. Like `slice`, `concat` creates a new outer array, not independent copies of any nested values. The supplied probes check both inputs immediately after the call, then remove an item from the result and check the inputs again. Combining the lists must not change either source, and changing the result must not change them either.
 

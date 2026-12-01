@@ -28,6 +28,8 @@ console.log(local.publisher?.city ?? "City unknown");
 
 The earlier `??` operator supplies a fallback only for `null` or `undefined`. An empty string, zero, or `false` is not missing. Keep that distinction when reading optional values.
 
+The example prints `undefined`, `City unknown`, then `Oslo`. Optional chaining produces the first missing result; the separate `??` operation turns that result into the fallback text in the second call.
+
 Place the optional operator at the part that may be missing. In this lesson, `record` itself always exists; only its `contact` or the contact's `city` may be missing. Optional chaining is not a general error handler or a check that the whole record has the right shape.
 
 ## Your task

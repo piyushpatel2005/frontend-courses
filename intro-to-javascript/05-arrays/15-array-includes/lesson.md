@@ -23,7 +23,7 @@ console.log(sizes.includes("Medium"));
 console.log(sizes.includes("extra large"));
 ```
 
-`includes` takes the value itself, not a callback. It returns `true` for a match and `false` otherwise. Strings are case-sensitive, and a number does not match a string containing the same digits. Searching an empty array returns `false`. The search does not change the array.
+The results are `true`, `false`, then `false`. `includes` takes the value itself, not a callback. It returns `true` for a match and `false` otherwise. Strings are case-sensitive, and a number does not match a string containing the same digits. Searching an empty array returns `false`. The search does not change the array.
 
 This differs from asking whether a sentence contains a word: here you are comparing complete array items. Run the example, then replace the missing size with `"large"` to check another match.
 

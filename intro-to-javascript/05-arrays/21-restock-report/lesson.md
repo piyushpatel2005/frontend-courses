@@ -18,16 +18,18 @@ hints:
 
 ```javascript run
 const counts = [8, 2, 6, 1];
-const lowCounts = counts.filter(count => count < 5);
+const lowCounts = counts.filter((count) => count < 5);
 console.log(lowCounts.join(", "));
 console.log(counts.join(", "));
 ```
 
 For each item, the callback decides whether to keep it. A true result keeps the original item; a false result leaves it out. `filter` does not replace the item with the callback's result as `map` does. It preserves the relative order of the matches.
 
+The selected line is `2, 1`, followed by the source `8, 2, 6, 1`. The matches keep their original order; filtering did not sort them.
+
 The result is a new outer array, including when no items match or the input is empty. The source stays unchanged unless your callback changes it. Nested items are shared, just as with `slice`; selecting a nested pair does not copy that pair.
 
-Run the example, then try a limit of 1. No count is strictly below that limit, so the result has no items. In the next lesson, you will select whole `[name, count]` pairs using the count at index 1.
+Run the example, then change the comparison from `count < 5` to `count < 1`. No count is strictly below 1, so the first output line is empty, while the second still shows the source. In the next lesson, you will select whole `[name, count]` pairs using the count at index 1.
 
 ## Your task
 

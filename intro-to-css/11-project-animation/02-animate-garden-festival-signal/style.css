@@ -12,7 +12,7 @@ body {
   animation-timing-function: ease-in-out;
   animation-iteration-count: 2;
   animation-direction: alternate;
-  
+  /* TODO: Step 1: Attach the supplied drift sequence. */
 }
 button {
   padding: .7rem 1rem;
@@ -20,7 +20,7 @@ button {
   border-radius: .5rem;
   background: #075985;
   color: white;
-  
+  /* TODO: Step 2: Smooth the button transform. */
 }
 button:hover,
 button:focus-visible {
@@ -35,22 +35,19 @@ button:focus-visible {
   }
 }
 
-/* Write the new declarations at the marked sites below. */
-.kite {
-  /* TODO: Step 1: Set animation-name here. */
-}
-button {
-  /* TODO: Step 2: Set transition here. */
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .kite { animation: none; }
-  button { transition: none; }
-  button:hover, button:focus-visible { transform: none; }
+  .kite {
+    animation: none;
+  }
+  button {
+    transition: none;
+  }
+  button:hover, button:focus-visible {
+    transform: none;
+  }
 }
 
 button:focus-visible {
   outline: 3px solid #183153;
   outline-offset: 4px;
 }
-

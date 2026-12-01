@@ -5,7 +5,12 @@ function maskEmail(email) {
 
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + (["alice@example.test","bob@domain.test","a@b.test","ab@c.test"].map(maskEmail).join("|")));
+  console.log(
+    "CHECK 1: " +
+      ["alice@example.test", "bob@domain.test", "a@b.test", "ab@c.test"]
+        .map(maskEmail)
+        .join("|"),
+  );
 } catch (error) {
-  console.log("CHECK 1: pending");
+  console.log("CHECK 1: pending - " + String(error));
 }

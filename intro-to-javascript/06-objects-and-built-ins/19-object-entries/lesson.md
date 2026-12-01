@@ -20,6 +20,8 @@ The example filters pairs by count, then maps the retained pairs to their keys. 
 
 Creating the entry array does not modify the record. Object-valued entries still refer to the same nested objects; entries are not a deep copy. Here each value is a number.
 
+An enumerable property is visible to this kind of property listing. The ordinary fields you wrote in these object literals have that setting already. No property configuration is part of the task.
+
 ```javascript run
 const bins = { cable: 2, adapter: 7, clip: 1 };
 const lowCodes = Object.entries(bins)
@@ -28,7 +30,9 @@ const lowCodes = Object.entries(bins)
 console.log(lowCodes.join(", "));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The selected names print as `cable, clip`; the adapter count is not below 3. Keep the supplied record snapshots and integer-key ordering case. Replace the helper's temporary return, Run, then Submit. Preserve entry order rather than introducing a separate alphabetical sort.
+
+The expected fields are `morning,night|b|0|true|2,10,a`: selected keys for two records, an empty result length, an unchanged source, and numeric-key ordering. Keys written as `10` and `2` in an object literal still become property-name strings in its entry pairs.
 
 ## Your Tasks
 

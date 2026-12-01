@@ -1,9 +1,13 @@
 function entranceMessage(entrance) {
   switch (entrance) {
-    case "north": return "Main entrance";
-    case "east": return "Side entrance";
-    case "west": return "Garden entrance";
-    default: return "Ask at reception";
+    case "north":
+      return "Main entrance";
+    case "east":
+      return "Side entrance";
+    case "west":
+      return "Garden entrance";
+    default:
+      return "Ask at reception";
   }
 }
 console.log(`North: ${entranceMessage("north")}`);

@@ -1,12 +1,12 @@
 ---
-title: "Build an active student register"
+title: "Filter and map an active register"
 slug: "student-register"
 order: 5
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Practice a reusable, nonmutating filter-and-map pipeline that returns labels for active students."
-seo_title: "Build an active student register | Introduction to JavaScript"
+seo_title: "Filter and map an active register | Introduction to JavaScript"
 seo_description: "Practice a reusable, nonmutating filter-and-map pipeline that returns labels for active students."
 seo_keywords: "javascript, build an active student register, coding practice"
 hints: ["Select with `student.active`, then format each selected record.", "Return the array from `map`; the supplied probes handle display."]
@@ -21,13 +21,25 @@ The book example shows the same separation: select and transform first, then let
 ```javascript run
 const books = [
   { title: "Atlas", ready: true },
-  { title: "Drift", ready: false }
+  { title: "Drift", ready: false },
 ];
-const readyTitles = books.filter(book => book.ready).map(book => book.title);
+const readyTitles = books
+  .filter((book) => book.ready)
+  .map((book) => book.title);
 console.log(readyTitles.join(", "));
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+Returning an array preserves a useful choice for the caller: it can display one label, join all labels, or keep processing them. Joining inside the helper would remove that choice.
+
+The selected book title in the example prints:
+
+```text
+Atlas
+```
+
+The supplied active records should yield `["Ari: JavaScript", "Chen: JavaScript"]`. Bea is excluded because her flag is false, not because her course differs.
 
 ## Your Tasks
 

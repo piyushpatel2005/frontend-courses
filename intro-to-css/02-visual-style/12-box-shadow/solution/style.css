@@ -1,4 +1,9 @@
-.card { border: 2px solid #f59e0b; border-radius: 1rem; background-color: #fffbeb; padding: 24px; }
+.card {
+  border: 2px solid #f59e0b;
+  border-radius: 1rem;
+  background-color: #fffbeb;
+  padding: 24px;
+}
 .card {
   box-shadow: 0 0.5rem 1rem rgb(120 53 15 / 20%);
 }

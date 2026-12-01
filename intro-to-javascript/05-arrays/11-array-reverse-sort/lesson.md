@@ -17,6 +17,8 @@ seo_keywords: javascript, numeric sort, comparator, array sort
 
 A list of scores may need numeric order without losing its original order. `sort` changes the array you call it on, so copy with `slice()` first.
 
+A **comparator** is a callback that tells `sort` which of two values should come first. Passing `(a, b) => a - b` requests ascending numeric order; leaving it out compares string spellings instead.
+
 ```javascript run
 const raceTimes = [8, 42, 15];
 const textOrder = raceTimes.slice().sort();
@@ -26,9 +28,11 @@ console.log(numericOrder.join(","));
 console.log(raceTimes.join(","));
 ```
 
-Without a callback, `sort()` compares string spellings. The first result is `15,42,8`: it is not numeric order. A **comparator** is a callback that tells `sort` which of two values should come first.
+The first result is `15,42,8`: it is not numeric order. The numeric comparator gives `8,15,42`, and the final source line is still `8,42,15`.
 
 For `(a, b) => a - b`, a negative result puts `a` before `b`, zero treats them as tied, and a positive result puts `b` before `a`. This gives ascending order, smallest first. Return a number, not the boolean from `a > b`.
+
+For example, comparing 8 with 15 returns a negative result, so 8 belongs first. Changing the expression to `b - a` requests descending numeric order instead; it does not change which array is being sorted.
 
 The expression `raceTimes.slice().sort(...)` calls `slice` first and then calls `sort` on its returned copy. The original array is untouched. The callback can be called more than once per item; do not rely on a particular comparison sequence.
 

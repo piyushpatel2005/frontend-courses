@@ -18,6 +18,8 @@ Dot notation reads a fixed property name: `bins.adapter` always asks for `adapte
 
 `Object.hasOwn(object, key)` checks whether a property belongs to that object itself. Do not test the value's truthiness: zero, false and an empty string can all be present values. A plain object also inherits some properties, such as `toString`; those are not its own data fields.
 
+Here, **own** means a field defined directly on the record, such as one you wrote in its object literal. An inherited name is supplied through shared object behavior rather than stored as that record's data. `hasOwn` keeps those two cases apart.
+
 The helper should return `null` only for an absent own property. If a present own property contains `undefined`, return that actual value. The supplied tests check these cases independently of the later object-entry scan.
 
 ```javascript run
@@ -27,7 +29,9 @@ console.log(Object.hasOwn(bins, requested), bins[requested]);
 console.log(Object.hasOwn(bins, "toString"));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The output is `true 0`, then `false`. The zero belongs to `bins`; the inherited name does not. Keep the supplied own/missing/falsy cases. Edit only the temporary return in `readOwn`, then Run and Submit; matching output does not prove the particular source expression you used.
+
+The expected fields are `0|false|empty:|null|null|undefined`. The last value belongs to a present own property containing `undefined`; that is different from a missing property, for which this helper returns `null`.
 
 ## Your Tasks
 

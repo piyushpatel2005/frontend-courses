@@ -1,5 +1,5 @@
 ---
-title: "Running once before checking"
+title: "Run once before checking with do...while"
 slug: do-while
 order: 15
 language: javascript
@@ -23,11 +23,13 @@ do {
 } while (count < 3);
 ```
 
-Even though the condition is false at its first check, the body has already printed once. The condition goes after the closing brace, followed by a semicolon. On later repetitions, the same rule applies: run the body, then decide whether another pass is needed.
+Run prints `5` once. The update then changes `count` to 6, so the first condition check is false. The body has already run before that check. The condition goes after the closing brace, followed by a semicolon. On later repetitions, the same rule applies: run the body, then decide whether another pass is needed.
 
 Use this form only when one initial pass is intended. It still needs an update or another way for its condition to become false.
 
 ## Your Task
+
+The supplied limits are nonnegative whole numbers. A limit of zero deliberately means one initial attempt here, not zero attempts; that is this function's rule.
 
 1. Complete `countAttempts(limit)` in `script.js`: start `attempts` at `0`, use `do...while` to add one on each pass, repeat while `attempts < limit`, and return `attempts`. Keep the supplied probes; they should print `attempts: 1,1,3` for limits 0, 1, and 3.
 

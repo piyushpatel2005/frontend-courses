@@ -21,6 +21,7 @@ body {
   color: #7f5539;
 }
 h1 {
+  overflow-wrap: anywhere;
   margin: .25rem 0 2rem;
   font-size: clamp(2rem, 6vw, 4rem);
 }

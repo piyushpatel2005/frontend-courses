@@ -24,7 +24,6 @@ input {
 }
 input:focus {
   outline-offset: 2px;
-  
 }
 button {
   display: block;
@@ -35,7 +34,10 @@ button {
   color: white;
 }
 
-button:focus-visible { outline: 3px solid #1e40af; outline-offset: 2px; }
+button:focus-visible {
+  outline: 3px solid #1e40af;
+  outline-offset: 2px;
+}
 
 /* Write the new declarations at the marked sites below. */
 input {

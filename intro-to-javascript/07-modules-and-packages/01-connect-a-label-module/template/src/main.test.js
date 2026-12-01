@@ -4,5 +4,7 @@ test("labels.js exports the event label", () => {
   expect(eventLabel).toBe("Garden meetup");
 });
 test("main.js imports and renders the label", () => {
-  expect(document.querySelector("#result")).toHaveTextContent("Next: Garden meetup");
+  expect(document.querySelector("#result")).toHaveTextContent(
+    "Next: Garden meetup",
+  );
 });

@@ -20,6 +20,8 @@ function collatz(n) {
   return steps;
 }
 
-console.log(`Countdowns: ${countdown(3)} | ${countdown(1)} | [${countdown(0)}]`);
+console.log(
+  `Countdowns: ${countdown(3)} | ${countdown(1)} | [${countdown(0)}]`,
+);
 console.log(`Collatz steps: ${collatz(1)},${collatz(2)},${collatz(6)}`);
 console.log(`Countdown from 5: ${countdown(5)}`);

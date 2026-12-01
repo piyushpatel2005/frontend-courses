@@ -26,7 +26,9 @@ console.log(typeof recordId);
 console.log(String(recordId + 1n));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The lines are `bigint` and `9007199254740996`. That second line displays digits, not the source-code `n` suffix. Keep the large, zero and negative identifier probes; edit only `nextId`, Run, then Submit. The supplied type check also distinguishes returning a BigInt from returning its display string.
+
+The exercise line should be `Next IDs: bigint|9007199254740994|9007199254740995|1|-1`. Its first field is the return type; the remaining fields are incremented values. Returning `String(result)` would keep the digits but fail the required BigInt type.
 
 ## Your Tasks
 

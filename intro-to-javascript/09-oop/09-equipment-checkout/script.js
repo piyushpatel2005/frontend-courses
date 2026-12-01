@@ -1,6 +1,8 @@
 class Equipment {
   #onLoan = false;
-  constructor(label) { this.label = label; }
+  constructor(label) {
+    this.label = label;
+  }
   checkout() {
     if (this.#onLoan) return false;
     this.#onLoan = true;
@@ -11,10 +13,14 @@ class Equipment {
     this.#onLoan = false;
     return true;
   }
-  get available() { return !this.#onLoan; }
+  get available() {
+    return !this.#onLoan;
+  }
 }
 class EquipmentDesk {
-  constructor(items) { this.items = items; }
+  constructor(items) {
+    this.items = items;
+  }
   get availableCount() {
     // TODO 1: Count the contained items whose available getter is true.
     return undefined;

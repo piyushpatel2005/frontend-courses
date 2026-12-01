@@ -1,5 +1,5 @@
 ---
-title: Closures
+title: "Closures and independent state"
 slug: closures
 order: 4
 language: javascript
@@ -10,7 +10,7 @@ hints:
   - "Return an inner function that updates `count` each time it runs."
   - "Call the returned function three times and join the results with ` | `."
 summary: "A ticket counter must remember how many tickets it has issued. A function can return another function as its result, just as it can return a string."
-seo_title: Closures | Introduction to JavaScript
+seo_title: "JavaScript Closures: Remember State Across Function Calls"
 seo_description: "A ticket counter must remember how many tickets it has issued. A function can return another function as its result, just as it can return a string."
 seo_keywords: javascript, closures, beginner javascript, programming practice
 ---
@@ -35,7 +35,9 @@ const otherDesk = makeTicketDispenser();
 console.log(otherDesk());
 ```
 
-The returned function keeps access to `nextTicket` after the outer call finishes. This connection between a function and its surrounding variables is a **closure**. Each call to the outer function creates separate state. That is why the other desk starts at 10 rather than 12.
+Run prints `10 11`, then `10`. The returned function keeps access to `nextTicket` after the outer call finishes. This connection between a function and its surrounding variables is a **closure**. Each call to the outer function creates separate state. That is why the other desk starts at 10 rather than 12.
+
+Assigning `takeTicket` to another name would keep the same returned function and the same count. Calling `makeTicketDispenser()` again creates a new returned function with a new count. Copying a function value and calling the outer function are different operations.
 
 ![Two makeCounter() Calls](closure-private-state.svg)
 
@@ -48,5 +50,7 @@ Keep your count declaration outside the returned function. Putting it inside wou
 
 1. Complete `makeCounter()` so each call creates a private count starting at zero and returns a function that increments and returns that count.
 2. Create a fresh counter and log `1 | 2 | 3` by calling that same counter three times.
+
+The supplied probe should print `Counter calls: 1,2,1,3`. The third value is the second counter's first call; the fourth resumes the first counter. Your final line uses a new counter, so it starts at 1 again.
 
 The starter returns an arrow that produces `undefined`, so unfinished calls can still run. Replace that temporary implementation at TODO 1. Task 2 depends on task 1; keep the independent probe counters unchanged. Run, then Submit. The output checks can detect ordinary reset/shared-state mistakes but cannot prove that a closure produced the results.

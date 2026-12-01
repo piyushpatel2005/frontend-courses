@@ -1,20 +1,21 @@
 ---
-title: "Calculate Event Expenses"
+title: "Convert numeric text and calculate a total"
 slug: calculate-event-expenses
 order: 6
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Calculate an event bill from converted per-guest costs and a service fee."
-seo_title: Calculate the Event Expense Total | JavaScript Coding Exercise
+seo_title: "Practice JavaScript Number Conversion and Grouped Totals"
 seo_description: "Calculate an event bill from converted per-guest costs and a service fee."
 seo_keywords: javascript expense exercise, Number strings, arithmetic precedence
 hints:
-  - Inspect the intermediate values in the Console before changing the final line.
+  - 'Convert each supplied text field separately with `Number(...)`; keep the raw strings unchanged.'
+  - 'Add admission and refreshment before multiplying by the guest count. Add the service fee only once.'
 ---
 
 
-The preceding expense demo converted text prices and separated per-night costs from a one-time fee. Now an event team must price three guests: admission is `"18"` per guest, refreshments are `"4"` per guest, and a one-time service fee is `"6"`. The total should be 72.
+You have separated repeated charges from a one-time fee. Now use that cost model with raw text inputs. An event team must price three guests: admission is `"18"` per guest, refreshments are `"4"` per guest, and a one-time service fee is `"6"`. The total should be 72.
 
 A different supply order follows the same shape:
 
@@ -26,11 +27,15 @@ const delivery = Number("5");
 console.log((pens + folders) * kits + delivery);
 ```
 
-All raw inputs and the guest count are supplied. Keep them unchanged and replace the numeric placeholders below them. Convert one field at a time; each probe reports both the value and `number`, so a quoted answer will not look like a completed conversion.
+Run prints `25`: each kit costs the sum of a pen and a folder, four kits repeat that cost, and delivery is charged once. The event uses different inputs, but the same grouping rule.
 
-The per-guest line is a subtotal, not the full invoice. Check it before including the guest count and service fee. The fee belongs outside the multiplication.
+All raw inputs and the guest count are supplied. Keep them unchanged and replace the numeric placeholders below them. Convert one field at a time; each supplied log reports both the value and its type, so a quoted answer will not look like a completed conversion.
 
-Edit `script.js`, Run to inspect each checkpoint, then Submit to check the completed tasks. The supplied probes do not need rewriting.
+The per-guest line is a **subtotal**, the cost of one guest before the full invoice is calculated. Check it before including the guest count and service fee. The fee belongs outside the multiplication.
+
+In the tasks below, a "probe" is just one of the supplied Console logs that lets you inspect a checkpoint.
+
+In `script.js`, tasks 1–3 and 5 replace the `0` placeholders in declarations. Task 4 is different: add a new log at its TODO comment. The supplied logs stay unchanged, and the new subtotal line goes before the final calculation.
 
 ## Your Tasks
 

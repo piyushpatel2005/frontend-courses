@@ -1,12 +1,12 @@
 ---
-title: "Transform records without mutation"
+title: "Copy records before updating properties"
 slug: "register-pipeline"
 order: 4
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Return updated student records without changing the input array or the objects it contains."
-seo_title: "Transform records without mutation | Introduction to JavaScript"
+seo_title: "Copy records before updating properties | Introduction to JavaScript"
 seo_description: "Return updated student records without changing the input array or the objects it contains."
 seo_keywords: "javascript, transform records without mutation, coding practice"
 hints: ["Use `map` to create the new array and `{ ...student, active: true }` to create each record.", "Put `active: true` after the spread so the original flag does not overwrite it."]
@@ -22,13 +22,25 @@ A function with no changes to outside state and the same result values for the s
 
 ```javascript run
 const seats = [{ label: "A1", reserved: false }];
-const reserved = seats.map(seat => ({ ...seat, reserved: true }));
+const reserved = seats.map((seat) => ({ ...seat, reserved: true }));
 console.log(seats[0].reserved);
 console.log(reserved[0].reserved);
 console.log(seats[0] === reserved[0]);
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+A new outer array is not enough. Check a record reference too: the updated record should be a different object even when its original flag was already true.
+
+The example compares the old flag, new flag and record identity:
+
+```text
+false
+true
+false
+```
+
+The probe changes a returned name after your helper finishes. The original name must stay unchanged, and the already-active student's extra `level` field must survive the copy.
 
 ## Your Tasks
 

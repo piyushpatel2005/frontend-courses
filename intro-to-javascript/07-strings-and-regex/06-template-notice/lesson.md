@@ -1,12 +1,12 @@
 ---
-title: "Format a reminder"
+title: "Interpolate selectively cleaned values"
 slug: template-notice
 order: 6
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Return a message built from cleaned and unchanged input values."
-seo_title: "Format a reminder | Introduction to JavaScript"
+seo_title: "Interpolate selectively cleaned values | Introduction to JavaScript"
 seo_description: "Return a message built from cleaned and unchanged input values."
 seo_keywords: "javascript, format a reminder, coding practice"
 hints:
@@ -27,6 +27,16 @@ console.log(collectionNotice(" Eva ", "Field Notes"));
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+Cleanup is a field-specific rule. Trimming a recipient does not give the formatter permission to alter the item title or deadline.
+
+The separate collection example prints:
+
+```text
+Eva: Field Notes is available.
+```
+
+For `holdReminder(" Maya ", "Field Guide", "Friday")`, return `Hi Maya, Field Guide is ready. Pick it up by Friday.` The second probe intentionally includes spaces in the book title, which must survive.
 
 ## Your Tasks
 

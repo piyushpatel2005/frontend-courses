@@ -21,7 +21,9 @@ Start with an empty Map. For each visit, read the old count with `get(visit.topi
 The example begins with valid JSON text, then applies the counting loop to the parsed records. The exercise helper receives the array directly. Count records, not distinct people: two visits from the same person are still two visits. Do not change the supplied records.
 
 ```javascript run
-const visits = JSON.parse('[{"topic":"Audio"},{"topic":"Lights"},{"topic":"Audio"}]');
+const visits = JSON.parse(
+  '[{"topic":"Audio"},{"topic":"Lights"},{"topic":"Audio"}]',
+);
 const counts = new Map();
 for (const visit of visits) {
   counts.set(visit.topic, (counts.get(visit.topic) ?? 0) + 1);
@@ -29,7 +31,9 @@ for (const visit of visits) {
 console.log(counts.get("Audio"), counts.get("Lights"));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The output is `2 1`: two Audio visits and one Lights visit. A Set alone would only tell you which topics occurred, not how many visits each received. Keep the supplied input snapshots and empty-list check. Complete the counting helper, Run, then Submit.
+
+The `Topic counts` fields should be `true|2|1|2|true|0|true`: a Map, counts for A and B, two keys, an empty Map for no visits, and preserved input. A repeated topic updates its count without creating another Map key.
 
 ## Your Tasks
 

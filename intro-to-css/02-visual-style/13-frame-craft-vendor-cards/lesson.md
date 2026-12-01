@@ -1,24 +1,24 @@
 ---
-title: Frame the Craft-Vendor Cards
+title: "Practice borders, rounded corners, and shadows"
 slug: frame-craft-vendor-cards
 order: 13
 language: css
 lesson_type: coding
 runtime: srcdoc
 summary: Use borders, radius, and shadows to separate a surface from its background.
-seo_title: Frame the Craft-Vendor Cards | Introduction to CSS
+seo_title: "Practice borders, rounded corners, and shadows | Introduction to CSS"
 seo_description: Use borders, radius, and shadows to separate a surface from its background.
 seo_keywords:
 - CSS
-- frame the craft-vendor cards
+- practice borders, rounded corners, and shadows
 hints:
 - Use `border`, `border-radius`, and `box-shadow` for the three distinct features.
 - Run Preview before submitting your tests.
 ---
 
-You have practiced borders, corners, and shadows separately. These cards already have their layout, padding, and backgrounds. Give both the same edge treatment by editing `.card` in `style.css`; leave the HTML unchanged.
+You have practiced borders, corners, and shadows separately. These cards already have their layout, padding, and backgrounds. Give both the same edge treatment by editing `.card` in `style.css`. Leave the HTML unchanged.
 
-A border outlines the box, a radius changes its corners, and a shadow paints outside it. Each task changes one of those features.
+A border outlines the box, a radius changes its corners, and a shadow paints outside it. Each task changes one of those features. The second card keeps its slightly darker supplied background, so you can check that shared edge styling does not overwrite its surface.
 
 ## Your Tasks
 

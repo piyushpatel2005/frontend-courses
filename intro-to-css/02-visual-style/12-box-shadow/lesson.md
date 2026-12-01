@@ -12,7 +12,7 @@ seo_keywords:
 - CSS
 - box shadows
 hints:
-- Use `box-shadow` inside `.card`; end the declaration with `;`.
+- Use `box-shadow` inside `.card`. End the declaration with `;`.
 ---
 
 A shadow suggests depth without adding space to the layout. `box-shadow` accepts horizontal offset, vertical offset, blur radius, and color:
@@ -21,9 +21,9 @@ A shadow suggests depth without adding space to the layout. `box-shadow` accepts
 .card { box-shadow: 0 4px 8px rgb(0 0 0 / 20%); }
 ```
 
-Here the shadow moves neither left nor right, falls `4px` downward, and blurs by `8px`. The slash introduces an alpha value: `20%` means partly transparent. An optional length after blur is the spread radius; it is omitted here. `none` removes the shadow.
+Here the shadow moves neither left nor right, falls `4px` downward, and blurs by `8px`. The slash introduces an alpha value: `20%` means partly transparent. An optional length after blur is the spread radius. It is omitted here. `none` removes the shadow.
 
-Your task uses `rem` lengths instead of pixels. The border and corner radius are supplied. Shadows may overlap neighboring content because they do not reserve layout space.
+Your task uses `rem` lengths instead of pixels. With a `16px` root, it has no horizontal shift, an `8px` downward shift, and a `16px` blur radius. The border and corner radius are supplied. Shadows may overlap neighboring content because they do not reserve layout space.
 
 ## Your Tasks
 

@@ -1,5 +1,5 @@
 ---
-title: "Seat Ledger Walkthrough"
+title: "Guard closure state before updating it"
 slug: seat-ledger-walkthrough
 order: 9
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - "Place the `remaining === 0` guard before subtraction."
 summary: "The concert desk must remember its remaining seats and refuse a reservation when none are left. A guard at the beginning of the returned function checks that limit before changing the count."
-seo_title: "Seat Ledger Closure Walkthrough | JavaScript Console Demo"
+seo_title: "JavaScript Closure Guards: Refuse an Update Before Mutation"
 seo_description: "The concert desk must remember its remaining seats and refuse a reservation when none are left. A guard at the beginning of the returned function checks that limit before changing the count."
 seo_keywords: [javascript, closure, guard, remaining seats]
 ---
@@ -33,9 +33,9 @@ console.log(eastDesk());
 console.log(eastDesk());
 ```
 
-Run it and trace only `eastDesk`: its remaining count goes from 2 to 1 to 0, then stays at 0. The intervening west-desk call changes a different variable created by a different factory call.
+Run prints `Seats left: 1`, `Seats left: 0`, `Seats left: 0`, then `Sold out`. Trace only `eastDesk`: its remaining count goes from 2 to 1 to 0, then stays at 0. The intervening west-desk call changes a different variable created by a different call to `makeSeatDesk`.
 
-The `return "Sold out"` exits before subtraction.
+The `return "Sold out"` exits before subtraction. That early check is a **guard**: it prevents an update when the requested action is not allowed. If you subtracted first and only then checked the count, the attempted reservation would already have changed the state.
 
 ## Your Task
 

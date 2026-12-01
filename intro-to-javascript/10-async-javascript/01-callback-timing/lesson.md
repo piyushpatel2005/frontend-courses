@@ -1,5 +1,5 @@
 ---
-title: 'Callback Timing'
+title: 'Defer a callback with setTimeout'
 slug: callback-timing
 order: 1
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - 'Pass `() => callback(label)` to `setTimeout` with a delay of `0`.'
 summary: Schedule a callback after the current script finishes with setTimeout.
-seo_title: 'Callback Timing | Introduction to JavaScript'
+seo_title: 'Defer a callback with setTimeout | Introduction to JavaScript'
 seo_description: Practice setTimeout callbacks and distinguish immediate statements from later browser timer work.
 seo_keywords: javascript, callback, setTimeout, asynchronous timing
 ---
@@ -33,6 +33,12 @@ The timer prints `Lights | Music | Cue: curtain`. The array records the order in
 
 
 These exercises run in a browser preview so later callbacks can finish. Use its **Console** to read the output; the preview has no page content to edit. They make no network requests. The inline example above is for reading, not the synchronous inline runner.
+
+Registering work is not completing it. The line after the scheduling call can update the same array before the timer callback reads that array.
+
+To try the complete example, save your draft, replace `script.js` with the example and use the editor's Run button. Reset restores the starter and discards the experiment. Keep timer examples in this browser preview rather than the synchronous inline runner.
+
+The check supplies different labels from the startup call. Forward the received label when the timer fires; displaying the sample word `doors` every time would hide a broken callback contract.
 
 ## Your task
 

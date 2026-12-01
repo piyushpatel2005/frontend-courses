@@ -1,5 +1,5 @@
 ---
-title: Reuse a local package folder
+title: "Re-export a function through a local entry"
 slug: reuse-a-local-package-folder
 order: 4
 language: javascript
@@ -10,7 +10,7 @@ esm:
   html: index.html
   test_entry: src/main.test.js
 summary: "Expose a local module through an index file and distinguish it from npm installation."
-seo_title: "Reuse a local package folder | Introduction to JavaScript"
+seo_title: "JavaScript Re-exports Through a Local Package Entry File"
 seo_description: "Expose a local module through an index file and distinguish it from npm installation."
 seo_keywords: [javascript packages, package manifest, local re-exports]
 hints:
@@ -29,9 +29,15 @@ export { formatDate } from "../format/date.js";
 
 In this exercise, `src/packages/shift-labels/index.js` re-exports `formatShift` from `../../format/shift.js`. The two `..` segments move from `shift-labels` to `packages`, then to `src`. The main file can then import from `./packages/shift-labels/index.js`.
 
-The name `index.js` is a convention for a public entry file, not automatic folder resolution here. Use the full relative filename. This is a local package-like folder; it does not download anything. The read-only `package.json` illustrates a manifest's name and version. This browser preview does not run `npm install`, npm scripts, Node.js, or a terminal. Its manifest does not install dependencies.
+The name `index.js` is a convention for a public entry file. This preview's bundler can fill in some path defaults, but use the full relative filename for this exercise rather than relying on those conveniences. This is a local package-like folder; it does not download anything.
+
+The read-only `package.json` is a manifest: a JSON file with project metadata such as a name and version. This browser preview does not run `npm install`, npm scripts, Node.js, or a terminal. Its manifest does not install dependencies.
 
 The completed shift record and formatter are supplied from the previous lesson. Replace the index's temporary function with a re-export. Then use that entry path in `src/main.js` and add the `Shift: ` prefix. Leave the supplied display function unchanged. Task 2 depends on task 1. Tests check the re-exported function's identity and behavior; follow the requested main-file import rather than hardcoding the display.
+
+After only the re-export edit, the page still shows `Garden meetup at Library — 2 volunteers`. The final entry should display `Shift: Garden meetup at Library — 2 volunteers`. You are connecting an existing function through another file, not writing another formatter.
+
+A wrapper function that calls the original can produce the same text but is a different function value. The re-export check deliberately rejects that substitute: both import paths should provide the original function itself.
 
 ## Your Tasks
 

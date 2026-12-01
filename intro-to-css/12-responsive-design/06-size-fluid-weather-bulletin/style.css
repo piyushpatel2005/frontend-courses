@@ -1,25 +1,14 @@
 .page-shell {
+  /* TODO: Step 1: Set the capped fluid shell width. */
   margin: 3rem auto;
   font-family: system-ui, sans-serif;
-  
 }
 .bulletin {
   display: grid;
+  /* TODO: Step 2: Fit the available columns. */
   gap: 1rem;
-  
 }
 .card {
+  /* TODO: Step 3: Bound the card padding. */
   background: #e0f2fe;
-  
-}
-
-/* Write the new declarations at the marked sites below. */
-.page-shell {
-  /* TODO: Step 1: Set width here. */
-}
-.bulletin {
-  /* TODO: Step 2: Set grid-template-columns here. */
-}
-.card {
-  /* TODO: Step 3: Set padding here. */
 }

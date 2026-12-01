@@ -18,12 +18,12 @@ A total combines all numbers. A yes-or-no question may need only one matching it
 
 ```javascript run
 const readings = [18, 22, 15];
-console.log(readings.some(value => value < 16));
-console.log(readings.some(value => value < 10));
-console.log([].some(value => value < 16));
+console.log(readings.some((value) => value < 16));
+console.log(readings.some((value) => value < 10));
+console.log([].some((value) => value < 16));
 ```
 
-The first search finds a value below 16. The second finds none. An empty array has no matching item, so `some` returns `false`. The method reads the list without changing it; your callback should only test the value.
+The results are `true`, `false`, then `false`. The first search finds a value below 16. The second finds none. An empty array has no matching item, so `some` returns `false`. The method reads the list without changing it; your callback should only test the value.
 
 Like `find`, `some` takes a callback and stops at the first match. Unlike `find`, it returns a Boolean rather than the matching value. Unlike `includes`, it can check a condition such as a range instead of looking for one exact value.
 

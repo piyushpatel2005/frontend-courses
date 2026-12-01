@@ -22,7 +22,9 @@ for (let i = 1; i <= 3; i += 1) {
 }
 ```
 
-`let i = 1` runs once. Before each pass, JavaScript checks `i <= 3`. If it is true, the body runs; then `i += 1` updates the counter. When the condition becomes false, execution continues after the loop. One pass through the body is an **iteration**. A false initial condition means zero iterations.
+Run prints `1`, `2`, then `3`. `let i = 1` runs once. Before each pass, JavaScript checks `i <= 3`. If it is true, the body runs; then `i += 1` updates the counter. When the condition becomes false, execution continues after the loop. One pass through the body is an **iteration**. A false initial condition means zero iterations.
+
+Change `i <= 3` to `i < 3` in the example. It prints only `1` and `2`: the strict comparison excludes the endpoint. Use the problem's wording, such as "through the limit", to decide whether that endpoint belongs in the loop.
 
 You may also see `i++` for adding one or `i--` for subtracting one. In this course, use them as standalone updates, not as part of another calculation.
 

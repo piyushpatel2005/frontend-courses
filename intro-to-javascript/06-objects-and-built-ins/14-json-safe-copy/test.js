@@ -1,3 +1,7 @@
-test("Copy JSON-safe nested data: 1", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK 1: true|true|2|3,4|true|0"), true, "Check the supplied `CHECK 1` line.");
+test("Step 1: separate nested JSON-safe data", () => {
+  assert.equal(
+    OUTPUT.split(/\r?\n/).includes("Nested copy: true|true|2|3,4|true|0"),
+    true,
+    "Expected `Nested copy: true|true|2|3,4|true|0`. Compare the supplied values in order; a pending line includes the actual error.",
+  );
 });

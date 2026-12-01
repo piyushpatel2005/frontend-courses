@@ -1,12 +1,12 @@
 ---
-title: "Prepare a delivery summary"
+title: "Compose a delivery count and weight summary"
 slug: "prepare-delivery-summary"
 order: 12
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Compose supplied transformations into a reusable parcel count and weight summary."
-seo_title: "Prepare a delivery summary | Introduction to JavaScript"
+seo_title: "Compose a delivery count and weight summary | Introduction to JavaScript"
 seo_description: "Compose supplied transformations into a reusable parcel count and weight summary."
 seo_keywords: "javascript, prepare a delivery summary, coding practice"
 hints: ["Pass function values such as `deliveredOnly`, not calls such as `deliveredOnly()`.", "The steps must accept records, then records, then an array of kilogram numbers."]
@@ -25,13 +25,23 @@ function pipeSteps(value, steps) {
   return steps.reduce((current, step) => step(current), value);
 }
 const result = pipeSteps(" parcel ", [
-  text => text.trim(),
-  text => text.length
+  (text) => text.trim(),
+  (text) => text.length,
 ]);
 console.log(result);
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+A zero-weight delivered parcel still counts as one parcel. Count selected records separately from summing their kilogram values.
+
+The separate string-to-length pipeline prints:
+
+```text
+6
+```
+
+The supplied delivery list should return `{ count: 2, totalKg: 3.5 }`. The in-transit parcel's 5000 grams must contribute neither a parcel nor any weight to this delivered-only summary.
 
 ## Your Tasks
 

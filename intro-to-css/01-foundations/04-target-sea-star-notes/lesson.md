@@ -21,7 +21,7 @@ A class can label a group. An **ID** identifies one element in a document. The s
 #page-title { color: navy; }
 ```
 
-This example selects `id="page-title"`; your page uses a different ID. Read `index.html` before writing the selector. The `#` at the start of a selector means ID; in a declaration such as `color: #7a1fa2`, it begins a color code instead.
+This example selects `id="page-title"`. Your page uses a different ID. Read `index.html` before writing the selector. The `#` at the start of a selector means ID. In a declaration such as `color: #7a1fa2`, it begins a color code instead. Your heading should become purple, while both paragraphs keep their default color.
 
 Keep IDs unique. For repeated visual styling, classes are usually the better choice.
 

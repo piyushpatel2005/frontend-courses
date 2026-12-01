@@ -1,5 +1,5 @@
 ---
-title: "Offline API Coordination"
+title: "Await a dependency before concurrent lookups"
 slug: offline-api-coordination
 order: 5
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - 'Pass both lookup calls to `Promise.all` in an array, then await the combined Promise.'
 summary: Run dependent and concurrent offline fixture calls with a Promise.all fallback.
-seo_title: 'Offline API Coordination | Introduction to JavaScript'
+seo_title: 'Await a dependency before concurrent lookups | Introduction to JavaScript'
 seo_description: Run dependent and concurrent offline fixture calls with a Promise.all fallback.
 seo_keywords: javascript, offline, api, coordination, async programming
 ---
@@ -24,6 +24,22 @@ The supplied `getRehearsalSummary()` first uses `await getEvent()` to obtain the
 `const [acts, seats] = ...` unpacks the result array in input order, even if seats finish first. Concurrent means the waiting periods can overlap. It does not mean JavaScript executes both function bodies on separate threads.
 
 If either lookup rejects, `await Promise.all(...)` throws and the `catch` returns the fallback summary. The other lookup is not automatically cancelled. Use this pattern when the result needs both pieces; a later lesson keeps individual successes instead.
+
+A smaller complete example makes the result positions visible:
+
+```javascript
+Promise.all([Promise.resolve("North"), Promise.resolve(2)]).then(
+  ([name, count]) => console.log(name, count),
+);
+```
+
+```text
+North 2
+```
+
+The first input supplies the name and the second supplies the count. Try it in the browser-preview editor after saving your draft; Reset restores the starter.
+
+The checks control which lookup settles first. They assess dependency and completion order, not how quickly your computer runs the sample timers.
 
 ## Your task
 

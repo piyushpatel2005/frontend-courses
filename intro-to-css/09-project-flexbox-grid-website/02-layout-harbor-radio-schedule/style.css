@@ -8,14 +8,14 @@ body {
   margin: auto;
 }
 .schedule-head {
+  /* TODO: Step 1: Enable the header flex layout. */
   justify-content: space-between;
   align-items: center;
-  
 }
 .show-grid {
   display: grid;
+  /* TODO: Step 2: Define the three show columns. */
   gap: 1rem;
-  
 }
 .show-grid article {
   overflow-wrap: anywhere;
@@ -23,12 +23,4 @@ body {
   background: white;
   border-radius: .75rem;
   box-shadow: 0 2px 8px #19324d22;
-}
-
-/* Write the new declarations at the marked sites below. */
-.schedule-head {
-  /* TODO: Step 1: Set display here. */
-}
-.show-grid {
-  /* TODO: Step 2: Set grid-template-columns here. */
 }

@@ -1,20 +1,21 @@
 ---
-title: "Adjust a Ticket Price"
+title: "Copy a number and update it independently"
 slug: adjust-ticket-price
 order: 8
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Adjust a ticket price while keeping its original base unchanged."
-seo_title: Adjust a Ticket Price | JavaScript Coding Exercise
+seo_title: "JavaScript Number Copies: Update One Value, Keep the Original"
 seo_description: "Adjust a ticket price while keeping its original base unchanged."
 seo_keywords: javascript ticket price, const let exercise, compound assignment
 hints:
-  - Inspect the intermediate values in the Console before changing the final line.
+  - 'Place each update before its matching supplied log: charge first, then credit.'
+  - 'The last two tasks need new `console.log` calls; read `basePrice` for the base and `ticketPrice` for the adjusted amount.'
 ---
 
 
-The preceding tally demo held the award constant while updating a running balance. The ticket desk needs the same distinction: keep `basePrice` fixed at 24, then update `ticketPrice` with a 5-unit facility charge and a 3-unit credit. The final ticket price should be 26.
+The tally exercise kept a fixed award separate from a changing balance. Here the changing value starts as a copy of another number. Keep `basePrice` fixed at 24, then update `ticketPrice` with a 5-unit facility charge and a 3-unit credit. The final ticket price should be 26.
 
 For a different budget, the update pattern looks like this:
 
@@ -26,11 +27,15 @@ balance -= 6;
 console.log(balance);
 ```
 
+Run prints `52`. `balance` starts with the number `50`, increases by `8`, then decreases by `6`. The original `grant` is still `50`; the updates change only the value associated with `balance`.
+
+To inspect both names, temporarily add `console.log("grant:", grant)` after the updates. It prints `grant: 50`. This example is about copying a number; later, objects will need a different explanation of what two names can share.
+
 The starter copies the number in `basePrice` into `ticketPrice`. It does not create a permanent link between them: updating `ticketPrice` leaves `basePrice` at 24. Keep the charge and credit values supplied above the update comments.
 
 Run after the charge to see `charged: 29`. Then add the credit update below that probe, so the first line still records the price before the credit. Your final two logs compare the unchanged base with the adjusted price.
 
-Edit `script.js`, Run to inspect each checkpoint, then Submit to check the completed tasks. The supplied probes do not need rewriting.
+In `script.js`, add each statement at its numbered TODO comment. The first two tasks supply updates; the last two supply new logs. Keep the existing charge and credit logs in place.
 
 ![The Base Stays Unchanged](independent-number-bindings.svg)
 

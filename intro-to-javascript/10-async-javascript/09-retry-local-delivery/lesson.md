@@ -1,5 +1,5 @@
 ---
-title: "Retry Local Delivery"
+title: "Await rejection inside a retry catch"
 slug: retry-local-delivery
 order: 9
 language: javascript
@@ -9,7 +9,7 @@ hints:
   - 'Use `return await sendCue()` so the local `catch` can observe a later rejection.'
 summary: Retry a deterministic offline delivery until it succeeds or its budget runs
   out.
-seo_title: 'Retry a Local Delivery | Introduction to JavaScript'
+seo_title: 'Await rejection inside a retry catch | Introduction to JavaScript'
 seo_description: Retry a deterministic offline delivery until it succeeds or its budget
   runs out.
 seo_keywords:
@@ -29,6 +29,27 @@ The limit `2` means two attempts in total: the first call plus at most one retry
 Inside the loop, `return await sendCue()` does two jobs. Success returns immediately and ends the loop. Rejection throws inside this `try`, where `catch` can decide whether to retry. Writing only `return sendCue()` would hand the Promise to the caller before its later rejection could be caught here.
 
 The next attempt starts only after the previous one rejects. No calls overlap. On the last failure, `throw error` preserves the original error instead of hiding it behind an empty result.
+
+First isolate the catch behavior without a retry loop:
+
+```javascript
+async function attempt() {
+  try {
+    return await Promise.reject(new Error("late"));
+  } catch (error) {
+    return error.message;
+  }
+}
+attempt().then((message) => console.log(message));
+```
+
+```text
+late
+```
+
+This catch deliberately turns the rejection into returned text. The exercise catch instead decides whether to retry or rethrow. Try the example in the preview editor after saving your draft; Reset restores the starter.
+
+A pending attempt has not failed yet. Starting another call before it rejects would turn a sequential retry into overlapping deliveries, even if one eventually succeeds.
 
 ## Your task
 

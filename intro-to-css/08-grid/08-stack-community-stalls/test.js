@@ -1,49 +1,131 @@
-// Use the real iframe's computed styles; only selector/source lessons inspect CSSOM.
-function each(selector, check) {
-  const elements = Array.from(document.querySelectorAll(selector));
-  assert.equal(elements.length > 0, true, 'Keep the supplied `' + selector + '` elements.');
-  elements.forEach(element => check(getComputedStyle(element), element));
+// This exercise supports the supplied width query, not arbitrary media features.
+// Submit cannot resize its opaque grading frame. Project only the query's
+// active/inactive states through the native cascade and restore them in finally.
+function authoredSheets() {
+  return Array.from(
+    document.querySelectorAll(
+      'style[data-intercourses="user-css"], head style:not([data-intercourses])',
+    ),
+    (node) => node.sheet,
+  ).filter(Boolean);
 }
-function valueFor(property, value, target) {
-  if (property === 'display') return value;
-  const probe = document.createElement('span');
-  probe.style.cssText = 'all: initial; position: absolute; visibility: hidden;';
-  if (/^border-.*-width$/.test(property)) probe.style.borderStyle = 'solid';
-  if (target) probe.style.fontSize = getComputedStyle(target).fontSize;
-  probe.style.setProperty(property, value);
-  document.body.append(probe);
-  try { return getComputedStyle(probe).getPropertyValue(property); }
-  finally { probe.remove(); }
+function widthQueries() {
+  const queries = [];
+  function visit(rules) {
+    for (const rule of rules) {
+      if (rule instanceof CSSMediaRule) {
+        assert.equal(
+          rule.conditionText.replace(/\s/g, "").toLowerCase(),
+          "(max-width:36rem)",
+          "For this exercise, keep the supplied max-width: 36rem query. Additional media conditions are outside this check.",
+        );
+        queries.push(rule);
+      }
+      if (rule.cssRules) visit(rule.cssRules);
+    }
+  }
+  authoredSheets().forEach((sheet) => visit(sheet.cssRules));
+  return queries;
 }
-function expectStyle(selector, property, value) {
-  each(selector, (style, element) => assert.equal(style.getPropertyValue(property), valueFor(property, value, element), 'Set `' + selector + '` `' + property + '` to `' + value + '`.'));
+function near(a, b) {
+  return Math.abs(a - b) < 1.5;
 }
-function sourceRules(source = 'external') {
-  const nodes = source === 'external'
-    ? document.querySelectorAll('style[data-intercourses="user-css"]')
-    : document.querySelectorAll('head style:not([data-intercourses])');
-  return Array.from(nodes).flatMap(node => Array.from(node.sheet?.cssRules || []));
-}
-function declaration(selector, property, source = 'external') {
-  const rules = sourceRules(source).filter(rule => rule.selectorText?.split(',').map(s => s.trim()).includes(selector) && rule.style.getPropertyValue(property));
-  assert.equal(rules.length > 0, true, 'Add a `' + selector + '` rule with `' + property + '` in ' + source + ' CSS.');
-  return rules[rules.length - 1].style;
-}
-function expectDeclared(selector, property, value, source = 'external') {
-  const style = declaration(selector, property, source);
-  assert.equal(valueFor(property, style.getPropertyValue(property)), valueFor(property, value), 'Use `' + value + '` for `' + selector + '` `' + property + '`.');
-}
-
 async function waitForLayout() {
- const deadline=performance.now()+1500;
- while(!(innerWidth>0&&document.body.getBoundingClientRect().height>0)){
-  assert.equal(performance.now()<deadline,true,'The preview must finish layout before checking columns.');
-  await new Promise(resolve=>setTimeout(resolve,20));
- }
+  const deadline = performance.now() + 1500;
+  while (!(
+    innerWidth > 0 && document.body.getBoundingClientRect().height > 0
+  )) {
+    assert.equal(
+      performance.now() < deadline,
+      true,
+      "Wait for the preview layout before checking columns.",
+    );
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
 }
-test('Narrow preview has a one-column conditional rule',async()=>{
- await waitForLayout();
- const rules=sourceRules(),media=rules.filter(r=>r instanceof CSSMediaRule&&r.conditionText.replace(/\s/g,'')==='(max-width:36rem)');
- assert.equal(media.some(m=>Array.from(m.cssRules).some(r=>r.selectorText==='.responsive-grid'&&r.style.gridTemplateColumns==='1fr')),true,'Put the single column inside `@media (max-width: 36rem)`.');
- if(matchMedia('(max-width: 36rem)').matches){const g=document.querySelector('.responsive-grid'),cards=Array.from(g.children);assert.equal(cards.every((c,i)=>!i||c.getBoundingClientRect().top>=cards[i-1].getBoundingClientRect().bottom),true,'Stack the cards in the narrow preview.');}
+test("Keep three base columns and one conditional narrow column", async () => {
+  await waitForLayout();
+  const sheet = document.querySelector(
+    'style[data-intercourses="user-css"]',
+  ).sheet;
+  const sourceQuery = Array.from(sheet.cssRules).filter(
+    (rule) =>
+      rule instanceof CSSMediaRule &&
+      rule.conditionText.replace(/\s/g, "").toLowerCase() ===
+        "(max-width:36rem)",
+  );
+  assert.equal(
+    sourceQuery.some((query) =>
+      Array.from(query.cssRules).some(
+        (rule) =>
+          rule.selectorText
+            ?.split(",")
+            .map((x) => x.trim())
+            .includes(".responsive-grid") &&
+          rule.style.gridTemplateColumns === "1fr",
+      ),
+    ),
+    true,
+    "Put grid-template-columns: 1fr inside the supplied media query in style.css.",
+  );
+  const grid = document.querySelector(".responsive-grid");
+  assert.exists(grid, "Keep the supplied responsive grid.");
+  assert.equal(grid.children.length, 3, "Keep all three supplied cards.");
+  const queries = widthQueries(),
+    original = queries.map((rule) => rule.media.mediaText),
+    oldStyle = grid.getAttribute("style");
+  try {
+    for (const narrow of [true, false]) {
+      queries.forEach((rule) => {
+        rule.media.mediaText = narrow ? "all" : "not all";
+      });
+      grid.style.setProperty("width", (narrow ? 320 : 640) + "px", "important");
+      const box = grid.getBoundingClientRect(),
+        cards = Array.from(grid.children, (card) =>
+          card.getBoundingClientRect(),
+        );
+      assert.equal(
+        getComputedStyle(grid).display,
+        "grid",
+        "Keep this container as a Grid layout.",
+      );
+      assert.equal(
+        cards.every((card) => card.width > 0 && card.height > 0),
+        true,
+        "Keep the cards visible.",
+      );
+      if (narrow) {
+        assert.equal(
+          cards.every(
+            (card, i) =>
+              near(card.left, box.left) &&
+              near(card.width, box.width) &&
+              (i === 0 || card.top >= cards[i - 1].bottom),
+          ),
+          true,
+          "The active narrow rule must stack all three cards in one column.",
+        );
+      } else {
+        assert.equal(
+          cards.every(
+            (card) =>
+              near(card.top, cards[0].top) && near(card.width, cards[0].width),
+          ) &&
+            cards[1].left > cards[0].left &&
+            cards[2].left > cards[1].left &&
+            near(cards[0].left, box.left) &&
+            near(cards[2].right, box.right),
+          true,
+          "When the narrow rule is inactive, keep three equal columns filling the grid. Do not add an unconditional one-column override.",
+        );
+      }
+    }
+  } finally {
+    queries.forEach((rule, i) => {
+      rule.media.mediaText = original[i];
+    });
+    grid.getAttribute("style");
+    if (oldStyle === null) grid.removeAttribute("style");
+    else grid.setAttribute("style", oldStyle);
+  }
 });

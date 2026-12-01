@@ -4,7 +4,8 @@ function entranceMessage(entrance) {
     // TODO 2: Handle east.
     // TODO 3: Handle west.
     // TODO 4: Return the fallback.
-    default: return undefined;
+    default:
+      return undefined;
   }
 }
 console.log(`North: ${entranceMessage("north")}`);

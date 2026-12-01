@@ -1,5 +1,5 @@
 function addLabels(numbers, labels) {
-  numbers.forEach(number => {
+  numbers.forEach((number) => {
     labels.push(`Number: ${number}`);
   });
   return labels;

@@ -1,5 +1,5 @@
 ---
-title: "Collecting values in a new list"
+title: "Build an array with push and a backward loop"
 slug: collecting-list-values
 order: 13
 language: javascript
@@ -16,6 +16,8 @@ hints:
 
 A running total keeps one number. To keep several results, start with an empty array and append each value with `push`.
 
+`push` is a **method**, a function belonging to an array. `result.push(7)` calls that method on `result` and appends `7` to its contents. A `const` prevents assigning a different array to `result`; it does not freeze the existing contents.
+
 ```javascript run
 const result = [];
 result.push(7);
@@ -24,9 +26,11 @@ console.log(`Collected: ${result}`);
 console.log(result.length);
 ```
 
-`result.push(7)` calls the array's `push` method with the value to append. It changes the contents of that array. A `const` prevents assigning a different array to `result`; it does not freeze the existing contents. In a template literal, a simple array of numbers displays as comma-separated values, which is why the first log shows both entries on one line.
+Run prints `Collected: 7,3`, then `2`. The two calls append values in order. In a template literal, a simple array of numbers displays as comma-separated values, which is why the first log shows both entries on one line.
 
 You can build a reversed list without changing the input. Start a counter at `arr.length - 1`, read `arr[i]`, and append it to a separate result. Subtract one from the index after each iteration. Stop once the index is below zero. An empty input starts at index `-1`, so it needs no iterations.
+
+Use each `result.push(...)` as a statement that changes the existing result array. Keep reading from `arr` and writing to `result`; using the same array for both jobs would no longer make an independent copy.
 
 ## Your Task
 

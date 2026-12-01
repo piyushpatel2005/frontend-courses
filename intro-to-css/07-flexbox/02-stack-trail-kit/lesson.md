@@ -1,14 +1,14 @@
 ---
-title: Stack the Trail Kit
+title: Practice flex-direction columns
 slug: stack-trail-kit
 order: 2
 language: css
 summary: Turn a supplied flex row into a top-to-bottom column of kit cards.
-seo_title: Stack the Trail Kit | Introduction to CSS
+seo_title: Practice flex-direction columns | Introduction to CSS
 seo_description: Turn a supplied flex row into a top-to-bottom column of kit cards.
 seo_keywords:
 - CSS
-- stack the trail kit
+- practice flex-direction columns
 lesson_type: coding
 hints:
 - 'Keep the supplied `display: flex` on `.kit-row`, the parent.'
@@ -17,7 +17,7 @@ hints:
 runtime: srcdoc
 ---
 
-The preceding lesson made a flex container with `display: flex`. That declaration is already supplied here. The new cards—Water, Torch, and Whistle—start in a row. Turn their main axis downward to arrange them vertically using Flexbox.
+The preceding lesson made a flex container with `display: flex`. That declaration is already supplied here. The new cards—Water, Torch, and Whistle—start in a row. Turn their main axis downward to arrange them vertically using Flexbox. In this column, the cross axis runs left to right across the page.
 
 Edit `.kit-row` in `style.css`. Keep its supplied `display: flex`, gap, and card styling. Replace the existing `flex-direction: row` value rather than removing flex layout: ordinary block cards can look stacked too, but they are not flex items.
 

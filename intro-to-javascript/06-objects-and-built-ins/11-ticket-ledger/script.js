@@ -2,10 +2,12 @@
 function calculateTotal(ticketCount, price) {
   return null;
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + (`${calculateTotal(3n,19.5)}|${calculateTotal(2n,7.5)}|${calculateTotal(0n,19.5)}|${calculateTotal(4n,0)}|${typeof calculateTotal(1n,2)}`));
+  console.log(
+    "Totals: " +
+      `${calculateTotal(3n, 19.5)}|${calculateTotal(2n, 7.5)}|${calculateTotal(0n, 19.5)}|${calculateTotal(4n, 0)}|${typeof calculateTotal(1n, 2)}`,
+  );
 } catch (error) {
-  console.log("CHECK 1: pending");
+  console.log("Totals: pending" + " - " + String(error));
 }

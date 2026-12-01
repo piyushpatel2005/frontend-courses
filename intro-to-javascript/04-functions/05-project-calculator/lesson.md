@@ -1,5 +1,5 @@
 ---
-title: "Project Calculator"
+title: "Compose arithmetic helpers in a dispatcher"
 slug: project-calculator
 order: 5
 language: javascript
@@ -11,7 +11,7 @@ hints:
   - "The `calculate(a, op, b)` function calls the right operation using an if/else or switch."
   - "Guard against division by zero: return `null` when `b` is `0`."
 summary: "Build a calculator that delegates arithmetic to small helpers. Each helper returns a number; `calculate` chooses which helper to call."
-seo_title: Project - Calculator | Introduction to JavaScript
+seo_title: "JavaScript Function Composition and Calculator Dispatch"
 seo_description: "Build a calculator that delegates arithmetic to small helpers. Each helper returns a number; `calculate` chooses which helper to call."
 seo_keywords: javascript, project - calculator, beginner javascript, programming practice
 ---
@@ -33,11 +33,15 @@ console.log(postage(3, true));
 console.log(postage(3, false));
 ```
 
-When `postage` calls `basePostage`, the returned number becomes part of the surrounding expression. `calculate` will do the same with your arithmetic helpers.
+Run prints `11`, then `6`. Both calls obtain a base of `6` from the same helper; only the express call adds `5`. When `postage` calls `basePostage`, the returned number becomes part of the surrounding expression. `calculate` will do the same with your arithmetic helpers.
 
 Use `null` to mean "no valid calculation" for division by zero or an unknown operator. Zero itself can be a valid result, so check `result === null` rather than `if (!result)` when choosing an error message. Return `null` consistently; the display code supplies the words.
 
+For example, `calculate(0, "/", 2)` should return `0`, not `null`. The invalid part of division by zero is the divisor, the value on the right of `/`, not a zero result or a zero value on the left.
+
 The starter includes empty declarations and supplied probes. Work on one helper at a time; a later unfinished helper will not prevent an earlier checkpoint from running. This exercise supplies finite numbers. Returning `null` for a zero divisor is the calculator's chosen policy, rather than JavaScript's built-in division behavior.
+
+The **dispatcher** is the function that chooses which helper to call. Here that is `calculate`: it reads the operator and returns the selected helper's result. The string `"+"` is data passed to this function; it does not perform arithmetic by itself. Compare the operator strings to choose a helper. Keep printing and error messages outside this function.
 
 ## Your Tasks
 

@@ -1,12 +1,12 @@
 ---
-title: "Build a multiline template"
+title: "Return multiline template literals"
 slug: template-literals
 order: 5
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Keep a line break inside a template literal when formatting two lines."
-seo_title: "Build a multiline template | Introduction to JavaScript"
+seo_title: "Return multiline template literals | Introduction to JavaScript"
 seo_description: "Keep a line break inside a template literal when formatting two lines."
 seo_keywords: "javascript, build a multiline template, coding practice"
 hints:
@@ -29,6 +29,17 @@ console.log(trailSign("Cove", 3));
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+A newline is part of a string value, not a second return. The caller can print the whole returned message with one console call.
+
+The single console call in the example prints two lines:
+
+```text
+Trail: Cove
+Distance: 3 km
+```
+
+For `guestSign(" Lee ", "C4")`, return two lines: `Guest: Lee` and `Seat: C4`. The supplied JSON probe shows the newline as `\n` on one check line; that display is not asking you to return a backslash character.
 
 ## Your Tasks
 

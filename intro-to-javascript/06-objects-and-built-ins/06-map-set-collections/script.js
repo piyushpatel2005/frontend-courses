@@ -2,22 +2,34 @@
 function makeLookup(pairs) {
   return null;
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + ((() => { const m = makeLookup([["a", 2], ["a", 5], [7, 9], ["7", 11]]); return `${m instanceof Map}|${m.size}|${m.get("a")}|${m.get(7)}|${m.get("7")}|${makeLookup([]).size}`; })()));
+  const m = makeLookup([
+    ["a", 2],
+    ["a", 5],
+    [7, 9],
+    ["7", 11],
+  ]);
+  console.log(
+    "Lookup: " +
+      `${m instanceof Map}|${m.size}|${m.get("a")}|${m.get(7)}|${m.get("7")}|${makeLookup([]).size}`,
+  );
 } catch (error) {
-  console.log("CHECK 1: pending");
+  console.log("Lookup: pending" + " - " + String(error));
 }
-
 // TODO 2: Complete updateLookup(lookup, key, value) to store the value in the supplied Map and return that key's current value.
 function updateLookup(lookup, key, value) {
   return null;
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 2: " + ((() => { const m = new Map([["a", 2]]); const first = updateLookup(m, "a", 0); const second = updateLookup(m, "b", 8); return `${first}|${second}|${m.get("a")}|${m.get("b")}|${m.size}`; })()));
+  const m = new Map([["a", 2]]);
+  const first = updateLookup(m, "a", 0);
+  const second = updateLookup(m, "b", 8);
+  console.log(
+    "Updated lookup: " +
+      `${first}|${second}|${m.get("a")}|${m.get("b")}|${m.size}`,
+  );
 } catch (error) {
-  console.log("CHECK 2: pending");
+  console.log("Updated lookup: pending" + " - " + String(error));
 }

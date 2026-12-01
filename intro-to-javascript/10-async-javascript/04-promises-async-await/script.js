@@ -15,4 +15,6 @@ async function reportBroadcast() {
   // TODO: Step 5 - await both helpers and log their returned values.
 }
 globalThis.reportBroadcast = reportBroadcast;
-globalThis.initialBroadcast = reportBroadcast().catch(error => console.log(`Broadcast incomplete: ${error.message}`));
+globalThis.initialBroadcast = reportBroadcast().catch((error) =>
+  console.log(`Broadcast incomplete: ${error.message}`),
+);

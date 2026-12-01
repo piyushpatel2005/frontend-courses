@@ -1,5 +1,9 @@
-p { color: gray; }
-.highlight { color: orange; }
+p {
+  color: gray;
+}
+.highlight {
+  color: orange;
+}
 #intro {
   /* TODO: Step 1: Set the ID rule color. */
 }

@@ -11,10 +11,5 @@
   color: #f8fafc;
 }
 
-/* Write the new declarations at the marked sites below. */
-.card:first-child::before {
-  /* TODO: Step 1: Set content here. */
-}
-.card:first-child::before {
-  /* TODO: Step 2: Set color here. */
-}
+/* TODO: Step 1: Write the rule that generates the first card quote. */
+/* TODO: Step 2: Add the quote color using the same selector. */

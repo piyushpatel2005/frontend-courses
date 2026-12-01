@@ -36,9 +36,15 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kite { animation: none; }
-  button { transition: none; }
-  button:hover, button:focus-visible { transform: none; }
+  .kite {
+    animation: none;
+  }
+  button {
+    transition: none;
+  }
+  button:hover, button:focus-visible {
+    transform: none;
+  }
 }
 
 button:focus-visible {

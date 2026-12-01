@@ -21,9 +21,9 @@ So far, a supplied link has connected your two files. An **external stylesheet**
 <link rel="stylesheet" href="theme.css">
 ```
 
-`rel="stylesheet"` tells the browser what the resource is. `href` gives its path, resolved relative to the HTML document. Your file is named `style.css`, not `theme.css`.
+`rel="stylesheet"` tells the browser what the resource is. `href` gives its path, resolved relative to the HTML document. Your file is named `style.css`, not `theme.css`. If several pages link the same stylesheet, an edit to that file can update all of them. The link belongs in HTML, while the CSS file contains rules only.
 
-The supplied CSS already colors the heading. This time your only edit is in `index.html`. The course preview injects the stylesheet tab automatically, so the heading appears styled even before you add the link. Submit checks the HTML connection needed when you open the page outside this preview.
+The supplied CSS already colors the heading. This time your only edit is in `index.html`. The course preview injects the stylesheet tab automatically, so the heading appears styled even before you add the link. The purple heading will therefore look the same after your edit. Submit checks that the HTML contains the connection a standalone page needs. Inspect the link in the editor rather than expecting a new color.
 
 ## Your Tasks
 

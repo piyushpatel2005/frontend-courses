@@ -23,9 +23,9 @@ Specificity explains why an ID beats a class. When priority and specificity are 
 .note { color: purple; }
 ```
 
-The later rule makes `.note` purple. The earlier declaration remains valid but loses this conflict. A less specific selector would not win merely because it appears later.
+The later rule makes `.note` purple. The earlier declaration remains valid but loses this conflict. A less specific selector would not win merely because it appears later. After the task passes, try swapping the two complete `.alert` rules in Run. Orange should win when its rule is last. Restore green as the final rule before submitting.
 
-Your starter has two `.alert` rules. Add the new declaration to the second one. Do not remove the first rule or use `!important`. That marker changes priority rather than specificity, and is unnecessary here.
+Your starter has two `.alert` rules. The first makes the paragraph orange. Add the new declaration to the second one to turn the paragraph green. Do not remove the first rule or use `!important`. That marker changes priority rather than specificity, and is unnecessary here.
 
 ## Your Tasks
 

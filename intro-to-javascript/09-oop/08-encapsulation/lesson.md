@@ -1,5 +1,5 @@
 ---
-title: Encapsulation
+title: "Encapsulate a stack behind getters and methods"
 slug: encapsulation
 order: 8
 language: javascript
@@ -11,7 +11,7 @@ hints:
   - "Private fields cannot be accessed from outside the class."
   - "Provide public getters/setters or methods to read/write private data."
 summary: "Build a stack: the last item pushed is the first item popped. Pushing 10 then 20 makes 20 the top. `peek()` reads that top without removing it; `pop()` removes it."
-seo_title: Encapsulation | Introduction to JavaScript
+seo_title: "Encapsulate a stack behind getters and methods | Introduction to JavaScript"
 seo_description: "Build a stack: the last item pushed is the first item popped. Pushing 10 then 20 makes 20 the top. `peek()` reads that top without removing it; `pop()` removes it."
 seo_keywords: javascript, encapsulation, beginner javascript, programming practice
 ---
@@ -27,12 +27,20 @@ Array `push` appends an item. Array `pop` already returns `undefined` for an emp
 
 ```javascript run
 class Counter {
-    #count = 0;           // private — not accessible outside
+  #count = 0; // private — not accessible outside
 
-    increment() { this.#count++; }
-    decrement() { this.#count--; }
-    get value() { return this.#count; }
-    reset() { this.#count = 0; }
+  increment() {
+    this.#count++;
+  }
+  decrement() {
+    this.#count--;
+  }
+  get value() {
+    return this.#count;
+  }
+  reset() {
+    this.#count = 0;
+  }
 }
 
 const c = new Counter();
@@ -48,16 +56,22 @@ A setter runs when you assign a property, such as `temperature.celsius = 25`. It
 
 ```javascript run
 class Temperature {
-    #celsius;
+  #celsius;
 
-    constructor(celsius) { this.celsius = celsius; }  // uses setter
+  constructor(celsius) {
+    this.celsius = celsius;
+  } // uses setter
 
-    get celsius() { return this.#celsius; }
-    set celsius(value) {
-        if (value < -273.15) throw new Error("Below absolute zero!");
-        this.#celsius = value;
-    }
-    get fahrenheit() { return this.#celsius * 9/5 + 32; }
+  get celsius() {
+    return this.#celsius;
+  }
+  set celsius(value) {
+    if (value < -273.15) throw new Error("Below absolute zero!");
+    this.#celsius = value;
+  }
+  get fahrenheit() {
+    return (this.#celsius * 9) / 5 + 32;
+  }
 }
 const temperature = new Temperature(20);
 temperature.celsius = 25;
@@ -65,6 +79,12 @@ console.log(temperature.fahrenheit);
 ```
 
 Edit the numbered TODOs in `script.js`, then Run and Submit. Keep the supplied probes. Initialize the private array first: all later operations need it. Push, pop and peek checks use the completed `size` getter; pop, peek and empty-state checks also need `push`. The summary needs size, push and peek. The supplied `try`/`catch` displays an unfinished-operation error instead of hiding it. Output checks cannot prove the array is private.
+
+Reading the top is not removing it. After `peek`, the size must stay the same; after `pop`, it must decrease when an item was present.
+
+The Counter example prints `2` through a getter. The Temperature example prints `77` after assigning 25 through a setter. Neither output requires exposing a private field.
+
+An empty stack's `peek()` and `pop()` both return `undefined`, but only `pop()` removes a present value. Keep those return rules separate from the boolean `isEmpty` getter.
 
 ## Your Tasks
 

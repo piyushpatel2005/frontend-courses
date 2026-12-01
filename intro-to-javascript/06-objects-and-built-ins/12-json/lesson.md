@@ -26,7 +26,9 @@ console.log(typeof recipeText);
 console.log(recipeText);
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The first line is `string`; the second is `{"dish":"Soup","servings":4}`. Property names and string values inside the JSON text are quoted. The supplied checks use `JSON.parse` to read your text back into a value and inspect its contents; you will practice that reverse operation next. Edit only `serialize`, then Run and Submit.
+
+The checked fields are `string|Sam|true|0,4|null|[]`: your return type, three values recovered from the text, then the serialized forms of `null` and an empty array. A string built with `String(object)` is not equivalent JSON text.
 
 ## Your Tasks
 

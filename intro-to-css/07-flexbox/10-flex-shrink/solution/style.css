@@ -1,5 +1,16 @@
-.row { display: flex; width: 320px; }
-.card { box-sizing: border-box; flex-basis: 9rem; flex-shrink: 0; min-width: 0; overflow-wrap: anywhere; padding: 8px; background: #dbeafe; }
+.row {
+  display: flex;
+  width: 320px;
+}
+.card {
+  box-sizing: border-box;
+  flex-basis: 9rem;
+  flex-shrink: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  background: #dbeafe;
+}
 .card {
   flex-shrink: 1;
 }

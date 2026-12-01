@@ -1,12 +1,12 @@
 ---
-title: "Trace recursive calls"
+title: "Reduce recursive calls to a base case"
 slug: "recursion"
 order: 6
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Use a base case and a smaller recursive call to compute a power for nonnegative integer exponents."
-seo_title: "Trace recursive calls | Introduction to JavaScript"
+seo_title: "Reduce recursive calls to a base case | Introduction to JavaScript"
 seo_description: "Use a base case and a smaller recursive call to compute a power for nonnegative integer exponents."
 seo_keywords: "javascript, trace recursive calls, coding practice"
 hints: ["Put `if (exp === 0) return 1;` before the recursive call.", "The smaller problem is `power(base, exp - 1)`."]
@@ -34,6 +34,16 @@ console.log(sum([2, 3]));
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+For exponent 2, the unfinished work is `base * power(base, 1)`, then `base * power(base, 0)`. Returning 1 at zero lets those waiting multiplications finish.
+
+After the waiting additions finish, the example prints:
+
+```text
+5
+```
+
+The exercise probe includes `power(-2, 3)`, which returns `-8`, and `power(0, 0)`, which returns `1` under the stated contract. The exponent controls stopping; the sign of the base does not.
 
 ## Your Tasks
 

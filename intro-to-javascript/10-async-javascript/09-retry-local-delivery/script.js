@@ -9,10 +9,15 @@ function makeCueCourier() {
 async function retryCue(sendCue, maxAttempts) {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     // TODO: Step 1 - await rejection inside this try before deciding to retry.
-    try { return sendCue(); }
-    catch (error) { if (attempt === maxAttempts) throw error; }
+    try {
+      return sendCue();
+    } catch (error) {
+      if (attempt === maxAttempts) throw error;
+    }
   }
 }
 retryCue(makeCueCourier(), 2)
-  .then(result => console.log(`Delivered: ${result.cue} | attempts: ${result.attempts}`))
-  .catch(error => console.log(`Delivery failed: ${error.message}`));
+  .then((result) =>
+    console.log(`Delivered: ${result.cue} | attempts: ${result.attempts}`),
+  )
+  .catch((error) => console.log(`Delivery failed: ${error.message}`));

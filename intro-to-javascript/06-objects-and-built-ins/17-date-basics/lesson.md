@@ -18,6 +18,8 @@ A `Date` represents an instant in time. `new Date(timestamp)` creates one from a
 
 `getUTCFullYear()` reads the year. `getUTCMonth()` returns a zero-based month, from January `0` to December `11`; add one for a calendar month. `getUTCDate()` returns the day of the month, starting at `1`. It is not the day-of-week getter.
 
+Despite the similar spelling, `getUTCDay()` answers a different question: which weekday it is. Use `getUTCDate()` for the numbered calendar day requested here.
+
 Use the UTC getters together. Local getters such as `getFullYear()` can describe a different date near midnight. `new Date()` with no argument reads the current time, so it would not produce a stable exercise result. The exercise supplies valid UTC timestamps and asks for numbers, not locale-dependent formatted text.
 
 ```javascript run
@@ -26,7 +28,9 @@ console.log(delivery.getUTCFullYear());
 console.log(delivery.getUTCMonth() + 1, delivery.getUTCDate());
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The example prints `2025`, then `11 3`. November's month index is 10, so the added one gives calendar month 11. Keep the fixed timestamp probes instead of substituting today's date; they include both sides of a year boundary and a leap day. Complete `utcParts`, Run, then Submit.
+
+The four expected triplets are `2024,5,6`, `2025,1,1`, `2024,12,31`, and `2024,2,29`. They must stay the same in another timezone. Add one to the month index only; the day-of-month getter is already one-based.
 
 ## Your Tasks
 

@@ -1,5 +1,5 @@
 ---
-title: "Inherited Behavior"
+title: "Extend an inherited method with super"
 slug: inherited-behavior
 order: 5
 language: javascript
@@ -8,9 +8,9 @@ lesson_type: coding
 hints:
   - "Call `super.describe()` inside the child method to get the parent description."
   - "Append `this.location` with a template literal."
-summary: "A scheduled notice is a notice with one extra field. `extends Notice` links the child class to its parent. The child constructor calls `super(label)` to initialize the parent's part of the same object, then stores `hour`. Call `super` before using `this` in a derived constructor."
-seo_title: "An inherited notice | Introduction to JavaScript"
-seo_description: "A scheduled notice is a notice with one extra field. `extends Notice` links the child class to its parent. The child constructor calls `super(label)` to initialize the parent's part of the same object, then stores `hour`. Call `super` before using `this` in a derived constructor."
+summary: "Extend an inherited description with each notice's location using super.describe()."
+seo_title: "Extend an inherited method with super | Introduction to JavaScript"
+seo_description: "Override a JavaScript class method and extend its parent result with instance-specific location text."
 seo_keywords: javascript, inheritance, extends, super, override
 ---
 
@@ -21,19 +21,34 @@ Both classes define `describe`, so a call on the child uses the child's version:
 
 ```javascript run
 class Notice {
-  constructor(label) { this.label = label; }
-  describe() { return `Notice: ${this.label}`; }
+  constructor(label) {
+    this.label = label;
+  }
+  describe() {
+    return `Notice: ${this.label}`;
+  }
 }
 class ScheduleNotice extends Notice {
   constructor(label, hour) {
     super(label);
     this.hour = hour;
   }
-  describe() { return `${super.describe()} at ${this.hour}`; }
+  describe() {
+    return `${super.describe()} at ${this.hour}`;
+  }
 }
 const notice = new ScheduleNotice("Garden club", "10:00");
 console.log(notice instanceof Notice);
 console.log(notice.describe());
+```
+
+The parent description is a returned string you can extend. Calling `super.describe()` does not create another notice or change which instance supplies the label.
+
+The scheduled-notice example prints:
+
+```text
+true
+Notice: Garden club at 10:00
 ```
 
 ## Your Tasks

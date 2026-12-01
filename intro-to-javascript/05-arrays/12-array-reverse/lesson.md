@@ -25,6 +25,8 @@ console.log(stops.join(","));
 
 Like `sort`, `reverse` mutates its array and returns that same array. Calling it on a `slice()` copy protects the source. If the original list happens to be sorted ascending, reversing it gives descending order. For an unsorted list, reversing does not sort anything.
 
+The two lines are `Library,Museum,Harbor` and `Harbor,Museum,Library`. The second line matters: it shows that only the copy changed order.
+
 An empty list remains empty, and a one-item list keeps its only item.
 
 ## Your Tasks

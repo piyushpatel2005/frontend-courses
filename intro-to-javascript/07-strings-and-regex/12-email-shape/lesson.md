@@ -1,12 +1,12 @@
 ---
-title: "Check a basic address shape"
+title: "Test a limited email-like pattern"
 slug: email-shape
 order: 12
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Read a negated character class before testing a deliberately limited email-like pattern."
-seo_title: "Check a basic address shape | Introduction to JavaScript"
+seo_title: "Test a limited email-like pattern | Introduction to JavaScript"
 seo_description: "Read a negated character class before testing a deliberately limited email-like pattern."
 seo_keywords: "javascript, check a basic address shape, coding practice"
 hints:
@@ -29,6 +29,17 @@ console.log(simple.test("lee example.test"));
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+Treat this helper's name as a local exercise label, not a security guarantee. A matching string still needs whatever existence or delivery checks a real application requires.
+
+The example's two strings give:
+
+```text
+true
+false
+```
+
+The supplied checks accept `"b@c.test"` but reject `"a b@c.test"`, duplicate `@` characters and a trailing newline. Return a boolean rather than the matched text.
 
 ## Your Tasks
 

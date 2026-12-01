@@ -1,12 +1,12 @@
 ---
-title: "Check shelf labels"
+title: "Normalize text before range validation"
 slug: check-shelf-labels
 order: 14
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Normalize case and edge whitespace before checking row and bay ranges."
-seo_title: "Check shelf labels | Introduction to JavaScript"
+seo_title: "Normalize text before range validation | Introduction to JavaScript"
 seo_description: "Normalize case and edge whitespace before checking row and bay ranges."
 seo_keywords: "javascript, check shelf labels, coding practice"
 hints:
@@ -29,6 +29,17 @@ console.log(ticket.test("xAB-07"));
 ```
 
 Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+
+Normalization and validation answer different questions. First return the cleaned text; then decide whether that entire result belongs to the allowed row-and-bay range.
+
+The separate ticket example prints:
+
+```text
+true
+false
+```
+
+With only normalization complete, the first check can pass. For validation, `" b-07 "` should pass after cleanup, but `"B -07"` must still fail. Removing internal spaces would accidentally accept a malformed label.
 
 ## Your Tasks
 

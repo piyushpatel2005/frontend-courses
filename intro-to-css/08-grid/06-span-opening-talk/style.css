@@ -14,10 +14,6 @@
   background: #ffe6be;
 }
 .card:first-child {
+  /* TODO: Step 1: Span the first card across the columns. */
   background: #f7bf61;
-}
-
-/* Write the new declarations at the marked sites below. */
-.card:first-child {
-  /* TODO: Step 1: Set grid-column here. */
 }

@@ -26,9 +26,9 @@ An element selector such as `p` matches every paragraph. Use a **class selector*
 .note { color: navy; }
 ```
 
-The dot belongs to the CSS selector, not the HTML class name. `.note` matches any element whose class list contains `note`. Several elements can share a class, and an element can have several space-separated class names.
+The dot belongs to the CSS selector, not the HTML class name. `.note` matches any element whose class list contains `note`. Several elements can share a class. In `class="note urgent"`, the same element matches both `.note` and `.urgent`. The space separates class names in HTML, not in the CSS selector `.note`.
 
-Your supplied page has two paragraphs with `class="note"` and one without it. Write the whole class rule at the TODO. Both notes should change; the ordinary paragraph should not.
+Your supplied page has two paragraphs with `class="note"` and one without it. Write the whole class rule at the TODO. Both notes should gain a pale-yellow background. The ordinary paragraph should keep its original background.
 
 ## Your Tasks
 

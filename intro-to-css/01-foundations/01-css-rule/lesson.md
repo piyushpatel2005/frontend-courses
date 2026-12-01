@@ -17,10 +17,9 @@ hints:
 - 'Put `color: purple;` between the braces of `h1`.'
 ---
 
-Welcome to the world of CSS, where plain HTML becomes a page you can shape.
-You will become a page stylist who can explain each color, space, and layout choice.
+CSS (Cascading Style Sheets) controls how HTML looks. You will start by changing one heading, then learn how to choose targets, add spacing, and arrange a page. This course assumes you can recognize HTML tags and attributes. The HTML is supplied so you can concentrate on CSS.
 
-HTML gives a heading its meaning; CSS (Cascading Style Sheets) controls its appearance. The supplied `index.html` contains a heading and a paragraph. Work in `style.css`, the separate stylesheet already connected to that HTML.
+HTML gives a heading its meaning. CSS controls its appearance. The supplied `index.html` contains a heading and a paragraph. Work in `style.css`, the separate stylesheet already connected to that HTML.
 
 A CSS rule has a selector followed by declarations inside braces:
 
@@ -34,9 +33,9 @@ The **selector**, `p`, chooses paragraphs. The **property**, `color`, names what
 
 ![CSS rule anatomy.](css-rule-anatomy.svg)
 
-The figure uses a hexadecimal color code beginning with `#`; named colors such as `purple` work too. You will compare color formats later. CSS ignores notes between `/*` and `*/`. The numbered TODO is such a comment, not a declaration.
+The figure uses a hexadecimal color code beginning with `#`. Named colors such as `purple` work too. You will compare color formats later. CSS ignores notes between `/*` and `*/`. The numbered TODO is such a comment, not a declaration.
 
-Your starter already has the `h1` selector and braces. Add one declaration inside them. The paragraph should not change.
+Your starter already has the `h1` selector and braces. Add one declaration inside them, without HTML tags. The heading should turn purple, and the paragraph should not change. If the heading stays black, check the spelling and colon first. Browsers usually ignore a declaration they cannot parse rather than showing an error message on the page.
 
 ## Your Tasks
 

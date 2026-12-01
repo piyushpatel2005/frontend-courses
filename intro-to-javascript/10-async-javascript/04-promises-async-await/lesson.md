@@ -1,5 +1,5 @@
 ---
-title: "Promises Async Await"
+title: "Create timed Promises and await their results"
 slug: promises-async-await
 order: 4
 language: javascript
@@ -10,7 +10,7 @@ hints:
   - 'Place the zero-divisor guard before `return a / b`.'
   - 'Use `await` on the helper calls before logging their values.'
 summary: Create a delayed Promise, await an uppercase message, and reject division by zero.
-seo_title: 'Promises and Async Await | Introduction to JavaScript'
+seo_title: 'Create timed Promises and await their results | Introduction to JavaScript'
 seo_description: Create a delayed Promise, await an uppercase message, and reject division by zero.
 seo_keywords: javascript, promises, async, await, asynchronous programming
 ---
@@ -23,6 +23,26 @@ Build a delayed broadcast message, then add a division helper that can reject in
 Use `await` inside an `async` function to obtain a fulfilled value. If the Promise rejects, `await` throws that reason where it appears; a surrounding `try`/`catch` can handle it. Throwing inside `safeDivide` rejects the Promise returned by that async function. It does not throw synchronously to the caller.
 
 The supplied `globalThis` assignments make each helper available to the preview checks. Keep them. Use `globalThis.delay`, `globalThis.loadMessage`, and `globalThis.safeDivide` for the calls shown in the task contracts so the checks can provide controlled inputs independently.
+
+This separate helper reports both paths through Promises:
+
+```javascript
+async function half(value) {
+  if (value === 0) throw new Error("No value");
+  return value / 2;
+}
+half(8).then((value) => console.log(value));
+half(0).catch((error) => console.log(error.message));
+```
+
+```text
+4
+No value
+```
+
+To run the example, save your draft and replace the browser-preview editor temporarily. Reset restores the starter and discards that experiment.
+
+The two division checks are separate milestones. Returning a quotient does not handle zero, while a zero guard alone does not provide nonzero results. Both branches belong in the same async function.
 
 ## Your Tasks
 

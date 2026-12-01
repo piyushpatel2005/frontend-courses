@@ -12,12 +12,12 @@ seo_keywords:
 - CSS
 - cross-axis alignment
 hints:
-- Edit the numbered `TODO` in `style.css`; keep the supplied setup.
+- Center the boxes with `align-items` on `.briefing-row`, not with text alignment.
 ---
 
-The weather card has extra top and bottom padding, so it is taller than its neighbors. In `style.css`, `.card:nth-child(2)` selects that second card; `padding-block` sets its top and bottom padding in this page's writing direction.
+The weather card has extra top and bottom padding, so it is taller than its neighbors. In `style.css`, `.card:nth-child(2)` selects that second card. The `padding-block` declaration sets its top and bottom padding in this page's writing direction.
 
-The `.briefing-row` is a flex row. Its main axis runs horizontally, so its cross axis runs vertically. `align-items: center` centers each card within the flex line, giving their vertical midpoints the same height. It aligns the boxes, not the text inside them.
+The `.briefing-row` is a flex row. Its main axis runs horizontally, so its cross axis runs vertically. `align-items: center` centers each card within the flex line, giving their vertical midpoints the same height. It aligns the boxes, not the text inside them. `justify-content: center` would move the group horizontally in this row, so it would not solve this vertical alignment problem.
 
 The supplied `overflow-wrap: anywhere` lets long words break when the preview is narrow, so the cards can shrink without pushing the whole page sideways.
 
@@ -27,4 +27,4 @@ The pale green row has `min-height: 10rem`, leaving room above and below the car
 
 1. Set `.briefing-row` to `align-items: center;`.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run the starter first: its cards stretch through the green row. After your change, Trail status and Departure time should be shorter than Weather forecast, but all three boxes should share a vertical midpoint. Submit checks `align-items` on their parent.

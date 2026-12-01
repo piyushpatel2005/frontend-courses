@@ -1,5 +1,5 @@
 ---
-title: Project — Neighborhood Poster Colors and Type
+title: "Project: poster colors and line height"
 slug: project-neighborhood-poster
 order: 14
 language: css
@@ -7,19 +7,19 @@ lesson_type: coding
 runtime: srcdoc
 summary: Start a neighborhood repair poster with a readable palette and more space
   between lines.
-seo_title: Project — Neighborhood Poster Colors and Type | Introduction to CSS
+seo_title: "Project: poster colors and line height | Introduction to CSS"
 seo_description: Start a neighborhood repair poster with a readable palette and more
   space between lines.
 seo_keywords:
 - CSS
-- project — neighborhood poster colors and type
+- "project: poster colors and line height"
 hints:
-- Edit `style.css`; the HTML and stylesheet link are already in place.
+- Edit `style.css`. The HTML and stylesheet link are already in place.
 ---
 
-Use a simple repair-event poster to review color and line height. The HTML is supplied; this first project step changes only the page background, heading text, and the spacing between lines of details. No layout trick is needed yet.
+Use a simple repair-event poster to review color and line height. The HTML is supplied. This first project step changes only the page background, heading text, and the spacing between lines of details. No layout trick is needed yet.
 
-The starter already limits the poster's width and gives it a white surface. Keep those rules. Add the three declarations in the marked rules of `style.css`.
+The starter already limits the poster's width and gives it a white surface. Keep those rules. Add the three declarations in the marked rules of `style.css`. Keep each declaration beside its numbered TODO. The existing width, padding, and centering are supplied setup, not additional tasks.
 
 ## Your Tasks
 

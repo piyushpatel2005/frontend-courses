@@ -25,5 +25,11 @@
   background: #28658a;
 }
 
-.nav-actions { display: inline-block; }
-.nav-actions a { display: inline-block; color: white; text-decoration: none; }
+.nav-actions {
+  display: inline-block;
+}
+.nav-actions a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+}

@@ -1,5 +1,9 @@
-html { font-size: 16px; }
-body { font-family: Georgia, serif; }
+html {
+  font-size: 16px;
+}
+body {
+  font-family: Georgia, serif;
+}
 p {
   /* TODO: Step 1: Set font-size here. */
 }

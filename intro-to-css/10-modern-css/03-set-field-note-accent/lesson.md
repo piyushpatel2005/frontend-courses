@@ -1,19 +1,18 @@
 ---
-title: Set the Field Note Accent
+title: Practice custom properties and color transitions
 slug: set-field-note-accent
 order: 3
 language: css
 summary: Use reusable CSS values to give a field-note card a stable color system.
-seo_title: Set the Field Note Accent | Introduction to CSS
+seo_title: Practice custom properties and color transitions | Introduction to CSS
 seo_description: Use reusable CSS values to give a field-note card a stable color
   system.
 seo_keywords:
 - CSS
-- set the field note accent
+- practice custom properties and color transitions
 lesson_type: coding
 hints:
-- Keep the stylesheet linked from the document head.
-- Change one declaration at a time, then use Run Preview to inspect the result.
+- "Define `--accent` on `:root`, then put the color transition on the normal `button` rule."
 runtime: srcdoc
 ---
 
@@ -26,4 +25,5 @@ Work in `style.css`. The keyboard highlight, focus outline, and reduced-motion o
 1. Define `--accent: #e76f51` on `:root`.
 2. Add `transition: background-color 180ms ease` to the normal `button` rule.
 
-Run Preview after each edit. First inspect the border color; then hover or Tab to the button to inspect the color change. Submit to check the two declarations. With reduced motion enabled, the color still changes, but it changes immediately.
+
+Run and Submit after each task. Defining the accent should reveal the coral border even before the transition is added. Adding the transition should smooth the existing highlight in both directions. Reduced motion keeps the immediate highlight and the keyboard outline.

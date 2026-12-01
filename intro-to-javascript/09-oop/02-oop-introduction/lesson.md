@@ -1,5 +1,5 @@
 ---
-title: Object state and methods
+title: "Initialize object state and update it with methods"
 slug: oop-introduction
 order: 2
 language: javascript
@@ -9,7 +9,7 @@ hints:
   - "Replace the temporary `brand` and `speed` values in `car`."
   - "Inside `accelerate(amount)`, update `this.speed` by adding `amount`."
 summary: "Combine object properties and a method to update and report a car's speed."
-seo_title: Object state and methods | Introduction to JavaScript
+seo_title: "Initialize object state and update it with methods | Introduction to JavaScript"
 seo_description: "Combine object properties and a method to update and report a car's speed."
 seo_keywords: javascript, object state, methods, this, object oriented programming
 ---
@@ -23,13 +23,19 @@ const thermostat = {
   temperature: 20,
   raise(degrees) {
     this.temperature += degrees;
-  }
+  },
 };
 thermostat.raise(2);
 console.log(thermostat.temperature);
 ```
 
 Edit the numbered TODOs in `script.js`, then Run to inspect the supplied checkpoints. Submit to check the tasks in order. Keep the supplied probes. The acceleration check needs the starting speed from task 2; the summary needs all three earlier changes. These output checks cannot prove that you used a method rather than printing fixed answers.
+
+The summary is a snapshot after the first acceleration. The later five-unit probe is a separate observation; it should not change which speed you log at TODO 4.
+
+The separate thermostat example prints `22`: its method adds two to that receiver's starting temperature of 20.
+
+After tasks 1 and 2, the first two checks can pass while acceleration is unfinished. The final summary still uses speed 100, before the later probe temporarily changes it to 105.
 
 ## Your Tasks
 

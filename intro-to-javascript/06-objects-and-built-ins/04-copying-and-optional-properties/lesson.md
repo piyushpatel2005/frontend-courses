@@ -24,11 +24,13 @@ console.log(original === revised);
 console.log(original.details === revised.details);
 ```
 
-`...original` copies its own enumerable properties into the new object. These include the ordinary properties created by the object literals in this lesson. The later `title` replaces the copied title in the new object. Reversing the order to `{ title: "Field Atlas", ...original }` would let the original title win.
+`...original` copies the ordinary data properties written in this object literal into the new object. The later `title` replaces the copied title in the new object. Reversing the order to `{ title: "Field Atlas", ...original }` would let the original title win. You do not need to configure special property settings for this exercise.
 
 Assignment alone, `const revised = original`, would share the original object instead of copying it. Spread creates a new outer object, but nested values remain shared. The example's `details` object belongs to both records: changing `revised.details.shelf` would also change what `original.details.shelf` reads. This is a **shallow copy**, not a recursive copy.
 
 For this task, only change a top-level string. Leave nested properties alone.
+
+The three lines are `Atlas Field Atlas`, `false`, and `true`. The outer objects are different; the nested `details` object is still the same one. Copying and fully separating nested data are different requirements.
 
 ## Your task
 

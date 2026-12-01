@@ -11,7 +11,7 @@ hints:
   - "Use `remaining / groups` to divide the remaining amount equally."
 summary: "Calculate a remaining amount and divide it into equal shares."
 seo_title: "JavaScript subtraction and division | Introduction to JavaScript"
-seo_description: "Use subtraction and division to calculate a remainder amount and equal shares with named intermediate values."
+seo_description: "Use subtraction and division to calculate a remaining amount and equal shares with named intermediate values."
 seo_keywords: javascript, subtraction, division, arithmetic operators
 ---
 
@@ -26,9 +26,11 @@ console.log("Remaining:", remaining);
 console.log("Per box:", perBox);
 ```
 
-The first calculation removes the used amount. The second reads that result and divides it among four boxes. The order matters because `remaining` must exist before the next statement reads it.
+Run prints `Remaining: 24`, then `Per box: 6`. The first calculation subtracts the used amount from the total. The second reads that result and divides it among four boxes. The order matters because `remaining` must exist before the next statement reads it.
 
 Division can produce a fraction: `5 / 2` is `2.5`, not `2`. Do not use a zero divisor for equal shares. These calculations create new values; they do not change `total` or `used`.
+
+Try changing the example to divide `remaining` by `5` instead of `4`. The share becomes `4.8`. JavaScript does not round it down to a whole item; deciding how to handle indivisible items is a separate rule your program would need.
 
 ## Your Task
 

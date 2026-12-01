@@ -1,5 +1,5 @@
 ---
-title: "Converting values to booleans"
+title: "Truthy and falsy values with Boolean"
 slug: boolean-conversion
 order: 11
 language: javascript
@@ -24,7 +24,11 @@ console.log(Boolean(""));
 console.log(Boolean("no"));
 ```
 
+Run prints `false`, `true`, `false`, and `true` on four lines. Zero and empty text are falsy; the negative number and nonempty text are truthy.
+
 Conversion checks the value, not what a word means. Even `"false"` is a nonempty string and converts to `true`. A string containing a space is nonempty as well. Boolean conversion also does not tell you whether data is missing: zero can be a valid count even though it is falsy.
+
+Change the first call from `Boolean(0)` to `Boolean("0")`. The result becomes `true`, because a string containing a zero digit still contains a character. Restore the number before comparing the four original results again.
 
 ## Your Tasks
 

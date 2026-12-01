@@ -1,5 +1,5 @@
 function withDoubles(values) {
-  return values.flatMap(value => [value, value * 2]);
+  return values.flatMap((value) => [value, value * 2]);
 }
 
 // Supplied probes: leave these in place.

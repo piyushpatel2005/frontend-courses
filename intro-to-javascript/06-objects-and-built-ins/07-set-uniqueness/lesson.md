@@ -27,7 +27,9 @@ labels.add("later");
 console.log(labels.size, labels.has("urgent"));
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+Run prints `3 true`: three distinct labels remain, including `urgent`. The supplied `instanceof Set` probe checks the collection type just as `instanceof Map` did in the last lesson. Construction and adding a label use separate Sets, so either task can pass first. Edit only the marked helper bodies, then Run and Submit; the checks observe the supplied output.
+
+`add` returns the Set itself; read `size` after adding when you need a count. The `Distinct values` line should contain `true|4|true|true|true|true|0`: a Set with four distinct values, all four memberships, and zero entries for empty input. `Added label: 2|2|true` shows that adding the same label twice does not count it twice.
 
 ## Your Tasks
 

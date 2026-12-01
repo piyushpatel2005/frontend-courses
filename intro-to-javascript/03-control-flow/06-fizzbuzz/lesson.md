@@ -1,16 +1,16 @@
 ---
-title: "FizzBuzz"
+title: "Order overlapping divisibility branches"
 slug: fizzbuzz
 order: 6
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Return the FizzBuzz label for each rule with independent supplied probes."
-seo_title: "Challenge: FizzBuzz Announcer | Introduction to JavaScript"
+seo_title: "JavaScript FizzBuzz: Order Overlapping Conditions"
 seo_description: "Return the FizzBuzz label for each rule with independent supplied probes."
 seo_keywords: javascript, coding challenge, programming practice
 hints:
-  - Complete one branch in the supplied function, then check its labeled probe.
+  - 'Place the combined multiple-of-15 case before either single divisor, so an early return does not hide it.'
 ---
 
 
@@ -27,6 +27,8 @@ function signal(value) {
 }
 console.log(signal(8));
 ```
+
+Run prints `Quad`: eight has no remainder when divided by four, so the first return ends the call. A value that misses that rule reaches `Ordinary` instead.
 
 The inputs in this exercise are positive whole numbers. `=== 0` checks that the remainder is exactly zero. A `return` ends the call, so testing 3 before 15 would send 15 down the wrong path before the combined rule could run.
 

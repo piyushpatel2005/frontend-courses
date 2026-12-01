@@ -32,7 +32,9 @@ try {
 }
 ```
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+Run prints `Missing record`, then `Check finished`. The thrown error skips normal work in `try`; `catch` handles it, and `finally` still runs. In your helper, preserve successful values such as zero or `false` rather than treating them as failure. Keep the probes, Run, then Submit.
+
+The supplied fields should be `true|true|42|false|true|true|0`. The first two comparisons confirm fallbacks for malformed and empty text; the remaining fields check successful number, Boolean, object, null and array inputs. Do not return `null` for every call merely because some inputs fail.
 
 ## Your Tasks
 

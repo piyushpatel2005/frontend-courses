@@ -5,7 +5,9 @@ function filledCopy(values, value, start, end) {
 // Supplied probes: leave these in place.
 const letters = ["A", "B", "C", "D", "E"];
 const filled = filledCopy(letters, "X", 1, 4);
-console.log(`Range: ${filled.join(",")} | source: ${letters.join(",")} | copy: ${filled !== letters}`);
+console.log(
+  `Range: ${filled.join(",")} | source: ${letters.join(",")} | copy: ${filled !== letters}`,
+);
 filled.pop();
 console.log(`After edit: ${letters.join(",")}`);
 console.log(`Whole: ${filledCopy(["yes", "yes"], "no", 0, 2).join(",")}`);

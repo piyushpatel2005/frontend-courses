@@ -21,16 +21,11 @@ body {
   font-weight: 700;
 }
 
+.reserve-button:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 2px;
+}
 
-.reserve-button:focus-visible { outline: 3px solid #67e8f9; outline-offset: 2px; }
-
-/* Write the new declarations at the marked sites below. */
-.reserve-button:hover {
-  /* TODO: Step 1: Set background-color here. */
-}
-.reading-list li:first-child {
-  /* TODO: Step 2: Set font-weight here. */
-}
-.email:focus {
-  /* TODO: Step 3: Set outline here. */
-}
+/* TODO: Step 1: Write the button hover rule. */
+/* TODO: Step 2: Write the first-list-item rule. */
+/* TODO: Step 3: Write the email focus rule. */

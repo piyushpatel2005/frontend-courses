@@ -12,18 +12,18 @@ seo_keywords:
 - CSS
 - rounded corners
 hints:
-- Use `border-radius` inside `.card`; end the declaration with `;`.
+- Use `border-radius` inside `.card`. End the declaration with `;`.
 ---
 
-The border marks the edge; `border-radius` changes the shape of the corners. One value applies to all four corners.
+The border marks the edge. The `border-radius` property changes the shape of the corners. One value applies to all four corners.
 
 ```css
 .card { border-radius: 8px; }
 ```
 
-A value of `0` leaves square corners. `1rem` follows the root font size, so it is `16px` with a `16px` root. Rounding is visible on the background even without a border. It does not, by itself, clip an overflowing child image; overflow gets its own lesson later.
+A value of `0` leaves square corners. `1rem` follows the root font size, so it is `16px` with a `16px` root. Rounding is visible on the background even without a border. It does not, by itself, clip an overflowing child image. Overflow gets its own lesson later.
 
-The card's border is already supplied. Round the corners without changing its width or color.
+The card's border is already supplied. Round the corners without changing the border width or color. To compare shapes, temporarily try `border-radius: 0` in Run, then restore the requested `1rem` before submitting.
 
 ## Your Tasks
 

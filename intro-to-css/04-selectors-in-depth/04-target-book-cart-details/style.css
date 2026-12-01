@@ -4,7 +4,10 @@ body {
   color: #f7f0d8;
   font-family: Georgia, serif;
 }
-a { color: #ffd166; text-decoration: none; }
+a {
+  color: #ffd166;
+  text-decoration: none;
+}
 .book-card {
   max-width: 430px;
   margin: 56px auto;
@@ -13,13 +16,6 @@ a { color: #ffd166; text-decoration: none; }
   background: #262849;
 }
 
-/* Write the new declarations at the marked sites below. */
-.book-card p {
-  /* TODO: Step 1: Set color here. */
-}
-.book-card > h2 {
-  /* TODO: Step 2: Set font-size here. */
-}
-a[target="_blank"] {
-  /* TODO: Step 3: Set text-decoration here. */
-}
+/* TODO: Step 1: Write the descendant rule for card paragraphs. */
+/* TODO: Step 2: Write the direct-child rule for the card heading. */
+/* TODO: Step 3: Write the attribute rule for the sample link. */

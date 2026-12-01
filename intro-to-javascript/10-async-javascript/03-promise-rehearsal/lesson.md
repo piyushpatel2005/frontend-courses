@@ -1,5 +1,5 @@
 ---
-title: 'Promise Rehearsal'
+title: 'Await fulfillment and propagate rejection'
 slug: promise-rehearsal
 order: 3
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - 'Await `waitForCue(5, cueText)` before calling `.toUpperCase()` on its result.'
 summary: Await a supplied Promise before transforming its value and let rejection reach the caller.
-seo_title: 'Await a Promise Result | Introduction to JavaScript'
+seo_title: 'Await fulfillment and propagate rejection | Introduction to JavaScript'
 seo_description: Practice async functions, await, Promise fulfillment and rejection using an offline timer fixture.
 seo_keywords: javascript, promise, rehearsal, async programming
 ---
@@ -31,6 +31,28 @@ This is the completed `sound check` path: the calling script logs `Rehearsal req
 
 
 The `.then()` handler receives the returned uppercase text. `.catch()` handles a rejection, including an error thrown in an earlier handler. Returning an ordinary value from a handler fulfills the next Promise with that value; throwing rejects it. When a handler starts another asynchronous operation, return its Promise so the chain waits for it.
+
+Uppercase the fulfilled value, not the argument you originally sent. A supplied operation can fulfill with different text, and your helper should transform what actually arrived.
+
+`Promise.resolve(value)` creates a fulfilled Promise. Even with that ready value, the caller continues before the waiting async function reports its result:
+
+```javascript
+async function announce() {
+  const cue = await Promise.resolve("quiet");
+  return cue.toUpperCase();
+}
+announce().then((text) => console.log(text));
+console.log("Requested");
+```
+
+```text
+Requested
+QUIET
+```
+
+Use the browser-preview editor to try this complete example, not the synchronous inline runner. Save your task draft first; Reset restores the starter and discards the experiment.
+
+The supplied caller catches a rejected cue and prints its message. Keep that reporting separate from `readCue`: returning an error message from the helper would fulfill its Promise instead of preserving rejection.
 
 ## Your task
 

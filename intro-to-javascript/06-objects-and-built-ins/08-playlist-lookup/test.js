@@ -1,3 +1,7 @@
-test("Summarize a playlist lookup: 1", () => {
-  assert.equal(OUTPUT.split(/\r?\n/).includes("CHECK 1: 203 | 2 / 0 | 1 / unknown | 0"), true, "Check the supplied `CHECK 1` line.");
+test("Step 1: combine duration lookup and artist count", () => {
+  assert.equal(
+    OUTPUT.split(/\r?\n/).includes("Playlist: 203 | 2 / 0 | 1 / unknown | 0"),
+    true,
+    "Expected `Playlist: 203 | 2 / 0 | 1 / unknown | 0`. Compare the supplied values in order; a pending line includes the actual error.",
+  );
 });

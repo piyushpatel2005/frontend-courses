@@ -1,12 +1,12 @@
 ---
-title: "Library Checkout"
+title: "Compose inheritance and private loan transitions"
 slug: library-checkout
 order: 10
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Build a library model using the equipment desk's pattern. `LibraryItem` owns the title and private loan status. `Book` adds an author and a description while inheriting the loan rules."
-seo_title: "Library Checkout OOP Project | Introduction to JavaScript"
+seo_title: "Compose inheritance and private loan transitions | Introduction to JavaScript"
 seo_description: "Build a library model using the equipment desk's pattern. `LibraryItem` owns the title and private loan status. `Book` adds an author and a description while inheriting the loan rules."
 seo_keywords: javascript, oop project, inheritance, private fields, library checkout
 hints:
@@ -29,8 +29,12 @@ A different private-state class exposes behavior without exposing its field:
 ```javascript run
 class Lamp {
   #on = false;
-  switchOn() { this.#on = true; }
-  get isOn() { return this.#on; }
+  switchOn() {
+    this.#on = true;
+  }
+  get isOn() {
+    return this.#on;
+  }
 }
 const lamp = new Lamp();
 lamp.switchOn();
@@ -38,6 +42,12 @@ console.log(lamp.isOn);
 ```
 
 Edit the numbered TODOs in `script.js`, then Run and Submit. Keep the supplied probes. Checkout checks use the availability getter, and return checks first need a successful checkout. The final description check needs all earlier behavior and varies the title and author with a second book. Output checks verify results but cannot prove inheritance or privacy.
+
+A rejected repeat operation is also a state rule: a second checkout leaves the item on loan, and a second return leaves it available. Keep descriptions consistent with that current state.
+
+The separate Lamp example prints `true` after switching on. Reading the getter observes private state without giving the caller direct access to that field.
+
+The same book's description should end in `on loan` after checkout and `available` after return. A separate book must use its own title and author in either state.
 
 ## Your Tasks
 

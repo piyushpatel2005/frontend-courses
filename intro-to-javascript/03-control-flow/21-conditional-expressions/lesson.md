@@ -23,7 +23,9 @@ const label = seats > 0 ? "Available" : "Full";
 console.log(label);
 ```
 
-The comparison is false, so the expression produces the second string. The question mark and colon belong together; they are not an `if` statement with different punctuation. Prefer `if / else` when either branch needs several statements, and avoid nested choices while learning to read this form.
+Run prints `Full`. The comparison is false, so the expression produces the second string. The question mark and colon belong together; they are not an `if` statement with different punctuation. Prefer `if / else` when either branch needs several statements, and avoid nested choices while learning to read this form.
+
+Change `seats` to `3` in the example. The comparison becomes true, so the same expression now produces `Available`. The selection reads `seats`; it does not change the number stored there.
 
 ## Your Task
 

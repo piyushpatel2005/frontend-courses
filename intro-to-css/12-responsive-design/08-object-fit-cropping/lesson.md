@@ -12,17 +12,17 @@ seo_keywords:
 - CSS
 - crop a thumbnail with object-fit
 hints:
-- Use `object-fit` inside `.thumbnail`; end the declaration with `;`.
+- "Put `object-fit` on `.thumbnail`. Its supplied width and height already define the square box."
 ---
 
 Responsive image scaling preserves the full picture. A thumbnail can have a different requirement: fill a fixed square without stretching the artwork.
 
 `object-fit: cover` preserves the image's proportions while filling its element box, cropping what does not fit. `contain` preserves the whole picture and may leave empty space. Neither property changes the element's box dimensions.
 
-Your supplied artwork is twice as wide as it is tall, but the thumbnail box is square. Change only its fitting rule. The circle should remain circular rather than become an ellipse. Keep meaningful alternative text in HTML; CSS does not choose a new description after cropping.
+Your supplied artwork is twice as wide as it is tall, but the thumbnail box is square. Change only its fitting rule. The circle should remain circular rather than become an ellipse. Keep meaningful alternative text in HTML. CSS does not choose a new description after cropping.
 
 ## Your Tasks
 
 1. In `style.css`, set `object-fit: cover;` in the `.thumbnail` rule.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run to compare the stretched starter with the reference fit. The box should stay square while the blue circle stays circular and the extra rectangular background is cropped. `contain` would show the whole artwork with spare space instead. Submit checks the fitting rule.

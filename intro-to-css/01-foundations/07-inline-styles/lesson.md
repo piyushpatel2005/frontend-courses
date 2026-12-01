@@ -22,9 +22,9 @@ An internal stylesheet uses selectors to find elements. An **inline style** is a
 <p style="color: navy;">A note</p>
 ```
 
-The `style` attribute contains `property: value;` without a selector or braces. It affects this paragraph, not every paragraph. Inline styling is useful for understanding CSS sources, but repeated styles are easier to maintain in a shared stylesheet.
+The `style` attribute contains `property: value;` without a selector or braces. It affects this paragraph, not every paragraph. You may encounter inline styles in existing HTML. For a style shared by several elements or pages, prefer a class rule in a stylesheet so you can change it in one place.
 
-Edit the heading in `index.html`. The separate stylesheet is empty for this exercise.
+Edit the heading in `index.html`. It should turn purple while the paragraph keeps its default text color. The separate stylesheet is empty for this exercise.
 
 ## Your Tasks
 

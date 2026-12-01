@@ -1,5 +1,5 @@
 ---
-title: "Private State"
+title: "Read private instance state through a getter"
 slug: private-state
 order: 7
 language: javascript
@@ -8,9 +8,9 @@ lesson_type: coding
 hints:
   - "Inside the getter, return `this.#remaining`."
   - "Read a getter as `counter.remaining`, without parentheses."
-summary: "A seat counter needs to reject reservations after its seats run out. Keeping `#available` private prevents outside code from bypassing that rule with a direct assignment."
-seo_title: "A private seat counter | Introduction to JavaScript"
-seo_description: "A seat counter needs to reject reservations after its seats run out. Keeping `#available` private prevents outside code from bypassing that rule with a direct assignment."
+summary: "Read each token counter's current private remaining count through a public getter."
+seo_title: "Read private instance state through a getter | Introduction to JavaScript"
+seo_description: "Use a public JavaScript getter to observe changing private state without sharing counts between instances."
 seo_keywords: javascript, encapsulation, private fields, getter
 ---
 
@@ -24,13 +24,17 @@ The reservation method returns `false` before changing state when the count is z
 ```javascript run
 class SeatCounter {
   #available;
-  constructor(seats) { this.#available = seats; }
+  constructor(seats) {
+    this.#available = seats;
+  }
   reserve() {
     if (this.#available === 0) return false;
     this.#available -= 1;
     return true;
   }
-  get available() { return this.#available; }
+  get available() {
+    return this.#available;
+  }
 }
 const counter = new SeatCounter(1);
 console.log(counter.reserve());
@@ -45,6 +49,18 @@ console.log(counter.available);
 ## What to notice
 
 With two starting seats, both reservations would succeed and the final count would still be zero. Writing `counter.#available` outside the class would be a syntax error; do not put it in runnable code.
+
+A getter reads the current field whenever the property is accessed. Do not cache the initial count in the getter, or it will stop reflecting successful consumption.
+
+The seat-counter example prints:
+
+```text
+true
+false
+0
+```
+
+The false result refuses a second reservation; it does not subtract another seat.
 
 ## Your Tasks
 

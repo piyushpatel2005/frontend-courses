@@ -2,10 +2,12 @@
 function nextId(integerText) {
   return null;
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + (`${typeof nextId("9007199254740993")}|${nextId("9007199254740993")}|${nextId("9007199254740994")}|${nextId("0")}|${nextId("-2")}`));
+  console.log(
+    "Next IDs: " +
+      `${typeof nextId("9007199254740993")}|${nextId("9007199254740993")}|${nextId("9007199254740994")}|${nextId("0")}|${nextId("-2")}`,
+  );
 } catch (error) {
-  console.log("CHECK 1: pending");
+  console.log("Next IDs: pending" + " - " + String(error));
 }

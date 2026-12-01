@@ -1,5 +1,5 @@
 ---
-title: "Deliver Scores with Retries"
+title: "Bound sequential retries and preserve final errors"
 slug: deliver-scores-with-retries
 order: 10
 language: javascript
@@ -10,7 +10,7 @@ hints:
   - 'Rethrow the caught error only when the current attempt reaches `maxAttempts`.'
   - 'Check `Number.isInteger(maxAttempts)` and positivity before the first API call.'
 summary: Retry offline score uploads and surface persistent errors without endless attempts.
-seo_title: 'Project: Reliable Score Delivery | Introduction to JavaScript'
+seo_title: 'Bound sequential retries and preserve final errors | Introduction to JavaScript'
 seo_description: Retry offline score uploads and surface persistent errors without endless attempts.
 seo_keywords:
 - javascript
@@ -24,6 +24,36 @@ Save a score through a local service that may reject several attempts. `createSc
 Reuse the previous exercise's sequential loop. `maxAttempts` counts every call, including the first. Return immediately after success. Use `return await api(score)` inside `try` so a rejection reaches your `catch` before you decide whether another attempt is allowed.
 
 Keep the supplied `globalThis` assignments. The reporter calls `globalThis.deliverScore` so its check can provide a result without depending on earlier tasks.
+
+Check the budget before making the first call. After success, return immediately; a spare allowed attempt is permission to recover from failure, not a reason to send the score again.
+
+This smaller example has a fixed two-attempt budget:
+
+```javascript
+async function tryTwice(operation) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt === 2) throw error;
+    }
+  }
+}
+let calls = 0;
+tryTwice(async () => {
+  calls++;
+  if (calls === 1) throw new Error("Again");
+  return "saved";
+}).then((value) => console.log(value, calls));
+```
+
+```text
+saved 2
+```
+
+The exercise makes that budget an argument and validates it. To try this complete example, save your draft and replace the browser-preview editor temporarily; Reset restores the starter.
+
+With a budget of one, there must be exactly one opportunity to succeed. At exhaustion, rethrow the last Error object itself, not a new Error with similar text; callers may need its other information too.
 
 ## Your Tasks
 

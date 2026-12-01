@@ -1,12 +1,12 @@
 ---
-title: "Group records with an accumulator"
+title: "Group records with a Map accumulator"
 slug: "inventory-category-report"
 order: 8
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Use reduce with a Map accumulator to group inventory records without changing the input."
-seo_title: "Group records with an accumulator | Introduction to JavaScript"
+seo_title: "Group records with a Map accumulator | Introduction to JavaScript"
 seo_description: "Use reduce with a Map accumulator to group inventory records without changing the input."
 seo_keywords: "javascript, group records with an accumulator, coding practice"
 hints: ["Create a group only when `groups.has(item.category)` is false.", "Return `groups` after adding the record to its array."]
@@ -33,6 +33,17 @@ console.log(counts.get("Music"));
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+A group's length counts records, not stock units. Keep a zero-stock record in its category so an inventory report does not quietly become an availability filter.
+
+The example's category counts print:
+
+```text
+2
+1
+```
+
+The report helper should display `Garden: 2 | Tools: 1`. Each group contains the original records in order; making copies of those records is unnecessary and violates this grouping contract.
 
 ## Your Tasks
 

@@ -1,12 +1,12 @@
 ---
-title: "Object methods and their receiver"
+title: "Update an object through its method receiver"
 slug: object-behavior
 order: 1
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Use an object method and this to update the state of the object receiving a call."
-seo_title: "Object methods and their receiver | Introduction to JavaScript"
+seo_title: "Update an object through its method receiver | Introduction to JavaScript"
 seo_description: "Use an object method and this to update the state of the object receiving a call."
 seo_keywords: javascript, object methods, this, receiver, coding practice
 hints:
@@ -26,7 +26,9 @@ This method deliberately changes its receiver. That differs from the pure transf
 const notebook = {
   label: "Field notes",
   pages: 4,
-  addPages(count) { this.pages += count; }
+  addPages(count) {
+    this.pages += count;
+  },
 };
 console.log(`${notebook.label}: ${notebook.pages}`);
 notebook.addPages(3);
@@ -34,6 +36,17 @@ console.log(`${notebook.label}: ${notebook.pages}`);
 ```
 
 Edit the numbered TODO in `script.js`. Keep the supplied probe in place. Run to inspect its results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+The second object borrows the same function, not the first object's storage. Calling that function as the second object's method must change the second quantity only.
+
+The notebook example prints:
+
+```text
+Field notes: 4
+Field notes: 7
+```
+
+The task probe expects quantities `[8,8,22,8]`: the first tank gains three, a zero addition leaves it alone, and the borrowed method adds two to the other object's twenty.
 
 ## Your Tasks
 

@@ -5,39 +5,51 @@ function countByZone(scans) {
   }
   return byZone;
 }
-
 function parseScans(jsonText) {
   return JSON.parse(jsonText);
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 1: " + ((() => { const s = parseScans('[{"zone":"Dock","tracking":"T1"}]'); return `${Array.isArray(s)}|${s[0].zone}|${s[0].tracking}|${parseScans("[]").length}`; })()));
+  const s = parseScans('[{"zone":"Dock","tracking":"T1"}]');
+  console.log(
+    "Parsed scans: " +
+      `${Array.isArray(s)}|${s[0].zone}|${s[0].tracking}|${parseScans("[]").length}`,
+  );
 } catch (error) {
-  console.log("CHECK 1: pending");
+  console.log("Parsed scans: pending" + " - " + String(error));
 }
-
 function uniqueIds(scans) {
   const ids = new Set();
   for (const scan of scans) ids.add(scan.tracking);
   return ids;
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 2: " + ((() => { const s = [{tracking:"T1"},{tracking:"T1"},{tracking:"T2"}]; const before = JSON.stringify(s); const ids = uniqueIds(s); const empty = uniqueIds([]); return `${ids instanceof Set}|${ids.size}|${ids.has("T1")}|${ids.has("T2")}|${empty instanceof Set}|${empty.size}|${JSON.stringify(s) === before}`; })()));
+  const s = [{ tracking: "T1" }, { tracking: "T1" }, { tracking: "T2" }];
+  const before = JSON.stringify(s);
+  const ids = uniqueIds(s);
+  const empty = uniqueIds([]);
+  console.log(
+    "Unique IDs: " +
+      `${ids instanceof Set}|${ids.size}|${ids.has("T1")}|${ids.has("T2")}|${empty instanceof Set}|${empty.size}|${JSON.stringify(s) === before}`,
+  );
 } catch (error) {
-  console.log("CHECK 2: pending");
+  console.log("Unique IDs: pending" + " - " + String(error));
 }
-
 function summarizeScans(jsonText) {
   const scans = parseScans(jsonText);
   return { byZone: countByZone(scans), uniqueTracking: uniqueIds(scans) };
 }
-
 // Supplied probe; leave this in place.
 try {
-  console.log("CHECK 3: " + ((() => { const r = summarizeScans('[{"zone":"N","tracking":"P1"},{"zone":"S","tracking":"P2"},{"zone":"N","tracking":"P1"}]'); const e = summarizeScans("[]"); return `${r.byZone instanceof Map}|${r.byZone.get("N")}|${r.byZone.get("S")}|${r.uniqueTracking instanceof Set}|${r.uniqueTracking.size}|${e.byZone instanceof Map}|${e.uniqueTracking instanceof Set}|${e.byZone.size}|${e.uniqueTracking.size}`; })()));
+  const r = summarizeScans(
+    '[{"zone":"N","tracking":"P1"},{"zone":"S","tracking":"P2"},{"zone":"N","tracking":"P1"}]',
+  );
+  const e = summarizeScans("[]");
+  console.log(
+    "Scan report: " +
+      `${r.byZone instanceof Map}|${r.byZone.get("N")}|${r.byZone.get("S")}|${r.uniqueTracking instanceof Set}|${r.uniqueTracking.size}|${e.byZone instanceof Map}|${e.uniqueTracking instanceof Set}|${e.byZone.size}|${e.uniqueTracking.size}|${r.uniqueTracking.has("P1")}|${r.uniqueTracking.has("P2")}`,
+  );
 } catch (error) {
-  console.log("CHECK 3: pending");
+  console.log("Scan report: pending" + " - " + String(error));
 }

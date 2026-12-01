@@ -4,6 +4,8 @@
   font-family: system-ui, sans-serif;
 }
 .workshop-grid {
+  display: grid;
+  /* TODO: Step 1: Define the three equal columns. */
   gap: 1rem;
 }
 .card {
@@ -11,12 +13,4 @@
   padding: 1rem;
   border-radius: .75rem;
   background: #e6d9ff;
-}
-
-/* Write the new declarations at the marked sites below. */
-.workshop-grid {
-  display: grid;
-}
-.workshop-grid {
-  /* TODO: Step 1: Set grid-template-columns here. */
 }

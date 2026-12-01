@@ -1,5 +1,5 @@
 // Offline fixtures; the timers imitate work that finishes later.
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function getEvent() {
   await wait(1);
   return { id: 7, title: "Rehearsal" };
@@ -17,10 +17,17 @@ async function getRehearsalSummary() {
     const event = await getEvent();
     // TODO: Step 1 - await both independent lookups together.
     const [acts, seats] = [[], []];
-    return { title: event.title, actCount: acts.length, seatCount: seats.length };
+    return {
+      title: event.title,
+      actCount: acts.length,
+      seatCount: seats.length,
+    };
   } catch {
     return { title: "Unavailable", actCount: 0, seatCount: 0 };
   }
 }
-globalThis.initialSummary = getRehearsalSummary().then(data =>
-  console.log(`${data.title} | acts: ${data.actCount} | seats: ${data.seatCount}`));
+globalThis.initialSummary = getRehearsalSummary().then((data) =>
+  console.log(
+    `${data.title} | acts: ${data.actCount} | seats: ${data.seatCount}`,
+  ),
+);

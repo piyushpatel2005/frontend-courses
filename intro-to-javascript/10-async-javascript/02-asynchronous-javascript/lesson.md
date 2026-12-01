@@ -1,5 +1,5 @@
 ---
-title: 'Asynchronous JavaScript'
+title: 'Record execution order around a timer'
 slug: asynchronous-javascript
 order: 2
 language: javascript
@@ -9,7 +9,7 @@ hints:
   - 'Append the delayed entry and call `finish()` inside the same timer callback.'
   - 'Use `order.join(" | ")` before logging.'
 summary: Schedule a callback that records broadcast cues in actual execution order.
-seo_title: 'Asynchronous JavaScript | Introduction to JavaScript'
+seo_title: 'Record execution order around a timer | Introduction to JavaScript'
 seo_description: Schedule a callback that records broadcast cues in actual execution order.
 seo_keywords: javascript, callbacks, timers, asynchronous programming
 ---
@@ -20,6 +20,22 @@ The previous exercise deferred one callback. Now record the statements around a 
 The starter supplies a `Promise`, a completion value that callers can wait for. Its `resolve(messageOrder)` line hands back the finished array. Keep that wrapper for now; the next lesson explains Promise states. Your changes belong in `scheduleDelayed` and `logBroadcast`, not in the supplied runner.
 
 `scheduleDelayed(messageOrder, finish)` receives an array and a callback. Register a zero-delay timer. Inside the timer, append `Delayed` to the array, then call `finish()`. The supplied runner appends `End` as soon as your scheduling function returns.
+
+In this separate example, the array changes after registration but before the timer reads it:
+
+```javascript
+const events = ["Open"];
+setTimeout(() => console.log(events.join(" / ")), 0);
+events.push("Close");
+```
+
+```text
+Open / Close
+```
+
+This is a complete browser-preview example, not a synchronous inline exercise. Save your draft before replacing the editor to try it; Reset discards the experiment and restores the starter.
+
+The logger check can pass with a supplied array even while the timer helper is unfinished. A quiet Run is therefore not the same as failing every Submit check.
 
 ## Your Tasks
 

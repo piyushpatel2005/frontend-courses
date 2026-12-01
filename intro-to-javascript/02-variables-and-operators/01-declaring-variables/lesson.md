@@ -25,9 +25,13 @@ returnedBooks = 9;
 console.log(sectionLabel, returnedBooks);
 ```
 
-`returnedBooks = 9` means store 9 under that existing name. It does not add 9. The first log still records the earlier value; later assignments do not rewrite Console history. Each Run starts the program again.
+Run prints `History 4`, then `History 9`. The declaration gives `returnedBooks` its starting value. The later `returnedBooks = 9` replaces that value; it does not add 9 to it. `sectionLabel` still holds `"History"` for both logs.
 
-Your starter supplies a fixed food label. Complete a number declaration and then change that number. Keep the update below the initial checkpoint.
+The first log records the earlier value. An assignment changes what later statements read, not what has already appeared in the Console. Each Run starts the program again.
+
+Try moving `returnedBooks = 9;` above the first log. Both lines now show `History 9`, because both reads happen after the assignment. Restore the original order before starting the task. Where an update appears matters as much as the value it assigns.
+
+Your starter supplies a fixed food label. Complete a number declaration and then change that number. Keep the assignment between the `initial number:` and `updated number:` logs so each checkpoint reads the intended value.
 
 Edit `script.js`. Keep the supplied checkpoints, use Run to inspect the values, then Submit. The checks compare output; they do not prove which syntax you used.
 
@@ -35,3 +39,5 @@ Edit `script.js`. Keep the supplied checkpoints, use Run to inspect the values, 
 
 1. Replace the initial `0` in `let favoriteNumber` with `5`.
 2. Assign `8` to `favoriteNumber` below the initial log. Do not declare the name again.
+
+After task 1 alone, both number checkpoints show `5`. Task 2 then changes only the later reads: `updated number: 8` and the supplied final line `tacos 8`. The earlier checkpoint should remain `initial number: 5`.

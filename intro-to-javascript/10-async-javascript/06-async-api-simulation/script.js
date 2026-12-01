@@ -1,5 +1,5 @@
 function delay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function fetchUser() {
@@ -42,4 +42,6 @@ async function reportDashboard() {
   // Await the dashboard, then log its summary.
 }
 globalThis.reportDashboard = reportDashboard;
-globalThis.initialDashboard = reportDashboard().catch(error => console.log(`Work incomplete: ${error.message}`));
+globalThis.initialDashboard = reportDashboard().catch((error) =>
+  console.log(`Work incomplete: ${error.message}`),
+);

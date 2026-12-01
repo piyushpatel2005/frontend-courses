@@ -1,5 +1,14 @@
-.row { display: flex; gap: 1rem; }
-.card { box-sizing: border-box; flex-grow: 0; flex-shrink: 0; padding: 16px; background: #dbeafe; }
+.row {
+  display: flex;
+  gap: 1rem;
+}
+.card {
+  box-sizing: border-box;
+  flex-grow: 0;
+  flex-shrink: 0;
+  padding: 16px;
+  background: #dbeafe;
+}
 .card {
   /* TODO: Step 1: Set flex-basis here. */
 }

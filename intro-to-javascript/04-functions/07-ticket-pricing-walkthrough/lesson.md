@@ -1,5 +1,5 @@
 ---
-title: "Ticket Pricing Walkthrough"
+title: "Default parameters for omitted arguments"
 slug: ticket-pricing-walkthrough
 order: 7
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - "Put `tier = \"standard\"` in the parameter list."
 summary: "At a neighborhood concert, most visitors buy standard tickets. A default parameter lets the caller omit that common choice."
-seo_title: "Ticket Pricing Walkthrough | JavaScript Console Demo"
+seo_title: "JavaScript Default Parameters: Omitted, Undefined, and Null"
 seo_description: "At a neighborhood concert, most visitors buy standard tickets. A default parameter lets the caller omit that common choice."
 seo_keywords: [javascript, default parameter, missing argument, ticket label]
 ---
@@ -32,7 +32,7 @@ console.log(ticketLabel("Omar", "supporter"));
 console.log(ticketLabel("Leena", "standard"));
 ```
 
-Run the block. The first and third lines match: omitting the tier and explicitly choosing standard have the same result. Follow the middle call through `tierPrice`: its returned 18 becomes `price`, which the label inserts into the string.
+Run prints `Leena: standard ($12)`, `Omar: supporter ($18)`, then `Leena: standard ($12)`. The first and third lines match: omitting the tier and explicitly choosing standard have the same result. Follow the middle call through `tierPrice`: its returned 18 becomes `price`, which the label inserts into the string.
 
 ## Your Task
 

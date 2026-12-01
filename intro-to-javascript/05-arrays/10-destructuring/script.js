@@ -1,4 +1,4 @@
-const coords = [40.7128, -74.0060];
+const coords = [40.7128, -74.006];
 const stops = ["Harbor", "Museum", "Library"];
 
 // TODO: Step 1: Replace these declarations with destructuring from coords.
@@ -18,5 +18,7 @@ function swapPair(pair) {
 
 // Supplied probes: leave these in place.
 const pair = [1, 2];
-console.log(`Swaps: ${swapPair(pair).join(",")} | ${swapPair(["a", "b"]).join(",")}`);
+console.log(
+  `Swaps: ${swapPair(pair).join(",")} | ${swapPair(["a", "b"]).join(",")}`,
+);
 console.log(`Source: ${pair.join(",")}`);

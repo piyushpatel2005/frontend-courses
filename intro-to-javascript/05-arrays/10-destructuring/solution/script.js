@@ -1,4 +1,4 @@
-const coords = [40.7128, -74.0060];
+const coords = [40.7128, -74.006];
 const stops = ["Harbor", "Museum", "Library"];
 
 const [latitude, longitude] = coords;
@@ -13,5 +13,7 @@ function swapPair([a, b]) {
 
 // Supplied probes: leave these in place.
 const pair = [1, 2];
-console.log(`Swaps: ${swapPair(pair).join(",")} | ${swapPair(["a", "b"]).join(",")}`);
+console.log(
+  `Swaps: ${swapPair(pair).join(",")} | ${swapPair(["a", "b"]).join(",")}`,
+);
 console.log(`Source: ${pair.join(",")}`);

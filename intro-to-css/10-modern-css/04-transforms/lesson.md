@@ -12,12 +12,12 @@ seo_keywords:
 - CSS
 - rotating a box
 hints:
-- Edit the numbered `TODO` in `style.css`; keep the supplied setup.
+- "Put the rotation on `.tilted`. The supplied `transform-origin` chooses its left-edge pivot."
 ---
 
-Give one note a slight tilt while leaving the neighboring card in place. This is a fresh two-card example; it does not continue the color-system card.
+Give one note a slight tilt while leaving the neighboring card in place. This is a fresh two-card example. It does not continue the color-system card. The tilt is static unless an animation or transition changes it.
 
-`transform: rotate(-3deg)` turns `.tilted` by three degrees counterclockwise. `deg` means degrees; a positive value turns clockwise. The browser still reserves the card's original, unrotated space in the Flexbox row. Its painted edges can extend outside that space, so leave a gap around transformed items.
+`transform: rotate(-3deg)` turns `.tilted` by three degrees counterclockwise. `deg` means degrees. Positive values turn clockwise in this left-to-right page. The browser still reserves the card's original, unrotated space in the Flexbox row. Its painted edges can extend outside that space, so leave a gap around transformed items.
 
 `transform-origin: left center` chooses the pivot: the left edge, halfway down. Without it, rotation uses the center of the card.
 
@@ -27,4 +27,4 @@ Give one note a slight tilt while leaving the neighboring card in place. This is
 
 1. Set `.tilted` to `transform: rotate(-3deg);`.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run the starter, then apply the tilt. Pinned: dawn walk should turn slightly counterclockwise while Fern survey keeps its layout position. The left-center pivot is already supplied. Submit checks the rotation, not a movement of neighboring layout boxes.

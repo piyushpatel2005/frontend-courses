@@ -6,14 +6,10 @@
 .event-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  /* TODO: Step 1: Separate rows and columns. */
 }
 .card {
   padding: 1rem;
   border-radius: .75rem;
   background: #d6f2e0;
-}
-
-/* Write the new declarations at the marked sites below. */
-.event-grid {
-  /* TODO: Step 1: Set gap here. */
 }

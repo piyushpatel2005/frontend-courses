@@ -12,10 +12,10 @@ seo_keywords:
 - CSS
 - the flex shorthand
 hints:
-- Use `flex` inside `.card`; end the declaration with `;`.
+- The three `flex` values are growth factor, shrink factor, and basis, in that order.
 ---
 
-You have now used growth, shrinkage, and a starting size separately. The `flex` shorthand writes them in that order:
+You have now used growth, shrinkage, and a starting size separately. The `flex` shorthand writes `flex-grow`, `flex-shrink`, and `flex-basis` in that order:
 
 ```css
 .card { flex: 0 1 8rem; }
@@ -29,4 +29,4 @@ In a wrapping container, each line shares its own free space. A single card on t
 
 1. In `style.css`, set `flex: 1 1 9rem;` in the `.card` rule.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run at a wide and a narrow preview width. All three cards share one line when their starting sizes and gaps fit. Narrower space creates another line, and a card alone on that line can expand across it. Submit checks all three settings on every card, including a basis that follows the root font size.

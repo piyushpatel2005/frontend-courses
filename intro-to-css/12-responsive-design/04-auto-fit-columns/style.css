@@ -1,5 +1,11 @@
-.bulletin { display: grid; gap: 1rem; }
-article { padding: 1rem; background: #e0f2fe; }
+.bulletin {
+  display: grid;
+  gap: 1rem;
+}
+article {
+  padding: 1rem;
+  background: #e0f2fe;
+}
 .bulletin {
   /* TODO: Step 1: Set grid-template-columns here. */
 }

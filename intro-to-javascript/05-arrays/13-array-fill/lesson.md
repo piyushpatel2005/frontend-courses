@@ -26,7 +26,7 @@ console.log(weeklySlots.join(", "));
 
 When the end is omitted, filling continues to the array's end. Omitting both indices fills the whole array. `fill()` changes the array it is called on and returns that same array, so copy first to preserve the source.
 
-Run the example: indices 3 and 4 change, while `weeklySlots` stays untouched. Change the start index to 2 and run again. The array keeps its length; filling replaces entries rather than inserting them. If start and end are equal, there are no positions to replace.
+The first line is `open, open, open, closed, closed`; the second still has five `open` values. Indices 3 and 4 changed only in the copy. Change the start index to 2 and run again: three positions will be closed. The array keeps its length; filling replaces entries rather than inserting them. If start and end are equal, there are no positions to replace.
 
 Use a string for the replacement here. Filling with an array would place the same nested array reference in every filled position, not create separate nested copies.
 

@@ -1,12 +1,12 @@
 ---
-title: "Stop a callback-driven loop"
+title: "Stop a synchronous callback loop"
 slug: "callbacks"
 order: 2
 language: "javascript"
 runtime: "pyodide"
 lesson_type: "coding"
 summary: "Use a callback return value to stop a synchronous loop after the current item."
-seo_title: "Stop a callback-driven loop | Introduction to JavaScript"
+seo_title: "Stop a synchronous callback loop | Introduction to JavaScript"
 seo_description: "Use a callback return value to stop a synchronous loop after the current item."
 seo_keywords: "javascript, stop a callback-driven loop, coding practice"
 hints: ["Use a `for` loop with `index < limit`.", "Compare the returned value with `=== false` before using `break`."]
@@ -26,13 +26,24 @@ function visitUntil(items, callback) {
     if (callback(item) === false) break;
   }
 }
-visitUntil(["open", "closed", "later"], label => {
+visitUntil(["open", "closed", "later"], (label) => {
   console.log(label);
   return label !== "closed";
 });
 ```
 
 Edit the numbered TODOs in `script.js`. Keep the supplied probes in place. Run to inspect their results, then Submit. These output checks provide behavioral feedback; they cannot prove which technique you used.
+
+The callback sees the stopping item before the loop can inspect its return. A return of zero is not the agreed stop signal; compare with the boolean `false` itself.
+
+The example prints the stopping label too:
+
+```text
+open
+closed
+```
+
+The probe expects visited indexes `0,1,2` when the callback first returns false at index 2. A zero limit must produce no calls at all; calling once before checking the limit is a different behavior.
 
 ## Your Tasks
 

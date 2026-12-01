@@ -1,5 +1,5 @@
 function hasAdult(ages) {
-  return ages.some(age => age >= 18);
+  return ages.some((age) => age >= 18);
 }
 
 // Supplied probes: leave these in place.

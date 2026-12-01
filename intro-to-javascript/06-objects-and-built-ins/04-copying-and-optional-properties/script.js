@@ -6,7 +6,9 @@ function withLabel(source, label) {
 // Supplied probes: leave these in place.
 const source = { label: "Morning", remaining: 0, contact: { city: "Oslo" } };
 const revised = withLabel(source, "Evening");
-console.log(`Copy: ${revised.label} | ${revised.remaining} | ${source.label} | ${revised !== source}`);
+console.log(
+  `Copy: ${revised.label} | ${revised.remaining} | ${source.label} | ${revised !== source}`,
+);
 console.log(`Nested shared: ${revised.contact === source.contact}`);
 revised.label = "Changed";
 console.log(`After edit: ${source.label}`);

@@ -31,7 +31,9 @@ console.log(source.settings.volume, copy.settings.volume);
 
 The final box includes the later assignment to 8. Parsing first creates a copy with volume 3; changing that copy leaves the original at 3.
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+The displayed values are `3 8`: the original remains at 3 after the copied settings change. Keep the supplied nested-object and nested-array probes, which inspect their contents before changing them. Complete only `copyData`, then Run and Submit. The contract is JSON-safe data, not every possible JavaScript value.
+
+The fields `true|true|2|3,4|true|0` mean that both levels are separate, the initial values survived, changes to the copy left the source at 2 and `3,4`, and `null` and empty-array inputs work. A plain object spread would share the nested values and fail these mutation probes.
 
 ## Your Tasks
 

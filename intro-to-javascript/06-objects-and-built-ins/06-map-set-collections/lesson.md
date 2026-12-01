@@ -20,6 +20,8 @@ An object names properties of a record. A `Map` stores key-value entries for a l
 
 In this example, updating `"adapter"` keeps one entry for that key. The number `7` and the string `"7"` would be different keys. Maps retain insertion order. The next lesson introduces Set, which stores values without associated lookup values.
 
+The `new` expression creates a collection instance. Capitalized `Map` is not the array method `map`: one constructs a key-value collection; the other transforms array items with a callback.
+
 ```javascript run
 const stock = new Map([["adapter", 4]]);
 stock.set("adapter", 6);
@@ -31,7 +33,13 @@ console.log(stock.has("cable"), stock.get("cable"));
 
 Updating the existing `adapter` key replaces its value without adding an entry.
 
-Edit the numbered TODOs in `script.js`. The supplied probes call your code with several inputs; leave them in place. Run to inspect the results, then Submit. These output checks give behavioral feedback, but cannot prove which technique you used.
+Run prints `6 1`, then `false undefined`. The count stays at one after an update. The second line shows both a missing-key test and a missing-key read.
+
+The supplied probes use `value instanceof Map` to check that a helper really returned a Map. Their `try` block runs the checks; if unfinished code causes an error, `catch` prints `pending` followed by the actual error text so another task can still run. This is probe scaffolding, not your helper's required return. Leave these guards alone. You will write your own error handler in the parsing-error lesson.
+
+`set` returns the Map, not the value you stored. For task 2, update first and then return `get(key)`. The completed `Lookup` fields should be `true|3|5|9|11|0`: correct collection type, three distinct keys, the replacement value for `a`, separate numeric/text-key values, and an empty Map size. `Updated lookup` should show `0|8|0|8|2`; storing zero is a real update.
+
+Edit only the two helper bodies in `script.js`. They use separate Maps, so construction and updating can earn credit independently. Keep the supplied calls, Run after each change, then Submit. The output demonstrates results but cannot prove your internal implementation.
 
 ## Your Tasks
 

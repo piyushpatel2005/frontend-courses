@@ -1,12 +1,12 @@
 ---
-title: "Choose an entrance message"
+title: "Return values from switch cases"
 slug: power-loadout
 order: 9
 language: javascript
 runtime: pyodide
 lesson_type: coding
 summary: "Return a message for each exact entrance name with a default for other inputs."
-seo_title: "Choose an entrance message with switch | Introduction to JavaScript"
+seo_title: "JavaScript switch Cases with Return Values and a Default"
 seo_description: "Practice exact string matching and default cases by returning entrance directions from a function."
 seo_keywords: javascript, switch, default, return, string matching
 hints:
@@ -18,12 +18,16 @@ The previous exercise stopped a switch after assigning a direction. A function c
 ```javascript run
 function chooseRoute(direction) {
   switch (direction) {
-    case "east": return "River path";
-    default: return "Main path";
+    case "east":
+      return "River path";
+    default:
+      return "Main path";
   }
 }
 console.log(chooseRoute("east"));
 ```
+
+Run prints `River path`. Calling `chooseRoute("south")` instead would use `default` and return `Main path`.
 
 Each name is an exact lowercase string. `"North"` is deliberately different from `"north"`. A returned message ends the function call; the supplied logs display it. Keep those jobs separate.
 

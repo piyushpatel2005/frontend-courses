@@ -1,5 +1,5 @@
 ---
-title: "Partial Results Bulletin"
+title: "Preserve ordered outcomes with allSettled"
 slug: partial-results-bulletin
 order: 7
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - 'Return `Promise.allSettled(promises)` to preserve one outcome for every input.'
 summary: Keep successful offline dispatches when one concurrent Promise rejects.
-seo_title: 'Partial Results Bulletin | Introduction to JavaScript'
+seo_title: 'Preserve ordered outcomes with allSettled | Introduction to JavaScript'
 seo_description: Keep successful offline dispatches when one concurrent Promise rejects.
 seo_keywords:
 - javascript
@@ -29,6 +29,25 @@ Each fulfilled outcome has `status: "fulfilled"` and a `value`. Each rejected ou
 
 
 Follow the supplied `filter` and `map`: they select successful outcomes, then take their values. The reporter counts missed desks; the next exercise will record failed provider names using the same indexes as the input array.
+
+Put the failure first in a smaller example:
+
+```javascript
+Promise.allSettled([
+  Promise.reject(new Error("offline")),
+  Promise.resolve("ready"),
+]).then((outcomes) => {
+  console.log(outcomes.map((item) => item.status).join(","));
+});
+```
+
+```text
+rejected,fulfilled
+```
+
+The successful second input keeps its second position. This complete example belongs in the browser-preview editor; save your draft before trying it and Reset afterward to restore the starter.
+
+One rejected input does not mean collection is finished: another input may still be pending. Keep waiting for that input so its eventual success is not lost.
 
 ## Your task
 

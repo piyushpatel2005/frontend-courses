@@ -13,12 +13,12 @@ seo_keywords:
 - CSS
 - scroll a table within its wrapper
 hints:
-- Edit the numbered `TODO` in `style.css`; keep the supplied setup.
+- "Put horizontal overflow on `.table-wrap`, not on the table or the entire page."
 ---
 
 A seed-library inventory has several columns. On a narrow phone, shrinking every column until its text is unreadable is less useful than letting the table scroll inside its own wrapper.
 
-The HTML places `<table>` inside `.table-wrap`. In `style.css`, `table` fills its wrapper but stays at least 30rem wide. `.table-wrap { overflow-x: auto; }` gives it a horizontal scrollbar only when the table is wider than the available space. The heading and rest of the page do not have to scroll sideways.
+The HTML places `<table>` inside `.table-wrap`. In `style.css`, `table` fills its wrapper but stays at least 30rem wide. `.table-wrap { overflow-x: auto; }` gives it a horizontal scrollbar only when the table is wider than the available space. The heading and rest of this page should stay in place while the table’s own wrapper scrolls.
 
 The supplied wrapper also has `tabindex="0"`, which makes it reachable with Tab, and a region name describing the table. Its focus outline shows keyboard users which area will scroll. These HTML attributes are setup, not CSS tasks.
 
@@ -26,4 +26,4 @@ The supplied wrapper also has `tabindex="0"`, which makes it reachable with Tab,
 
 1. Set `.table-wrap` to `overflow-x: auto;`.
 
-Use **Run** to inspect your change, then **Submit** to check it.
+Run in a narrow preview, reach the named table region with Tab, and use Right Arrow to reveal the last column. Widen the preview to see the complete table without horizontal scrolling. Submit checks the wrapper’s overflow setting. The supplied HTML and focus outline make the region keyboard reachable.

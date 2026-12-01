@@ -1,5 +1,5 @@
 ---
-title: "Expense Precedence"
+title: "Group arithmetic after converting numeric text"
 slug: expense-precedence
 order: 5
 language: javascript
@@ -8,7 +8,7 @@ lesson_type: coding
 hints:
   - "Group the repeated charges with parentheses before multiplying by `nights`."
 summary: "Convert text prices and separate repeated charges from a one-time fee."
-seo_title: Group and Convert Expense Inputs | JavaScript Console Practice
+seo_title: "JavaScript Number Conversion and Arithmetic Grouping"
 seo_description: "Convert text prices and separate repeated charges from a one-time fee."
 seo_keywords: javascript expense total, Number conversion, operator precedence
 ---
@@ -22,7 +22,9 @@ const cleaningPerNight = "5";
 console.log("raw add:", nightlyRate + cleaningPerNight);
 ```
 
-`405` is concatenated text, not a price. Convert **each** input, then group the per-night charges before multiplying. Add the one-time booking fee afterwards:
+The line `raw add: 405` contains concatenated text, not a calculated price. Convert each input, then group the per-night charges before multiplying. Add the one-time booking fee afterwards.
+
+Calling `Number` only after joining the two strings would produce the number `405`, not their sum. Each price needs conversion before the `+` operation.
 
 ```javascript run
 const nightlyRate = Number("40");
@@ -34,7 +36,7 @@ console.log("nightly:", nightlyRate + cleaningPerNight);
 console.log("total:", total);
 ```
 
-The parentheses make the two per-night charges a single amount before multiplication. Without them, only cleaning is multiplied. The booking fee stays outside the grouped product because it is paid once.
+Run prints `nightly: 45`, then `total: 93`. The parentheses add the two per-night charges first. That combined charge is repeated for each night. Without parentheses, only cleaning would be multiplied by the night count. The booking fee stays outside the multiplication because it is paid once.
 
 ## Your Task
 

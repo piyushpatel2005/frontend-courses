@@ -1,5 +1,5 @@
 function delay(ms, value) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     setTimeout(() => resolve(value), ms);
   });
 }
@@ -20,4 +20,6 @@ async function reportBroadcast() {
   console.log(`${msg} | 10/2 = ${div}`);
 }
 globalThis.reportBroadcast = reportBroadcast;
-globalThis.initialBroadcast = reportBroadcast().catch(error => console.log(`Broadcast incomplete: ${error.message}`));
+globalThis.initialBroadcast = reportBroadcast().catch((error) =>
+  console.log(`Broadcast incomplete: ${error.message}`),
+);
