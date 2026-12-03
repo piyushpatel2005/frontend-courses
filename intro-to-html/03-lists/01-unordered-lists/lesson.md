@@ -11,7 +11,11 @@ seo_keywords: ["HTML", "unordered lists", "HTML practice"]
 runtime: "srcdoc"
 ---
 
-A paragraph works for a sentence; a list works for related items. Use `<ul>` when their sequence is not important. Put each item in its own `<li>` inside the list.
+A list is used to display related items. There are three types of lists.
+
+## Unordered List
+
+Use `ul` (unordered list) when the item sequence is not important. Put each item in its own `<li>` tag.
 
 ```html
 <ul>
@@ -20,7 +24,7 @@ A paragraph works for a sentence; a list works for related items. Use `<ul>` whe
 </ul>
 ```
 
-The browser supplies the bullets. Do not type bullet characters into paragraphs or place loose text directly in `ul`.
+You can see an existing list in the code. In the preview, you can see couple of garden supplies. They are by default formatted as bulleted items.
 
 ## Exercise
 
@@ -28,4 +32,4 @@ The list container and its first two items are supplied in `index.html`.
 
 1. Add a third `<li>` containing `Plant labels` inside the existing `<ul>`, after `Watering can`.
 
-Run to see another bullet, then Submit.
+**Run** to see another bullet, then **Submit**.

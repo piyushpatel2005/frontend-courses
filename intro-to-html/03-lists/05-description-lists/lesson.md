@@ -11,7 +11,9 @@ seo_keywords: ["HTML", "description lists", "HTML practice"]
 runtime: "srcdoc"
 ---
 
-A glossary pairs terms with meanings rather than numbering steps. Use `<dl>` around the group, `<dt>` for each term, and `<dd>` for its description.
+A glossary is used to pair terms with meanings rather than numbered steps. These are represented using description lists `<dl>` tag. Inside the `dl` element, you can use `<dt>` to define the term and `<dd>` to describe that specific term. 
+
+Let's take a look at single term glossary.
 
 ```html
 <dl>
@@ -20,12 +22,11 @@ A glossary pairs terms with meanings rather than numbering steps. Use `<dl>` aro
 </dl>
 ```
 
-A description list uses `dt` and `dd`, not `li`. In this simple one-description-per-term pattern, put the explanation directly after its term.
 
 ## Exercise
 
-Edit `index.html`.
+Now, it's your turn.
 
 1. After the supplied `<dt>Compost</dt>`, add a `<dd>` containing `Decomposed material that enriches soil.` inside the existing list.
 
-Run to inspect the pair, then Submit.
+**Run** to inspect the pair, then **Submit**.

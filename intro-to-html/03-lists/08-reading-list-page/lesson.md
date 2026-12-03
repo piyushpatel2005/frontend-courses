@@ -1,7 +1,7 @@
 ---
 title: "A reading-list page"
 slug: "reading-list-page"
-order: 9
+order: 8
 language: "html"
 summary: "Compose a reading-list page with a heading, introduction, and book list."
 seo_title: "A reading-list page | Introduction to HTML"
@@ -29,4 +29,4 @@ Edit `index.html`.
 2. Add a `<p>` introducing the list with at least 20 characters of text.
 3. Add a `<ul>` with at least three non-empty `<li>` book titles of your choice.
 
-Run to read the whole page, then Submit to check each part.
+**Run** to read the whole page, then **Submit** to check each part.

@@ -11,12 +11,21 @@ seo_keywords: ["HTML unordered list", "ul element", "li element"]
 runtime: "srcdoc"
 ---
 
-You added an item to an existing list. Now create the list container as well as its items. Add a short supply list under the starter paragraph.
+Now create the list container as well as its items. Add a short supply list under the starter paragraph.
 
-For example, `<ul><li>Paper</li><li>Pens</li></ul>` holds two items. Your list needs three items of your choice.
+For example, below code holds two items. 
+
+```html
+<ul>
+    <li>Paper</li>
+    <li>Pens</li>
+</ul>
+```
+
+Your list needs three items of your choice.
 
 ## Exercise
 
 1. Add one `<ul>` below the paragraph containing three non-empty `<li>` supply items.
 
-Run to see three bullets. Submit to check that the items belong to the list.
+**Run** to see three bullets. **Submit** to check that the items belong to the list.
