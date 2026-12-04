@@ -1,0 +1,10 @@
+files:
+  - path: index.html
+  - path: about.html
+    readonly: true
+  - path: contact.html
+    readonly: true
+  - path: events/schedule.html
+    readonly: true
+  - path: events/visitor-info.html
+    readonly: true

@@ -70,7 +70,7 @@ Read a failed check as a specific thing to inspect. A page can look right while 
 1. **Introduction to HTML:** tags, headings and paragraphs, the document frame, language, titles, and source comments.
 2. **Text content:** heading levels, emphasis, line and thematic breaks, subscripts, superscripts, outdated and revised text, quotations, abbreviations, and code fragments.
 3. **Lists:** unordered and ordered items, continued numbering, descriptions, nesting, and choosing a list by its purpose.
-4. **Links and images:** destinations, relative paths, text alternatives, image dimensions, and where a small amount of CSS can live.
+4. **Links and images:** destinations, relative paths, text alternatives, image dimensions, and inline styles, internal style blocks, and linked stylesheets.
 5. **Containers and data tables:** generic block and inline grouping, scoped table headers, captions, classes, unique IDs, and column groups.
 6. **Visiting-card project:** a profile image, contact list, and email, phone, and portfolio links.
 7. **Head and metadata:** page titles, viewport and description metadata, sharing metadata, and character references.
@@ -82,7 +82,7 @@ Read a failed check as a specific thing to inspect. A page can look right while 
 
 ## What the preview can and cannot prove
 
-HTML supplies structure and meaning. The small styling lesson introduces CSS, but detailed visual design belongs in the next course. Forms can collect answers and request browser validation; delivering messages or storing answers needs a separate service. Do not enter private information into practice forms or activate a completed form's submit action unless a lesson explicitly provides a safe local behavior.
+HTML supplies structure and meaning. The short styling lessons introduce CSS, but detailed visual design belongs in the next course. Forms can collect answers and request browser validation; delivering messages or storing answers needs a separate service. Do not enter private information into practice forms or activate a completed form's submit action unless a lesson explicitly provides a safe local behavior.
 
 Some examples refer to destination pages or files that are not hosted here. Their lessons distinguish markup checks from working downloads or remote behavior. The iframe lesson is informational because the preview rejects nested frames. A passing HTML check is not proof that an external resource loads or that a description is accurate.
 
