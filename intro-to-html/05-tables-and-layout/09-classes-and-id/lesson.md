@@ -1,7 +1,7 @@
 ---
 title: "Classes and IDs"
 slug: "classes-and-id"
-order: 8
+order: 9
 language: "html"
 summary: "Connect a unique ID to a link and apply reusable class names."
 seo_title: "Classes and IDs | Introduction to HTML"

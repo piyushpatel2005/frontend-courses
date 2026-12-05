@@ -13,13 +13,15 @@ lesson_type: "coding"
 runtime: "srcdoc"
 ---
 
-Build a sample visiting card with a name, role, profile image, and contact list. Use placeholder details rather than real personal information. This is a new project, separate from the earlier profile practice.
+In this lesson, you will build your own visiting card with a name, role, profile image, and contact list. It will not look like a real visiting card, but we will fill in all the details in HTML structure. You can also use some fake superhero name instead of providing your personal details.
 
-The document shell in `index.html` is supplied. Build one piece at a time, Run to inspect it, then Submit to check your tasks. A `div` groups the content but does not draw a border by itself.
+You can see basic HTML template in `index.html` file.
 
 ## Build the card in layers
 
-Start with one outer `<div class="card">`. That wrapper keeps the card's pieces together. Place the person's name in an `<h1>` and their role in a paragraph.
+This exercise includes some styles in the `style` tag to make it good appearance, but you will only be editing HTML elements. You do not need to touch the `head` element.
+
+- Start with one outer `<div class="card">` inside the `body` element. That wrapper keeps the card's pieces together. Place the person's name in an `<h1>` and their role in a paragraph.
 
 ```html
 <div class="card">
@@ -28,13 +30,13 @@ Start with one outer `<div class="card">`. That wrapper keeps the card's pieces 
 </div>
 ```
 
-Add a profile image with text that describes the image, not just the filename. Then use a second `<div>` for a contact list. Inside each list item, `<span>` can keep a short label separate from its value.
+- Add a profile image with text that describes the image, not just the filename. Then use a second `<div>` for a contact list. Inside each list item, `<span>` can keep a short label separate from its value.
 
 ```html
 <div class="contact">
     <ul>
-        <li><span>Email:</span> <span>sample@example.com</span></li>
-        <li><span>Area:</span> <span>River district</span></li>
+        <li><span>Email:</span> sample@example.com</li>
+        <li><span>Area:</span> River district</li>
     </ul>
 </div>
 ```
@@ -48,8 +50,8 @@ Run the page. You should see one card containing a name, a role, an image, and a
 1. Create an outer `<div class="card">` for the contributor.
 2. Add the contributor’s name in an `<h1>` inside the card.
 3. Add their role in a paragraph inside the card.
-4. Add a profile `<img>` with a non-empty `src` and descriptive `alt` inside the card.
-5. Inside the card, add a nested `<div class="contact">` with a `<ul>` containing Email and Phone contact items.
-6. In the Email and Phone items, use separate `<span>` elements for a non-empty label and value.
+4. Add a profile `<img>` with a non-empty `src` and descriptive `alt` inside the card. For `src` attribute, if you want you can use placeholder image `https://placehold.co/160x160/png`.
+5. Inside the card `div`, add a `<div class="contact">` with a `ul` containing *Email* and *Phone* contact items.
+6. In the *Email:* and *Phone:* items, use separate `<span>` elements for the labels (i.e. wrap the text "Email:" and "Phone:" in `span` tags).
 
-Next you will add links to this card. The following starter includes the completed sample reference card; if you chose another contributor, copy your profile and contact details into the matching parts of that starter, keeping its supplied empty `<nav>` for the new links. The checks inspect the image attributes, not whether a remote image service is available. For a practice portrait, you can use `https://placehold.co/160x160/png?text=Profile`, or another image you are allowed to use.
+Next you will add links to this card.

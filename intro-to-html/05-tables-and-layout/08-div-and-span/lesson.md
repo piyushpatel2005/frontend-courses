@@ -1,7 +1,7 @@
 ---
 title: "Div and span"
 slug: "div-and-span"
-order: 7
+order: 8
 language: "html"
 summary: "Group a heading and paragraph in a div and mark one word with a span."
 seo_title: "Div and span | Introduction to HTML"
