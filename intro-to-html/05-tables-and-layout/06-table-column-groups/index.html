@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Maple Street Cafe stock</title>
+    <style>
+      caption,
+      table,
+      th,
+      tr,
+      td {
+        border: 1px solid black;
+      }
+
+      colgroup col:first-child {
+        background-color: #e8f1ff;
+      }
+
+      colgroup col:nth-child(2) {
+        background-color: #fff3cd;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Maple Street Cafe stock</h1>
+    <table>
+      <caption>
+        Cafe stock by shelf
+      </caption>
+      <!-- TODO: Step 1: Make the second col cover two slots. -->
+      <colgroup>
+        <col />
+        <col />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Shelf</th>
+          <th scope="col">Pastries</th>
+          <th scope="col">Coffee</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">A</th>
+          <td>12</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <th scope="row">B</th>
+          <td>8</td>
+          <td>6</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
