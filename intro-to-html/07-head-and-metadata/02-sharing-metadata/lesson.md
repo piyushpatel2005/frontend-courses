@@ -3,31 +3,28 @@ title: "Sharing metadata"
 slug: "sharing-metadata"
 order: 2
 language: "html"
-summary: "Add Open Graph title and description metadata without changing visible page content."
+summary: "Add description, keywords, and Open Graph metadata without changing visible page content."
 seo_title: "Sharing metadata | Introduction to HTML"
-seo_description: "Add Open Graph title and description metadata without changing visible page content."
-seo_keywords: ["HTML", "sharing metadata", "HTML practice"]
+seo_description: "Add description, keywords, and Open Graph metadata without changing visible page content."
+seo_keywords: ["HTML meta description", "HTML meta keywords", "sharing metadata", "Open Graph"]
 lesson_type: "coding"
 validationRules: []
 runtime: "srcdoc"
 ---
 
-The previous lesson added browser setup and a search description. Sharing services can also read page metadata. Open Graph uses `property` rather than `name` for its fields.
+The `<meta>` element can describe a page without adding visible content. You can use `name="description"` for a concise page summary. Search engines may show it in results and this can be useful for you SEO.
+
+Similar to description, the `keywords` meta tag contains comma-separated terms about your page.
 
 ```html
-<meta property="og:title" content="Library opening hours">
-<meta property="og:description" content="Opening times and visitor information.">
+<meta name="description" content="Walking routes along the river, with meeting points and trail details.">
+<meta name="keywords" content="walking routes, river walk, local trails">
 ```
-
-Put these void elements in `head`. A service may use them in a shared-link preview, but it decides what to show and may cache old values. Our checks inspect the attributes; they do not contact a sharing service.
-
-Other metadata has separate jobs. `name="author"` records an author. `property="og:image"` can point to a publicly reachable preview image, and `property="og:url"` can identify the published page URL. The `robots` value `noindex` asks cooperating crawlers not to list a page; it does not protect private content. Access control needs a server, not a meta tag.
 
 ## Exercise
 
-The visible body, title, charset, and viewport are supplied in `index.html`.
+The visible body, title, charset, and viewport are already available in the editor. You will add a description and keywords meta tags to the head.
 
-1. Add a `<meta property="og:title">` in the head with `content="Walking routes"`.
-2. Add a `<meta property="og:description">` in the head with a non-empty `content` description of at least 20 characters.
+1. Add a `<meta name="description">` in the head with a description of at least 20 characters.
+2. Add a `<meta name="keywords">` in the head with comma-separated terms about walking routes.
 
-Run to confirm the body is unchanged, then Submit. These are local markup checks, not proof of a live social preview.

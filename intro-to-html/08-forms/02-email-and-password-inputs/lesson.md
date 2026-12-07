@@ -12,25 +12,37 @@ validationRules: []
 runtime: "srcdoc"
 ---
 
-A label connection stays the same when the input type changes. `type="email"` asks for an email address; `type="password"` masks entered text. Masking is not encryption and does not make a practice page a secure login system.
+The input with `type="email"` asks for an email address and similarly `type="password"` masks entered text and is good for password inputs. You could still use the `label` element to match the input's `id` to the label's `for` attribute.
+
+Let's see an example of a labeled email input.
 
 ```html
 <label for="email">Backup email</label>
 <input type="email" id="email" name="email">
 ```
 
-![The label’s for value and the input’s id must match; name is a separate submission key.](form-label-connection.svg)
+![Connect label with input using id](form-label-connection.svg)
 
-In the example, activating **Backup email** focuses the input because `for="email"` matches `id="email"`. The `name` is a separate submission key; it does not make the label connection. The diagram shows that completed connection, before you add the missing controls in the exercise.
+In the example, clicking **Backup email** focuses the input field because `for="email"` matches `id="email"`. 
 
-A button has closing tags because its visible action text goes between them. Use `<button type="submit">Continue</button>` for a submit action. It belongs inside the form.
+You could also add a `placeholder` attribute to the `input` form field. It is a short hint describing the expected value for the input. In the code editor, you can see the placeholder text inside the `input` field. It disappears as soon as you start typing in the `input` field.
+
+To submit a form, you will use a button. A button has closing tags because its visible action text goes between them. You would include this button inside the `form` element with `type="submit"` to indicate that it is a submit button. 
+
+```html
+<form>
+    <label for="email">Backup email</label>
+    <input type="email" id="email" name="email">
+    ... ...
+    ... ...
+    <button type="submit">Submit</button>
+</form>
+```
 
 ## Exercise
 
-The form, name field, and two labels are supplied in `index.html`. Add the missing controls after their labels.
+1. Add an email input with both `id="email"`, a placeholder text "Enter your email", and `name="email"`.
+2. Add a password input with both `id="practice-password"`, a placeholder text "Enter your password", and `name="practice-password"`.
+3. Add a `<button type="submit">` with non-empty action text inside the form. You can click on this button but it will not do anything because the form is not connected to a backend service.
 
-1. Add an email input with both `id="email"` and `name="email"`.
-2. Add a password input with both `id="practice-password"` and `name="practice-password"`.
-3. Add a `<button type="submit">` with non-empty action text inside the form.
-
-Run and click each label to inspect the controls. Do not enter a real password or activate the form's submit action; there is no account service. Use the course's Submit control for grading.
+**Run** and click each label to inspect the controls. Click **Submit** to verify your code.
